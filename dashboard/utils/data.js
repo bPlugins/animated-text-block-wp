@@ -169,6 +169,21 @@ export const welcomeInfo = (adminUrl = '') => ({
     // Changelogs — each list item starts with <strong>Type:</strong> for badges
     changelogs: [
 
+          {
+            version: '1.2.6 - 25 Oct, 2026',
+            type: 'new',
+            list: [
+                '<strong>New:</strong> Highlight style (Pro): 20 hand-drawn SVG shapes that draw themselves around your text, with solid or gradient colours, loop and position options.',
+                '<strong>New:</strong> Text Scroll style (Pro): text lights up or unmasks line by line as you scroll, with 4 effects (vertical/horizontal highlight and mask).',
+                '<strong>New:</strong> Modern Effects style (Pro): 7 effects (Blur In, Scramble, Shiny Sweep, Line Mask, Glitch, Rotating Words, Number Count-Up).',
+                '<strong>New:</strong> Trigger & Playback panel (Pro): start on page load, scroll into view, hover, click or scroll scrub. Adds viewport offset, start delay, play once or every time, letter/word stagger, and pause when off-screen or when the tab is hidden.',
+                '<strong>New:</strong> Replay animation button in the block toolbar and sidebar, plus live preview that replays the animation when a setting changes.',
+                '<strong>Improved:</strong> GSAP updated to 3.15. Effect scripts load only on pages that use them.',
+                '<strong>Improved:</strong> Replay now works in the editor for all 14 animation styles. Swaying, Axis Wave and Stretch Wave now animate only their own block.',
+                '<strong>Improved:</strong> Equal 10px spacing between fields in the Animated Text Settings panel.'
+            ]
+        },
+
                   {
             version: '1.2.5 - 21 July, 2026',
             type: 'update',
