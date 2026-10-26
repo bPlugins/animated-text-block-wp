@@ -285,9 +285,3 @@ As the external service functionality is handled by bpl-tools as a third-party l
 * Initial Release
 
 
-== Developer Notes ==
-Public source code GitHub link for review, study, and contribute.
-
-https://github.com/noornabi07/animated-text-block-pro
-
-For more information on how to contribute to this plugin, please visit our GitHub repository.
