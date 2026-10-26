@@ -1,1 +1,1 @@
-<?php return array('dependencies' => array('react', 'react-dom'), 'version' => '6605a41fe56cb5588b36');
+<?php return array('dependencies' => array('react', 'react-dom'), 'version' => '9d967f789733bbc07016');
