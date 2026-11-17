@@ -320,13 +320,13 @@ else {
 		new ATBPlugin();
 	}
 	   require_once ATB_DIR_PATH . 'includes/class-atb-promo-banner.php';
-	function pluginActionLinks( $links, $file ) {
+	function atbpluginActionLinks( $links, $file ) {
     if ( plugin_basename( __FILE__ ) === $file ) {
         $goProLink = 'https://bplugins.com/products/animated-text-block/pricing/?utm_source=admin&utm_medium=plugins&utm_campaign=bfcm2026';
 
         $linkText = ( current_time( 'Y-m-d' ) > '2026-12-05' )
-            ? __( 'Upgrade to Pro', 'info-cards' )
-            : __( 'Upgrade to Pro & Save Up to 45% This Black Friday!', 'info-cards' );
+            ? __( 'Upgrade to Pro', 'animated-text-block' )
+            : __( 'Upgrade to Pro & Save Up to 45% This Black Friday!', 'animated-text-block' );
 
         $links['help-and-demos'] = sprintf(
             '<a href="%s" target="_blank" rel="noopener noreferrer" style="%s">%s</a>',
@@ -339,7 +339,7 @@ else {
     return $links;
 }
 
-add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'pluginActionLinks', 10, 2 );
+add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'atbpluginActionLinks', 10, 2 );
 
 	
 }
