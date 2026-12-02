@@ -3,7 +3,7 @@
 /**
  * Plugin Name: Animated Text Block
  * Description: Apply animation on any text.
- * Version: 1.2.8
+ * Version: 1.2.9
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * License: GPLv3
@@ -21,7 +21,7 @@ if (function_exists('atb_fs')) {
 	atb_fs()->set_basename(true, __FILE__);
 } 
 else {
-	define('ATB_VERSION', isset($_SERVER['HTTP_HOST']) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.2.8');
+	define('ATB_VERSION', isset($_SERVER['HTTP_HOST']) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.2.9');
 	define('ATB_DIR_URL', plugin_dir_url(__FILE__));
 	define('ATB_DIR_PATH', plugin_dir_path(__FILE__));
 
@@ -309,7 +309,7 @@ else {
 				wp_register_style('fontAwesome', ATB_DIR_URL . 'assets/css/font-awesome.min.css', [], ATB_VERSION);
 				wp_register_style('atb-view', ATB_DIR_URL . 'build/view.css', ['fontAwesome'], ATB_VERSION);
 
-				if (isset($screen->base) && $screen->base === 'animated-text-block_page_atb_demo_page') {
+				if (isset($screen->base) && in_array($screen->base, ['animated-text-block_page_atb_demo_page', 'animated-text-block_page_' . \ATB\Admin\Deal::SLUG], true)) {
 					wp_enqueue_script('fs', ATB_DIR_URL . 'assets/js/fs.js', [], filemtime(ATB_DIR_PATH . 'assets/js/fs.js'), true);
 					wp_enqueue_style('atb-dashboard-help', ATB_DIR_URL . 'build/dashboard.css', ['atb-view'], ATB_VERSION);
 					wp_enqueue_script('atb-dashboard-help', ATB_DIR_URL . 'build/dashboard.js', ['react', 'wp-api', 'react-dom', 'wp-components', 'fs', 'wp-util'], ATB_VERSION, true);
@@ -319,14 +319,28 @@ else {
 		}
 		new ATBPlugin();
 	}
+	   require_once ATB_DIR_PATH . 'includes/admin/Deal.php';
 	   require_once ATB_DIR_PATH . 'includes/class-atb-promo-banner.php';
 	function atbpluginActionLinks( $links, $file ) {
     if ( plugin_basename( __FILE__ ) === $file ) {
-        $goProLink = 'https://bplugins.com/products/animated-text-block/pricing/?utm_source=admin&utm_medium=plugins&utm_campaign=bfcm2026';
+        if ( \ATB\Admin\Deal::isActive() ) {
+            $links['bfcm-deal'] = sprintf(
+                '<a href="%s" style="%s">%s</a>',
+                esc_url( \ATB\Admin\Deal::url() ),
+                'color: #dc2626; font-weight: 700;',
+                sprintf(
+                    /* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+                    __( 'Get Pro Now and Save %s in this BFCM!', 'animated-text-block' ),
+                    \ATB\Admin\Deal::offText()
+                )
+            );
 
-        $linkText = ( current_time( 'Y-m-d' ) > '2026-12-05' )
-            ? __( 'Upgrade to Pro', 'animated-text-block' )
-            : __( 'Upgrade to Pro & Save Up to 45% This Black Friday!', 'animated-text-block' );
+            return $links;
+        }
+
+        $goProLink = 'https://bplugins.com/products/animated-text-block/pricing/?utm_source=admin&utm_medium=plugins';
+
+        $linkText = __( 'Upgrade to Pro', 'animated-text-block' );
 
         $links['help-and-demos'] = sprintf(
             '<a href="%s" target="_blank" rel="noopener noreferrer" style="%s">%s</a>',

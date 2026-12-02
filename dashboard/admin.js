@@ -1,22 +1,37 @@
-import React from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import '../../bpl-tools/Admin/style.scss';
+import DealPage from '../../bpl-tools/Admin/DealPage';
 import App from './App';
-import { dashboardInfo } from './utils/data';
+import { dashboardInfo, dealPageInfo } from './utils/data';
 
+// Reads the JSON printed on the container, renders into it, then removes the attribute
+const mount = (id, render) => {
+  const el = document.getElementById(id);
 
-document.addEventListener('DOMContentLoaded', () => {
-  const adminEl = document.getElementById("atbDashboard");
-  let info = {};
-
-  try {
-    if(adminEl?.dataset?.info !== undefined || adminEl?.dataset?.info !== ""){
-      info = JSON.parse(adminEl?.dataset?.info);
-    }
-  } catch {
-    console.warn("Not Info")
+  // Freemius opt-in/licence screens render on these pages in place of the container
+  if (!el) {
+    return;
   }
 
-  React.createRoot(adminEl).render(<App {...dashboardInfo(info)} />);
+  let info = {};
+  try {
+    const raw = el.dataset.info;
+    if (raw && raw !== 'undefined' && raw !== '') {
+      info = JSON.parse(raw);
+    }
+  } catch (e) {
+    // eslint-disable-next-line no-console
+    console.warn('Animated Text Block: Invalid data JSON', e);
+  }
 
-  adminEl.removeAttribute('data-info');
+  createRoot(el).render(render(info));
+
+  el.removeAttribute('data-info');
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  mount('atbDashboard', info => <App {...dashboardInfo(info)} />);
+
+  // The sale page, shown under its own submenu while a sale runs
+  mount('atbDeal', info => <DealPage {...dealPageInfo(info)} />);
 });

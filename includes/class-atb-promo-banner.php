@@ -8,11 +8,7 @@ if ( ! class_exists( '\atb_PromoBanner' ) ) {
 
     class atb_PromoBanner {
 
-        const DISMISSED_KEY   = 'atb_promo_banner_dismissed_permanent';
-        const EXPIRATION_DATE = '2026-12-05 23:59:59';
-
-        /** Target landing URL */
-        const COUPON_URL = 'https://bplugins.com/products/animated-text-block/pricing/?utm_source=admin&utm_medium=dashboard&utm_campaign=bfcm2026';
+        const DISMISSED_KEY = 'atb_promo_banner_dismissed_permanent';
 
         public function __construct() {
             add_action( 'admin_notices', [ $this, 'render' ] );
@@ -59,35 +55,22 @@ if ( ! class_exists( '\atb_PromoBanner' ) ) {
         }
 
         /**
-         * Check if current date is past December 5, 2026.
-         */
-        private function is_expired(): bool {
-
-            $expiry_timestamp = strtotime( self::EXPIRATION_DATE );
-            $current_time     = current_time( 'timestamp' );
-
-            return ( $current_time > $expiry_timestamp );
-        }
-
-        /**
          * Determine if the banner should be omitted.
          */
         private function should_skip(): bool {
 
-            // 1. Only show inside Animated Text Block admin screens.
+            // 1. Only while the sale runs and the site is not on Pro.
+            if ( ! \ATB\Admin\Deal::isActive() ) {
+                return true;
+            }
+
+            // 2. Only show inside Animated Text Block admin screens.
             if ( ! $this->is_plugin_screen() ) {
                 return true;
             }
 
-            // 2. Automatically remove after December 5, 2026.
-            if ( $this->is_expired() ) {
-                return true;
-            }
-
-            // 3. Premium check: hardcoded false for the Free version.
-            $is_premium = false;
-
-            if ( $is_premium ) {
+            // 3. Not on the sale page itself.
+            if ( isset( $_GET['page'] ) && \ATB\Admin\Deal::SLUG === sanitize_key( wp_unslash( $_GET['page'] ) ) ) {
                 return true;
             }
 
@@ -399,7 +382,7 @@ if ( ! class_exists( '\atb_PromoBanner' ) ) {
                 return;
             }
 
-            $coupon_url = esc_url( self::COUPON_URL );
+            $deal_url = \ATB\Admin\Deal::url();
 
             $icon_svg = 'https://ps.w.org/animated-text-block/assets/icon.svg?rev=3623192';
 
@@ -433,7 +416,13 @@ if ( ! class_exists( '\atb_PromoBanner' ) ) {
                         <div class="atb-headline">
 
                             <span>
-                                <?php esc_html_e( ' Animated Text Block Biggest Black Friday Sale Is Live – Save Up to 45%!', 'animated-text-block' ); ?>
+                                <?php
+                                echo esc_html( sprintf(
+                                    /* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+                                    __( 'Animated Text Block Biggest Black Friday Sale Is Live – Save %s!', 'animated-text-block' ),
+                                    \ATB\Admin\Deal::offText()
+                                ) );
+                                ?>
                             </span>
                             
 
@@ -475,9 +464,7 @@ if ( ! class_exists( '\atb_PromoBanner' ) ) {
                     <!-- CTA Button -->
 
                     <a
-                        href="<?php echo $coupon_url; ?>"
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        href="<?php echo esc_url( $deal_url ); ?>"
                         class="atb-btn-cta"
                     >
                         <?php esc_html_e( 'Unlock PRO Features →', 'animated-text-block' ); ?>
