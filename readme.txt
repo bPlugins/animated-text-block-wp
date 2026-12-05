@@ -1,8 +1,8 @@
-=== Animated Text Block – Add Typing and Looping Text Effects ===
-Contributors:  bplugins, abuhayat, shihabshamim, freemius, farazi1
+=== Animated Text Block ===
+Contributors:  bplugins, abuhayat, shihabshamim, farazi1
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: text block, animated text, text animation, text animation, animation text block
-Requires at least: 6.5+
+Requires at least: 6.5
 Tested up to: 7.1
 Stable tag: 1.2.9
 Requires PHP: 7.1
@@ -150,14 +150,34 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 12. Setting
 
 
+== Source Code ==
+
+This plugin ships compiled (minified) JavaScript and CSS. The full, human-readable source code of every compiled file is publicly available:
+
+* Plugin source (`build/`): https://github.com/bPlugins/animated-text-block-wp - each release is tagged with its version number, and that tag matches the files in this release.
+* Shared library bpl-tools (imported into `build/`): https://github.com/bPlugins/bpl-tools
+* Freemius Lite SDK (`vendor/freemius-lite/build/`): https://github.com/bPlugins/freemius-lite - source in its `src/` folder.
+* Freemius Checkout JS (`assets/js/fs.js`): https://github.com/Freemius/freemius-checkout-js
+
+Source files in the plugin repository: block editor and frontend code in `src/`, admin dashboard code in `dashboard/`.
+
+= How to build =
+1. Clone both repositories into the same parent folder, so that `bpl-tools` sits next to `animated-text-block-wp` (the source imports it as `../bpl-tools`).
+2. Inside `animated-text-block-wp`, run `npm install`.
+3. Run `npm run build` to generate the `build/` folder (or `npm start` for development).
+
+The build uses `@wordpress/scripts` (webpack), configured in `package.json` and `webpack.config.js`.
+
+
 == Third-Party Libraries ==
 
 This plugin uses the following third-party libraries:
 
-* [GSAP](https://gsap.com/) 3.15 (including the SplitText and ScrambleText plugins) - Standard "No Charge" GSAP License – https://gsap.com/standard-license (bundled in the `build/` files, powers the animation styles and effects).
 * [Textillate.js](https://github.com/jschr/textillate) with [Lettering.js](https://github.com/davatron5000/Lettering.js) - MIT License (bundled at `public/js/jquery.textillate.min.js`).
 * [Animate.css](https://github.com/animate-css/animate.css) - MIT License (bundled at `public/css/animate.min.css`).
 * [Font Awesome Free](https://fontawesome.com/) 6.4.2 - Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License (bundled at `assets/css/font-awesome.min.css` and `assets/webfonts/`).
+* [Freemius Checkout JS](https://github.com/Freemius/freemius-checkout-js) - MIT License (bundled at `assets/js/fs.js`, powers the upgrade/checkout popup in the plugin's admin dashboard).
+* [Anybody](https://github.com/Etcetera-Type-Co/Anybody) variable font by Etcetera Type Co. - SIL OFL 1.1 (bundled at `assets/webfonts/Anybody-VF.woff2`, license in `assets/webfonts/Anybody-OFL.txt`; loaded locally, no external font request).
 
 = bpl-tools =
 * Source / GitHub: https://github.com/bPlugins/bpl-tools

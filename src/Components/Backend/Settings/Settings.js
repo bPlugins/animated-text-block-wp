@@ -14,7 +14,7 @@ import { withSelect } from '@wordpress/data';
 import { useState } from 'react';
 import { themeSwitch } from '../../../utils/config';
 import { ToolbarGroup } from '@wordpress/components';
-import { DropdownMenu } from '@wordpress/components';
+import { ToolbarDropdownMenu } from '@wordpress/components';
 import { TextControl } from '@wordpress/components';
 import ThemeSwitcher from '../../../utils/panel/ThemeSwitcher';
 
@@ -361,7 +361,7 @@ const Settings = ({ attributes, setAttributes }) => {
 		<BlockControls>
 
 			<ToolbarGroup>
-				<DropdownMenu
+				<ToolbarDropdownMenu
 					icon="editor-alignleft"
 					label="Text Alignment"
 					controls={[

@@ -1,0 +1,125 @@
+# 10 — Known Issues, Quirks & Dead Code
+
+Found during the initial exploration (2026-12-05). **None of these are fixed** — fix only when asked, then move the item to "Resolved".
+
+## Functional bugs
+1. ~~Delete-data-on-uninstall does nothing~~ → fixed 2026-12-05 with `uninstall.php` (see Resolved).
+2. **Responsive size CSS** (`Style.js`): the mobile breakpoint outputs `height` using `animatedSize.width.mobile`; the "mobile height" rule for type1 sits in the tablet breakpoint; the default theme is missing from tablet/mobile width rules.
+3. **block.json typos:** `"defalut"` in `extraOptions` and `suffixColor` → these have no defaults (suffix color falls back to inherited color until a theme preset sets `#000`/`#fff`).
+4. **Theme switch overwrites content**: `themeSwitch()` replaces `content` (and all styling) with preset text whenever the style changes.
+5. **Sentence separators differ**: Wave Reveal (`type2`) splits on `" | "` (spaces required), Zoom (`type3`) splits on `"|"`.
+6. **TypeThree color**: reads `color` from `gsapAnimation` (normally undefined) instead of `attributes.color`; works only because the color is inherited from `.content` CSS.
+7. **TypeFour** splits by characters via `innerText`, so spaces collapse (UI shows a warning).
+8. ~~"Anybody" @font-face always emitted with an external CodePen S3 URL~~ → fixed 2026-12-05 (see Resolved).
+9. **Hardcoded `/wp-admin/...` upsell links** (`AdvertiseCard planLink`, `pricingPage` in utils/data.js) break on sub-directory WordPress installs.
+10. **Shortcode renders only the first block** (`parse_blocks(...)[0]`); an empty post would pass `null`-ish block to `render_block`.
+11. Editor note "Loop will not work instantly in editor! you have to refresh the page." is outdated — the preview remounts on change since 1.2.6.
+
+## Mismatches / cosmetic
+- (Resolved 2026-12-05) Readme claimed GSAP 3.15; GSAP is now removed entirely and the readme line deleted. Old changelog entries (readme + `dashboard/utils/data.js`) still mention "GSAP updated to 3.15" as history.
+- Readme lists Highlight / Text Scroll / Modern Effects / Trigger & Playback and "14 styles"; none exist in the free source (Pro only).
+- Demo descriptions in `dashboard/utils/data.js` are copied from a video-player plugin ("Clean player with basic controls", …).
+- Demo labels vs URLs: "Typewriter" → theme-7, "Stretch Wave" → theme-8 while CSS suggests type7 = Stretch Wave, type8 = Typewriter.
+- `ThemeSwitcher` uses text domain `counters-block` for its button label.
+- i18n npm scripts generate `animated-text` domain files, code uses `animated-text-block`.
+- `textAlign` attribute has no UI control (only set via transforms).
+- Settings.js destructuring defaults for `gsapAnimation` differ from block.json (e.g. perspectiveDepth 800 vs 500, scaleY 0.5 vs 0.2, animateType 'wave' vs 'glitch'); they're unused in free.
+
+## Dead / unused code
+- `ATBPlugin::renderTemplate()` (duplicate of `displayContent`).
+- `atb-view` script & style + `fontAwesome` registered on every admin page; only `atb-view` style is used (as dependency of dashboard css).
+- Settings.js: `alertAnimationSpeed/alertRandomColor/alertShadow` state, unused imports (`PanelRow` used; `withSelect` props `device`, `siteURL` unused), commented-out `ProModal`.
+- `src/utils/options.js`: `FeaturesPro`, `splitText`, `animateTypeOptions`, `proFeatures`, `helpfulLinks` unused.
+- `src/utils/data.js`: `siteURL`, `dashPrefix`, `animatedIcon`, `pricingPage` unused (except via imports in Settings: `pluginSlug`, `animatedTextDocs`).
+- Commented-out old TypeTwo implementation at top of `TypeTwo.js`.
+- `src/utils/proModal.zip` (archived component), `assets/images/*` (marketing gifs), repo zips.
+- `dashboard/post.js` `#ttbCopyBtn` handler; `.bPlAdminDetails` CSS.
+- `package.json` deps `split-text`, `install`; gulp devDeps without gulpfile.
+- Pro theme CSS/presets (`type1`, `type5`–`type10`) shipped in free bundle.
+- `.eslintrc.js` globals for Swiper/Lottie/Plyr/Chart (template leftovers).
+
+## WordPress.org compliance (from the 2026-12-05 audit; full details in `../ANIMATED-TEXT-BLOCK-PLUGIN-REVIEW-AUDIT.md`)
+- Before the next WP.org review, GitHub must match the release: push the current source to `bPlugins/animated-text-block-wp` and create a tag with the release version. The readme's Source Code section says each release is tagged. The GitHub repo still has the old GSAP code and lacks the new files. (All Source Code links are in the readme now; see Resolved.)
+- `dashboard.css` @imports Google Fonts Lato/Roboto (from `bpl-tools/Admin/style.scss:3`; loads only on the plugin's Dashboard/Deal admin pages). Admin images come from bplugins.com and ps.w.org. (The CodePen S3 font is fixed; see Resolved.)
+- The promo banner echoes inline `<style>`/`<script>` (plugin screens only; Plugin Check doesn't flag it). (Freemius-lite global admin assets were fixed; see Resolved.)
+- `public/css/animate.min.css` is Animate.css 3.x (registered as 4.1.1), with a global `body{}` rule and no license header.
+- The plugin's own admin pages (the opt-in page and the Dashboard; since 2026-12-05 the CPT list no longer does) load images and fonts from ps.w.org, img.freemius.com, bplugins.com and Google Fonts. The opt-in JS also requests `ps.w.org/undefined/assets/icon-128x128.png` (an SDK bug).
+
+## Resolved
+- **2026-12-05 — Leftovers of the technical-issues report (Plugin Check, editor CSS, uninstall):**
+  - Promo banner:
+    - The icon is now bundled at `assets/images/icon.svg`, the same artwork as the WP.org icon. This fixes the Plugin Check `Offloading.OffloadedContent` ERROR.
+    - The page slug comes from the `$plugin_page` global instead of `$_GET['page']`, which fixes the 4 NonceVerification warnings.
+    - Behaviour is unchanged: it shows on the CPT list, add-new and Help & Demos screens; it is hidden on the deal page and generic screens; dismissal still uses localStorage.
+  - `readme.txt` title is now `=== Animated Text Block ===`, matching the plugin header name. This fixes `mismatched_plugin_name`. The tagline "Add Typing and Looping Text Effects" was dropped from the title only.
+  - Editor CSS: three unscoped bpl-tools rules (editor wrapper max-width, full-align max-width, `.components-button.has-icon .dashicon{margin:0}`) are left out of this plugin's build by `build-tools/strip-global-editor-css.js`. bpl-tools is unchanged, and ATB's UI is measured identical.
+  - Uninstall: `uninstall.php` deletes the plugin's data only when the Dashboard setting is on and Pro isn't installed, and keeps the SDK uninstall event for opted-in sites.
+  - Verified:
+    - Plugin Check on the release layout: **"No errors found"**.
+    - Clean WP on PHP 7.1, 7.4, 8.2 and 8.4: 33/33 each.
+    - Banner: 8/8 on 7.1 and 8.4.
+    - Uninstall: 4 scenarios (off, pro, on, on + opt-in) on 7.1 and 8.4.
+    - Dashboard toggle through delete: end-to-end OK.
+    - Local site: 58/58 and font 15/15.
+    - debug.log empty.
+- **2026-12-05 — Technical issues: direct access, PHP compatibility, activation, admin assets (audit 6, 7, 8, 9):**
+  - ABSPATH guard added at the top of:
+    - `src/render.php` (copied to `build/render.php`)
+    - `vendor/freemius-lite/start.php`
+    - `inc/Base/FS_Lite.php`, `FSActivate.php`, `Freemius_Lite.php`
+  - `plugin.php` header: `Requires PHP: 7.1`. On PHP < 7.1, `plugin.php` shows an escaped admin notice and returns before loading anything, so PHP 7.0 doesn't fatal.
+  - SDK fixes:
+    - `private $api_endpoint;` (8.2 deprecation) and `throw $th;`
+    - `self::FS_VERSION` instead of the undefined `$this->fs_version` (notice on opted-in deactivation)
+    - the static-safe `FSActivate::_uninstall_plugin()`. Deleting the plugin on an opted-in site was a fatal error and the files weren't deleted.
+  - Freemius-lite now loads `admin-notice.js`, prints the notice box and prints the opt-in inline script only when needed. Generic admin screens get none of them.
+  - Verified on clean WP:
+    - WP 6.5 on PHP 7.1, and WP 7.1.5 on PHP 7.4, 8.2 and 8.4: 33/33 each
+    - PHP 7.0 guard: 9/9
+    - Freemius notice and opt-in deactivation paths: 9/9 on PHP 7.1 and 8.4
+    - delete on an opted-in site: OK
+    - WP-CLI: clean
+    - debug.log empty everywhere
+    - Plugin Check: the render.php ERROR is gone
+    - the Local site regression still passes, 58/58 and font 15/15
+- **2026-12-05 — External font (audit issue 5, S3 `ETCAnybodyPB.woff2`):**
+  - The original S3 URL already returned **403 AccessDenied** (and `assets.codepen.io` returned 404), so the font was broken for everyone.
+  - Replaced by the official OFL release of the same typeface, Anybody v1.110 (variable wght 100–900, wdth 50–150, slnt −10–0). It's bundled at `assets/webfonts/Anybody-VF.woff2` with `Anybody-OFL.txt`.
+  - The `@font-face` moved from `Style.js` (inline per block) to `src/style.scss`, with the same family name and descriptors. No JS-runtime change: an asset import from JS was avoided because it would add webpack's auto-publicPath runtime to `view.js`.
+  - Readme Third-Party Libraries now credits the font.
+  - Verified in Chromium (15/15 font checks, plus 58/58 regression checks):
+    - The font loads from `build/fonts` with 200 in the editor iframe and on the frontend.
+    - Text renders in Anybody, and the width and weight axes work.
+    - A fresh visit doesn't download the font unless `.type7` text needs it.
+    - There are 0 S3 or CodePen requests and 0 external font requests from the block.
+  - Old release zips in the plugin folder still contain the old URL; they're artifacts and weren't touched.
+- **2026-12-05 — Toolbar deprecation "Using custom components as toolbar controls":**
+  - Cause: the plugin's own toolbar controls weren't real toolbar items, so WP dropped the whole block toolbar to its non-accessible fallback and logged the warning.
+  - Fixed in `Settings.js` (`DropdownMenu` → `ToolbarDropdownMenu`, same props) and `utils/panel/ThemeSwitcher.js` (theme buttons and the "More Styles" button → `<ToolbarItem as={Button}>`, same classes and props).
+  - Result:
+    - same look and behaviour
+    - arrow-key navigation now works
+    - no warning
+  - No attribute or saved-content change.
+- **Not a plugin issue (left alone): `global-styles-css-custom-properties-inline-css was added to the iframe incorrectly`.**
+  - The warning is WordPress core's own: `script-loader.php:3253`, hooked at `default-filters.php:643` on `enqueue_block_editor_assets`.
+  - It appears on an empty post before any ATB block is added. It's triggered by the theme's `.wp-block-button` variables.
+  - It must not be dequeued from the plugin, because that would break the editor's theme colours.
+- **2026-12-05 — Block apiVersion (audit issue 4):** `src/block.json` now has `"apiVersion": 3`; the running `npm start` watcher copied it to `build/block.json`. Tested in a real browser (Playwright/Chromium) on WP 7.1.5 with Twenty Twenty-Five:
+  - Editor: the post editor is an iframe even with v2 on WP 7.1. The v2 deprecation warning is gone with v3.
+  - Animation: Default (textillate + Animate.css), type2, type3 and type4 all animate inside the iframe and on the frontend. Animate.css keyframes and the `<style>` block apply inside the iframe.
+  - Save and reload: attributes are identical, all blocks are valid, there are no invalid-block warnings, and there are no JS errors.
+  - Why no code change was needed: `Default.js` uses the iframe document's jQuery, or else the parent one. `themeAnimations.js` creates nodes with `container.ownerDocument`, and `motion.js` reads `el.ownerDocument`.
+  - Still open (not caused by apiVersion):
+    - `Settings.js:419` reads `select('core/editor')` without a guard. It may throw in the classic-theme Widgets editor or Customizer, where `wp-editor` isn't loaded. Not testable on this block-theme site.
+    - `editorScript` still pulls in the unused `wp-api` / `wp-api-request`.
+    - ~~The text-alignment toolbar logged a 5.6 deprecation warning~~ fixed the same day (see the next entry).
+- **2026-12-05 — Minimum WordPress version (audit issue 3):** `readme.txt` has `Requires at least: 6.5` (no `+`) and `Requires PHP: 7.1`. The `plugin.php` header now has the same two fields. 6.5 is the real minimum the code needs (`core/editor` `getDeviceType()`).
+- **2026-12-05 — GSAP licence (audit issue 2):** GSAP removed. type2/3/4 run on the plugin's own engine `src/utils/motion.js` + `src/utils/themeAnimations.js`, verified frame-for-frame identical to GSAP 3.12.7 (43 scenarios, see `docs/05-themes.md`). `gsap` uninstalled, readme GSAP line removed. `build/` still needs `npm run build`.
+- **2026-12-05 — Source code availability (plugin's own source):** `readme.txt` now has a `== Source Code ==` section (just before `== Third-Party Libraries ==`). It links the public repo https://github.com/bPlugins/animated-text-block-wp and https://github.com/bPlugins/bpl-tools, with build steps.
+- **2026-12-05 — `assets/js/fs.js` credited:** `readme.txt` Third-Party Libraries now lists Freemius Checkout JS (MIT, https://github.com/Freemius/freemius-checkout-js).
+- **2026-12-05 — freemius-lite source linked:** the readme `== Source Code ==` section now links every compiled file's source:
+  - plugin `build/` → `bPlugins/animated-text-block-wp` (with a note that each release is tagged)
+  - bpl-tools
+  - `vendor/freemius-lite/build/` → https://github.com/bPlugins/freemius-lite (public; checked logged-out, has `src/` and `package.json`)
+  - `assets/js/fs.js` → freemius-checkout-js

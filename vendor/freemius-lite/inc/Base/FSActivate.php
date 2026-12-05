@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 class FSActivate extends FS_Lite
 {
@@ -10,12 +13,14 @@ class FSActivate extends FS_Lite
     protected $last_check = null;
     protected $marketing_allowed = false;
     protected static $_instance = null;
+    protected static $uninstall_instances = []; // plugin basename => instance, for the static uninstall callback
     protected $email = null;
 
     function __construct($config, $__FILE__)
     {
         parent::__construct($config, $__FILE__);
         $this->config->version = $this->version;
+        self::$uninstall_instances[$this->base_name] = $this;
         $this->register();
     }
 
@@ -47,10 +52,19 @@ class FSActivate extends FS_Lite
     }
 
 
-    function fs_admin_notice()
+    // This plugin's pending-activation notice, or [] when there is none.
+    private function get_pending_notice()
     {
         $fs_accounts = $this->get_fs_accounts();
-        $notice = $fs_accounts['admin_notices'][$this->config->slug]['activation_pending'] ?? [];
+        return $fs_accounts['admin_notices'][$this->config->slug]['activation_pending'] ?? [];
+    }
+
+    function fs_admin_notice()
+    {
+        $notice = $this->get_pending_notice();
+        if (empty($notice)) {
+            return; // nothing to show: print no empty notice container on admin pages
+        }
         echo "<div class='fs_notice_board' data-nonce='" . esc_attr(wp_create_nonce('fs_lite_nonce')) . "' data-slug='" . esc_attr($this->config->slug) . "' data data-notice='" . esc_attr(wp_json_encode($notice)) . "'></div>";
     }
 
@@ -125,7 +139,7 @@ class FSActivate extends FS_Lite
         $api = $this->event_hook();
         if ($api) {
             register_uninstall_hook($this->__FILE__, ['FSActivate', '_uninstall_plugin']);
-            $api->plugin_deactivated('?sdk_ver=' . $this->fs_version . '&url=' . site_url(), $this->get_anonymous_id());
+            $api->plugin_deactivated('?sdk_ver=' . self::FS_VERSION . '&url=' . site_url(), $this->get_anonymous_id());
         }
     }
 
@@ -137,11 +151,21 @@ class FSActivate extends FS_Lite
         }
     }
 
-    function _uninstall_plugin()
+    // WordPress calls the uninstall hook statically (['FSActivate', '_uninstall_plugin']) when the plugin is deleted,
+    // so find this plugin's instance from the hook name instead of using $this (which was a fatal error).
+    public static function _uninstall_plugin()
+    {
+        $file = substr(current_filter(), strlen('uninstall_'));
+        if (isset(self::$uninstall_instances[$file])) {
+            self::$uninstall_instances[$file]->uninstall_event();
+        }
+    }
+
+    function uninstall_event()
     {
         $api = $this->event_hook();
         if ($api) {
-            $api->plugin_uninstall('?sdk_ver=' . $this->fs_version . '&url=' . site_url(), $this->get_anonymous_id());
+            $api->plugin_uninstall('?sdk_ver=' . self::FS_VERSION . '&url=' . site_url(), $this->get_anonymous_id());
         }
     }
 
@@ -236,6 +260,9 @@ class FSActivate extends FS_Lite
 
     function initialize_opt_in()
     {
+        if (!wp_script_is('bsdk-opt-in', 'enqueued')) {
+            return; // the opt-in form script is not on this screen
+        }
 ?>
         <script>
             document.addEventListener('DOMContentLoaded', function() {
@@ -297,7 +324,10 @@ class FSActivate extends FS_Lite
 
                 function enqueue_assets($hook)
                 {
-                    wp_enqueue_script("bsdk-admin-notice", plugin_dir_url(plugin_dir_path(__DIR__)) . 'build/admin-notice.js', ['react', 'react-dom', 'wp-util'], $this->version, true);
+                    // The notice script is only needed when this plugin has a pending notice to show.
+                    if (!empty($this->get_pending_notice())) {
+                        wp_enqueue_script("bsdk-admin-notice", plugin_dir_url(plugin_dir_path(__DIR__)) . 'build/admin-notice.js', ['react', 'react-dom', 'wp-util'], $this->version, true);
+                    }
 
 
                     if ($hook === 'plugins.php' || $hook === "admin_page_" . dirname($this->base_name) . '-opt-in') {

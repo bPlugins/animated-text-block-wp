@@ -5,6 +5,17 @@ $primaryColor: #4527a4;
 	font-family: dashicons !important;
 }
 
+// "Anybody" variable font (SIL OFL 1.1, assets/webfonts/Anybody-OFL.txt) for .type7, bundled locally instead of an external URL
+@font-face {
+	font-family: "Anybody";
+	src: url("../assets/webfonts/Anybody-VF.woff2") format("woff2-variations");
+	font-display: block;
+	font-style: normal italic;
+	text-transform: inherit;
+	font-weight: 100 900;
+	font-stretch: 10% 400%;
+}
+
 // Animated Text
 .wp-block-atb-animated-text {
 	* {

@@ -1,4 +1,8 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 $this_sdk_version = '2.1.3';
 
 if (!class_exists('BPluginsFSLite')) {
@@ -91,7 +95,7 @@ if (!function_exists('fs_lite_dynamic_init')) {
             $fs = new BPluginsFSLite($module);
             return $fs;
         } catch (\Throwable $th) {
-            throw $th->getMessage();
+            throw $th;
         }
     }
 }

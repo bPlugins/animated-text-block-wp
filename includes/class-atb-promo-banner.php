@@ -42,16 +42,24 @@ if ( ! class_exists( '\atb_PromoBanner' ) ) {
                 }
             }
 
-            if ( isset( $_GET['page'] ) ) {
+            $page = $this->current_page();
 
-                $page = sanitize_key( wp_unslash( $_GET['page'] ) );
-
-                if ( strpos( $page, 'atb' ) !== false ) {
-                    return true;
-                }
+            if ( '' !== $page && strpos( $page, 'atb' ) !== false ) {
+                return true;
             }
 
             return false;
+        }
+
+        /**
+         * Slug of the current admin page (the ?page= value), read from the $plugin_page global that
+         * wp-admin/admin.php sets. Read-only screen detection, so no request data is processed here.
+         */
+        private function current_page(): string {
+
+            global $plugin_page;
+
+            return is_string( $plugin_page ) ? sanitize_key( $plugin_page ) : '';
         }
 
         /**
@@ -70,7 +78,7 @@ if ( ! class_exists( '\atb_PromoBanner' ) ) {
             }
 
             // 3. Not on the sale page itself.
-            if ( isset( $_GET['page'] ) && \ATB\Admin\Deal::SLUG === sanitize_key( wp_unslash( $_GET['page'] ) ) ) {
+            if ( \ATB\Admin\Deal::SLUG === $this->current_page() ) {
                 return true;
             }
 
@@ -384,7 +392,8 @@ if ( ! class_exists( '\atb_PromoBanner' ) ) {
 
             $deal_url = \ATB\Admin\Deal::url();
 
-            $icon_svg = 'https://ps.w.org/animated-text-block/assets/icon.svg?rev=3623192';
+            // Plugin icon bundled with the plugin (same artwork as the WordPress.org icon), no remote request.
+            $icon_svg = ATB_DIR_URL . 'assets/images/icon.svg';
 
           
 
@@ -397,7 +406,7 @@ if ( ! class_exists( '\atb_PromoBanner' ) ) {
                 <div class="atb-brand-ribbon">
 
                     <img
-                        src="<?php echo esc_attr( $icon_svg ); ?>"
+                        src="<?php echo esc_url( $icon_svg ); ?>"
                         alt="<?php esc_attr_e( 'Animated Text Block', 'animated-text-block' ); ?>"
                     />
 

@@ -1,4 +1,8 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 $id = wp_unique_id( 'atbAnimatedText-' );
 
 ?>

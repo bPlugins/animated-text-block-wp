@@ -179,16 +179,6 @@ const Style = ({ attributes, id }) => {
 		${typeTenSl}{
 			justify-content: ${textAlignment};
 		}
-		${typeSevenSl ? `@font-face {
-			font-family: "Anybody";
-			src: url("https://s3-us-west-2.amazonaws.com/s.cdpn.io/61488/ETCAnybodyPB.woff2") format("woff2-variations");
-			font-display: block;
-			font-style: normal italic;
-			text-transform: inherit;
-			font-weight: 100 900;
-			font-stretch: 10% 400%;
-		}` : ""}
-		
 		${defaultSl},
 		${typeOneSl},
 		${typeTwoSl},

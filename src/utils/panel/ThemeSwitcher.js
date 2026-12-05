@@ -1,4 +1,4 @@
-import { Button, Dashicon, Popover, Tooltip } from "@wordpress/components";
+import { Button, Dashicon, Popover, ToolbarItem, Tooltip } from "@wordpress/components";
 import { useState } from "@wordpress/element";
 import { __ } from "@wordpress/i18n";
 import "./style.scss";
@@ -22,14 +22,16 @@ const ThemeSwitcher = ({
 
     return (
       <Tooltip text={isTooltip ? theme?.tooltip : null}>
-        <Button
+        {/* ToolbarItem: a real block-toolbar item (keyboard navigation, no "custom toolbar controls" deprecation) */}
+        <ToolbarItem
+          as={Button}
           className={`bpl_theme_picker-btn ${isActive ? "active" : ""}`}
           onClick={() => handleSelect(theme?.value)}
            // keep clickable if you want up sell
         >
           <span>{theme?.label}</span>
        
-        </Button>
+        </ToolbarItem>
       </Tooltip>
     );
   };
@@ -43,7 +45,8 @@ const ThemeSwitcher = ({
 
       {existingThemes?.length > 0 && (
         <>
-          <Button
+          <ToolbarItem
+            as={Button}
             icon={<Dashicon icon="admin-appearance" />}
             variant="secondary"
             className="theme-trigger"
@@ -52,7 +55,7 @@ const ThemeSwitcher = ({
             style={{ marginLeft: "1em" }}
           >
             {__(buttonLabel, "counters-block")}
-          </Button>
+          </ToolbarItem>
 
           {open && (
             <Popover

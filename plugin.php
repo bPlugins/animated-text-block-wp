@@ -4,6 +4,8 @@
  * Plugin Name: Animated Text Block
  * Description: Apply animation on any text.
  * Version: 1.2.9
+ * Requires at least: 6.5
+ * Requires PHP: 7.1
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * License: GPLv3
@@ -15,6 +17,22 @@
 // ABS PATH
 if (! defined('ABSPATH')) {
 	exit;
+}
+
+// Requires PHP 7.1+: on an older PHP, show an admin notice and load nothing else (no fatal error).
+if (version_compare(PHP_VERSION, '7.1', '<')) {
+	add_action('admin_notices', function () {
+		if (! current_user_can('activate_plugins')) {
+			return;
+		}
+		echo '<div class="notice notice-error"><p>' . esc_html(sprintf(
+			/* translators: 1: required PHP version, 2: current PHP version */
+			__('Animated Text Block requires PHP %1$s or higher. Your server is running PHP %2$s, so the plugin is not loaded. Please update PHP.', 'animated-text-block'),
+			'7.1',
+			PHP_VERSION
+		)) . '</p></div>';
+	});
+	return;
 }
 
 if (function_exists('atb_fs')) {

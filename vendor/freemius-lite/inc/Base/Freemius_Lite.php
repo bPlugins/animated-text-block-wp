@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 if (!class_exists('Freemius_Lite')) {
     class Freemius_Lite
@@ -10,6 +13,7 @@ if (!class_exists('Freemius_Lite')) {
         private $_scope = null;
         private $headers = [];
         private $base_endpoint;
+        private $api_endpoint;
 
         public function __construct($scope = null, $id = null, $public_key = null, $secret_key = null)
         {
