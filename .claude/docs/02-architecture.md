@@ -3,7 +3,7 @@
 ## Folder tree (excluding node_modules, .git)
 ```
 animated-text-block/             # (local folder renamed from animated-text-block-wp on 2026-12-05)
-├── plugin.php                  # Main plugin file: header, constants, Freemius init, ATBPlugin class, action links
+├── plugin.php                  # Main plugin file: header, Pro guard, constants, ATBPlugin class, action links
 ├── index.php                   # "Silent is golden"
 ├── uninstall.php               # Runs on plugin delete: SDK uninstall event (opted-in only) + data deletion when the Dashboard setting is on (2026-12-05)
 ├── build-tools/strip-global-editor-css.js  # Webpack pre-loader: drops 3 unscoped editor-wide rules of bpl-tools/Components/style.scss from this build (dev only, not shipped)
@@ -39,25 +39,21 @@ animated-text-block/             # (local folder renamed from animated-text-bloc
 │       ├── panel/ThemeSwitcher.js + style.scss   # Toolbar quick theme picker
 │       └── proModal.zip        # Archived ProModal component (unused, not imported)
 ├── dashboard/                  # Admin React app sources
-│   ├── admin.js                # Entry → build/dashboard.js; mounts #atbDashboard (App) and #atbDeal (DealPage)
+│   ├── admin.js                # Entry → build/dashboard.js; mounts #atbDashboard (App)
 │   ├── App.js                  # HashRouter routes
 │   ├── Layout/Layout.js        # Header + nav + Outlet
-│   ├── utils/data.js           # dashboardInfo, welcomeInfo (+changelog), demoInfo, pricingInfo, dealPageInfo
+│   ├── utils/data.js           # dashboardInfo, welcomeInfo (+changelog), demoInfo, pricingInfo(pluginUrl)
 │   ├── post.js                 # → build/shortcode-js.js: copy-shortcode helper for CPT list table
 │   └── post.scss               # → build/shortcode-style.css: shortcode pill + tooltip
 ├── includes/
-│   ├── admin/Deal.php          # ATB\Admin\Deal: BFCM sale constants + submenu page
-│   └── class-atb-promo-banner.php   # atb_PromoBanner: admin notice banner during sale
 ├── public/
-│   ├── css/animate.min.css     # Animate.css 4.1.1 (handle 'animate')
-│   └── js/jquery.textillate.min.js  # Textillate + Lettering (handle 'textillate', deps jquery)
+│   ├── css/animate.min.css     # Animate.css 4.1.1 (handle 'animated-text-block-animate'; was 'animate' until 2026-12-06)
+│   └── js/jquery.textillate.min.js  # Textillate + Lettering (handle 'animated-text-block-textillate', deps jquery; was 'textillate')
 ├── assets/
-│   ├── css/font-awesome.min.css + webfonts/   # FA 6.4.2 (handle 'fontAwesome', dashboard only)
+│   ├── css/font-awesome.min.css + webfonts/   # FA 6.4.2 (handle 'animated-text-block-font-awesome', dashboard only; was 'fontAwesome')
 │   │   webfonts/Anybody-VF.woff2 + Anybody-OFL.txt  # "Anybody" variable font (OFL) for .type7; built into build/fonts/
-│   ├── js/fs.js                # Freemius checkout global (handle 'fs', dashboard pages)
 │   └── images/*.gif, logo.png  # Marketing images (not referenced by code)
 ├── languages/                  # .pot/.po/.mo/.json for 'animated-text-block' and legacy 'animated-text'
-├── vendor/freemius-lite/       # bPlugins' lightweight Freemius SDK (v2.1.3)
 └── build/                      # Compiled output (committed). Also contains bpl-icons-*.js chunks pulled in from bpl-tools
 ```
 Sibling dependency: `../bpl-tools/` (Components, ProControls, Admin, utils). See [09-build-dependencies.md](09-build-dependencies.md).

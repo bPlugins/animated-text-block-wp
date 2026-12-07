@@ -1,6 +1,9 @@
 const defaultConfig = require('@wordpress/scripts/config/webpack.config');
 const ESLintPlugin = require('eslint-webpack-plugin');
 const TerserPlugin = require('terser-webpack-plugin');
+const path = require('path');
+const webpack = require('webpack');
+const StripUnusedCssRulesPlugin = require('./build-tools/strip-unused-css-rules-plugin');
 
 const plugins = defaultConfig.plugins.filter(p => {
 	if (Object.values(p).length === 2 && Object.values(p)?.[1]['filename'] && Object.values(p)?.[1]['filename'] === '[name]-rtl.css') {
@@ -26,12 +29,41 @@ module.exports = {
 				test: /bpl-tools[\\/]Components[\\/]style\.scss$/,
 				enforce: 'pre',
 				use: [require.resolve('./build-tools/strip-global-editor-css.js')]
+			},
+			// Leave the remote Google Fonts @import and the rule that hides all admin notices out of the dashboard build
+			{
+				test: /bpl-tools[\\/]Admin[\\/]style\.scss$/,
+				enforce: 'pre',
+				use: [require.resolve('./build-tools/strip-admin-remote-css.js')]
 			}
 		]
 	},
 	plugins: [
 		...plugins,
-		new ESLintPlugin()
+		new ESLintPlugin(),
+		// Drop the bpl-tools `.labelPro` badge rules: no control in this plugin renders that Pro label
+		new StripUnusedCssRulesPlugin(),
+		// The block never renders the bpl-tools Ace code editor: build it as an empty component (keeps Ace and its remote URL strings out of build/)
+		new webpack.NormalModuleReplacementPlugin(
+			/bpl-tools[\\/]Components[\\/]CustomCodeEditor[\\/]CustomCodeEditor\.js$/,
+			path.resolve(__dirname, 'build-tools/stub-custom-code-editor.js')
+		),
+		// Add a direct-access guard to the generated build/*.asset.php files (WordPress includes them with ABSPATH defined)
+		{
+			apply(compiler) {
+				const { Compilation, sources } = compiler.webpack;
+				compiler.hooks.thisCompilation.tap('AtbAssetPhpGuard', compilation => {
+					compilation.hooks.processAssets.tap({ name: 'AtbAssetPhpGuard', stage: Compilation.PROCESS_ASSETS_STAGE_REPORT }, assets => {
+						Object.keys(assets).filter(file => /\.asset\.php$/.test(file)).forEach(file => {
+							const src = assets[file].source().toString();
+							if (src.startsWith('<?php return ')) {
+								compilation.updateAsset(file, new sources.RawSource(src.replace('<?php return ', "<?php if ( ! defined( 'ABSPATH' ) ) { exit; } return ")));
+							}
+						});
+					});
+				});
+			}
+		}
 	],
 	optimization: {
 		minimizer: [

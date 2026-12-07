@@ -13,7 +13,7 @@
 		"format": "wp-scripts format",
 		"start": "wp-scripts start --webpack-copy-php",
 		"build": "wp-scripts build --webpack-copy-php",
-		"i18n-pot": "wp i18n make-pot . languages/animated-text.pot --exclude=\"src\" && cp ./languages/animated-text.pot ./languages/animated-text-en_US.po",
+		"i18n-pot": "wp i18n make-pot . languages/animated-text-block.pot --exclude=\"src\" && cp ./languages/animated-text-block.pot ./languages/animated-text-block-en_US.po",
 		"i18n-json": "wp i18n make-json languages/ --no-purge",
 		"i18n-mo": "wp i18n make-mo languages/",
 		"i18n": "npm run i18n-pot && npm run i18n-json && npm run i18n-mo",
@@ -29,8 +29,7 @@
 		"@wordpress/i18n": "^5.5.0",
 		"@wordpress/scripts": "^27.9.0",
 		"eslint-webpack-plugin": "^4.2.0",
-		"gulp": "^5.0.0",
-		"gulp-freemius-deploy": "^1.0.11"
+		"gulp": "^5.0.0"
 	},
 	"dependencies": {
 		"immer": "^10.1.1",

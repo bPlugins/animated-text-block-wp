@@ -2,6 +2,11 @@ import { mobileBreakpoint, tabBreakpoint } from '../../../../bpl-tools/utils/dat
 import { getBackgroundCSS, getBorderCSS, getMultiShadowCSS, getSpaceCSS, getTypoCSS, isValidCSS } from '../../../../bpl-tools/utils/getCSS';
 import { prefix } from '../../utils/data';
 
+// Keeps a saved value inside its CSS declaration: drops the characters that could close the rule or the <style> tag.
+// Valid values (hex, rgb(), var(), keywords) contain none of them, so their CSS is unchanged; non-strings pass through as before.
+// eslint-disable-next-line no-control-regex
+const css = v => 'string' === typeof v ? v.replace(/[\u0000-\u001F\u007F]+/g, ' ').replace(/[{}<>;\\]/g, '') : v;
+
 const Style = ({ attributes, id }) => {
 	const { options, textAlign, background, typography, color, padding, border, animatedSize = {}, textAlignment = "center", gsapAnimation = {}, alignment = "center", prefixColor = "", prefixTypo = {}, suffixColor = "", suffixTypo = {} } = attributes;
 
@@ -75,109 +80,109 @@ const Style = ({ attributes, id }) => {
 
 		${mainSl}{
 			display: flex;
-			justify-content: ${alignment};
+			justify-content: ${css(alignment)};
 		}
 		${defaultThemeSl}{
-			justify-content: ${textAlignment}
+			justify-content: ${css(textAlignment)}
 		}
 		${animatedTextSl}{
-			text-align: ${textAlign};
+			text-align: ${css(textAlign)};
 			${getBackgroundCSS(background)}
 			padding: ${getSpaceCSS(padding)};
 			${getBorderCSS(border)}
 		}
 		${defaultPrefixSl}{
-			color: ${prefixColor}
+			color: ${css(prefixColor)}
 		}
 		${defaultSuffixSl}{
-			color: ${suffixColor}
+			color: ${css(suffixColor)}
 		}
 		${prefixSl}{
-			color: ${prefixColor}
+			color: ${css(prefixColor)}
 		}
 		${suffixTextSl}{
-			color: ${suffixColor}
+			color: ${css(suffixColor)}
 		}
 		${animatedTextSl} .content{
-			color: ${color};
-			text-align: ${textAlignment};
-			${isTextShadow ? `text-shadow: ${getMultiShadowCSS(textShadow, 'text')};` : ""}
+			color: ${css(color)};
+			text-align: ${css(textAlignment)};
+			${isTextShadow ? `text-shadow: ${css(getMultiShadowCSS(textShadow, 'text'))};` : ""}
 		}
 		${typeTwoSl}{
-			justify-content: ${textAlignment}
+			justify-content: ${css(textAlignment)}
 		}
 		${typeTwoPrefixSl}{
-			color: ${prefixColor}
+			color: ${css(prefixColor)}
 		}
 		${typeTwoSuffixSl}{
-			color: ${suffixColor}
+			color: ${css(suffixColor)}
 		}
 		${typeThreePrefixSl}{
-			color: ${prefixColor}
+			color: ${css(prefixColor)}
 		}
 		${typeThreeSuffixSl}{
-			color: ${suffixColor}
+			color: ${css(suffixColor)}
 		}
 		${typeFourContentSl}{
-			justify-content: ${textAlignment}
+			justify-content: ${css(textAlignment)}
 		}
 		${typeFourPrefixSl}{
-			color: ${prefixColor}
+			color: ${css(prefixColor)}
 		}
 		${typeFourSuffixSl}{
-			color: ${suffixColor}
+			color: ${css(suffixColor)}
 		}
 		${typeFiveSl}{
 			display: flex;
-			justify-content: ${textAlignment};
+			justify-content: ${css(textAlignment)};
 		}
 		${typeFourTxtSl} .txt{
-			color: ${color};
+			color: ${css(color)};
 		}
 		${typeFiveTxtSl} .txt{
-			color: ${color};
+			color: ${css(color)};
 		}
 		${typeFivePrefixSl}{
-			color: ${prefixColor}
+			color: ${css(prefixColor)}
 		}
 		${typeFiveSuffixSl}{
-			color: ${suffixColor}
+			color: ${css(suffixColor)}
 		}
 		${cursorSl}{
-			background-color: ${color};
+			background-color: ${css(color)};
 		}
 		${typeSixPrefixSl}{
-			color: ${prefixColor};
+			color: ${css(prefixColor)};
 			margin-right: 20px;
 		}
 		${typeSixSuffixSl}{
-			color: ${suffixColor};
+			color: ${css(suffixColor)};
 			margin-left: 20px;
 		}
 		${typeSevenPrefixSl}{
-			color: ${prefixColor}
+			color: ${css(prefixColor)}
 		}
 		${typeSevenSuffixSl}{
-			color: ${suffixColor}
+			color: ${css(suffixColor)}
 		}
 		${typeNinePrefixSl}{
-			color: ${prefixColor}
+			color: ${css(prefixColor)}
 		}
 		${typeNineSuffixSl}{
-			color: ${suffixColor}
+			color: ${css(suffixColor)}
 		}
 		${typeTenPrefixSl}{
-			color: ${prefixColor}
+			color: ${css(prefixColor)}
 		}
 		${typeTenSuffixSl}{
-			color: ${suffixColor}
+			color: ${css(suffixColor)}
 		}
 		${typeSixSl},
 		${typeSevenSl},
 		${typeEightSl},
 		${typeNineSl},
 		${typeTenSl}{
-			justify-content: ${textAlignment};
+			justify-content: ${css(textAlignment)};
 		}
 		${defaultSl},
 		${typeOneSl},

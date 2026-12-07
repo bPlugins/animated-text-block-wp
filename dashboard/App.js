@@ -11,7 +11,7 @@
 	import { demoInfo, pricingInfo, welcomeInfo } from './utils/data';
 
 	const App = (props) => {
-		const { adminUrl } = props;
+		const { adminUrl, pluginUrl } = props;
 
 		return <Router>
 			<Routes>
@@ -22,7 +22,7 @@
 
 					<Route path='demos' element={<Demos demoInfo={demoInfo} {...props} />} />
 
-					<Route path='pricing' element={<Pricing pricingInfo={pricingInfo} options={{}} {...props} />} />
+					<Route path='pricing' element={<Pricing pricingInfo={pricingInfo(pluginUrl)} options={{}} {...props} />} />
 
 					<Route path='feature-comparison' element={<FeatureCompare plans={['free', 'pro']} {...props} />} />
 

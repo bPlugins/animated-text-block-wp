@@ -20,7 +20,6 @@ Author: bPlugins (package.json author: Wasek Bellah). License GPLv3. Requires WP
 | Transforms | Block transforms | from/to `core/paragraph`, `core/heading`; prefix shortcut `animated-text` |
 | Shortcode generator | Admin menu "Animated Text" | CPT `animated-text-block` locked to one `atb/animated-text` block |
 | Help & Demos dashboard | Animated Text → Help & Demos | Welcome, Demos, Pricing, Feature Comparison, Settings (delete data on uninstall) |
-| Black Friday deal page + banner | Animated Text → Black Friday | Only until `2026-12-07 23:59:59 UTC` and when not Pro |
 
 ## Free vs Pro
 The free code contains **upsell placeholders** (`AdvertiseCard` from bpl-tools) where Pro controls live: animation speed, repeat delay, effects, random color, text shadow, width, etc. Pro-only themes/ids referenced in config/CSS but **not rendered** in free: `type1` (3D Orbit), `type5` (Axis Wave), `type6` (Elastic Drop), `type7` (Stretch Wave), `type8` (Typewriter), `type9` (Flourish), `type10` (Shaky TV), plus Pro styles Highlight, Text Scroll, Modern Effects and the Trigger & Playback panel (Pro changelog 1.2.6). Pro build is a separate plugin `animated-text-block-pro`; `atb_fs()->set_basename()` deactivates the other copy if both are active.

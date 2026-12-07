@@ -1,10 +1,8 @@
-import { __, sprintf } from '@wordpress/i18n';
-
 const slug = "animated-text-block";
 
 
 export const dashboardInfo = (info) => {
-    const { version, licenseActiveNonce, adminUrl, deleteDataOnUninstall, uninstallNonce } = info;
+    const { version, adminUrl, deleteDataOnUninstall, uninstallNonce, pluginUrl = '' } = info;
 
  
 
@@ -18,9 +16,11 @@ export const dashboardInfo = (info) => {
   
         displayOurPlugins: true,
         media: {
-            logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
-            banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
-            thumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/${slug}.png`,
+            // Bundled with the plugin, so the dashboard loads no remote media: logo.png is the same animated icon browsers got from
+            // ps.w.org/animated-text-block/assets/icon-128x128.png, the thumbnail is the bplugins.com product image.
+            // (The remote "banner" entry was dropped: no dashboard component displays it.)
+            logo: `${pluginUrl}assets/images/logo.png`,
+            thumbnail: `${pluginUrl}assets/images/${slug}.png`,
             // proThumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/${slug}-pro.png`,
             // video: 'https://youtu.be/n3B4SpbDS30',
             // isYoutube: true
@@ -37,8 +37,8 @@ export const dashboardInfo = (info) => {
             public_key: 'pk_64045f2c4e13c86dc40f805c6062b'
         },
         
-        licenseActiveNonce,
         adminUrl,
+        pluginUrl,
         deleteDataOnUninstall,
         uninstallNonce,
         startButton: {
@@ -171,6 +171,15 @@ export const welcomeInfo = (adminUrl = '') => ({
     // Changelogs — each list item starts with <strong>Type:</strong> for badges
     changelogs: [
         {
+  version: "1.3.0 - 07 Dec, 2026",
+  type: "update",
+  list: [
+    "<strong>Removed:</strong> The Black Friday deal page, the promotional banner and the bundled Freemius SDK.",
+    "<strong>Improved:</strong> Demos open on the demo site in a new tab, and buy buttons open the Freemius hosted checkout in a new tab.",
+    "<strong>Improved:</strong> WordPress.org guideline fixes (prefixed asset handles, direct access protection, local dashboard images and fonts).",
+  ],
+},
+        {
   version: "1.2.9 - 02 Dec, 2026",
   type: "new",
   list: [
@@ -252,12 +261,11 @@ export const welcomeInfo = (adminUrl = '') => ({
             version: '1.1.9 - 15 Nov, 2025',
             type: 'update',
             list: [
-                '<strong>Update:</strong> Freemius SDK updated to the latest version.',
                 '<strong>New:</strong> Demo created for this plugin.'
             ]
         },
         {
-            version: '1.8.0 - 10 Nov, 2025',
+            version: '1.1.8 - 10 Nov, 2025',
             type: 'fix',
             list: [
                 '<strong>Fix:</strong> Support translator issue fixed.'
@@ -391,8 +399,8 @@ export const demoInfo = {
     ]
 }
 
-export const pricingInfo = {
-    logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`, // Optional
+export const pricingInfo = (pluginUrl = '') => ({
+    logo: `${pluginUrl}assets/images/logo.png`, // Optional (bundled copy of the plugin icon, no remote image)
     pluginId: 17879,
     planId: 29699,
     licenses: [
@@ -406,53 +414,4 @@ export const pricingInfo = {
     featured: {
         selected: 3, // choose from licenses item
     }
-}
-
-// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (ATB\Admin\Deal).
-export const dealPageInfo = (info) => {
-    const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
-    const { media, freemius } = dashboardInfo({ version });
-    const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
-
-    const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
-
-    return {
-        name: 'Animated Text Block',
-        version,
-        media,
-        freemius,
-        deal: {
-            endTime,
-            discount,
-            upTo,
-            coupon,
-            label: __('Black Friday · Cyber Monday', 'animated-text-block'),
-            licenses: [1, 3, null],
-            featured: 'unlimited',
-            cycles: ['lifetime'],
-            hero: {
-                description: __('You are on the free version. Upgrade at our lowest price of the year and unlock pre-designed animation themes, premium animation effects and 3D perspective depth control.', 'animated-text-block')
-            },
-            spotlight: {
-                licenses: 1,
-                cycle: 'lifetime',
-                items: [
-                    { title: __('Multiple Pre-Designed Animation Themes', 'animated-text-block'), description: __('Pick a ready-made look and animate in one click', 'animated-text-block') },
-                    { title: __('Premium Animation Effects', 'animated-text-block'), description: __('Highlight, Text Scroll and Modern Effects styles', 'animated-text-block') },
-                    { title: __('Custom Fonts, Colors & Styles', 'animated-text-block'), description: __('Match every animation to your brand', 'animated-text-block') },
-                    { title: __('3D Perspective Depth Control', 'animated-text-block'), description: __('Add real depth to 3D text effects', 'animated-text-block') },
-                    { title: __('Adjust Animation Speed Timing', 'animated-text-block'), description: __('Fine-tune speed, delay and repeat timing', 'animated-text-block') },
-                    { title: __('ShortCode to use Animated Text anywhere', 'animated-text-block'), description: __('Embed in Elementor, widgets and any theme', 'animated-text-block') }
-                ]
-            },
-            pricingUrl: `https://bplugins.com/products/${slug}/pricing/?${utm}`,
-            supportUrl: 'https://bplugins.com/support/',
-            dashboardUrl,
-            terms: sprintf(
-                /* translators: %s: Last day of the sale. */
-                __('Sale ends %s. Prices are in USD.', 'animated-text-block'),
-                endDate
-            )
-        }
-    };
-};
+})

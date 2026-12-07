@@ -5,10 +5,10 @@
 - `supports`: `align: ['wide','full']`, `html: false`.
 - `example.attributes.preview: true` (no `preview` attribute exists; just triggers inserter preview).
 - Assets:
-  - `editorScript`: `file:./index.js`, `textillate`, `wp-api`, `wp-api-request`
+  - `editorScript`: `file:./index.js`, `animated-text-block-textillate`, `wp-api`, `wp-api-request`
   - `editorStyle`: `file:./index.css`
-  - `style` (editor + front): `file:./view.css`, `animate`
-  - `viewScript` (front): `file:./view.js`, `textillate`
+  - `style` (editor + front): `file:./view.css`, `animated-text-block-animate`
+  - `viewScript` (front): `file:./view.js`, `animated-text-block-textillate` (handles renamed from `textillate`/`animate` on 2026-12-06: WordPress.org prefix rule)
   - `render`: `file:./render.php`
 
 ### Attributes reference

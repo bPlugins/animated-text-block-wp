@@ -1,0 +1,13 @@
+# Files and folders excluded from the release package (wp dist-archive / deploy scripts read this file).
+# src/, dashboard/, build-tools/, package.json and webpack.config.js stay in the package so the compiled build/ can be reproduced.
+/.git
+/.github
+/.claude
+/node_modules
+.distignore
+.gitignore
+.eslintrc.js
+/readme.md
+*.zip
+*.map
+*.stackdump

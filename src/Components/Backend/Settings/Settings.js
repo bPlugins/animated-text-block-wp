@@ -5,7 +5,7 @@ import { PanelBody, PanelRow, TabPanel, TextareaControl, ToggleControl, SelectCo
 import { Label, Background, ColorControl, BtnGroup, Typography, HelpPanel } from '../../../../../bpl-tools/Components';
 import { BorderControl, SpaceControl } from '../../../../../bpl-tools/Components/Deprecated';
 import { tabController } from '../../../../../bpl-tools/utils/functions';
-import { AdvertiseCard } from '../../../../../bpl-tools/ProControls';
+import { AdvertiseCard } from '../../../../../bpl-tools/ProControls/AdvertiseCard';
 
 import { pluginSlug, animatedTextDocs } from '../../../utils/data';
 import { generalStyleTabs } from '../../../utils/options';
@@ -393,7 +393,7 @@ const Settings = ({ attributes, setAttributes }) => {
 				themes={itemOption}
 				value={theme}
 				visibleCount={5}
-				buttonLabel="More Styles"
+				buttonLabel={__('More Styles', 'animated-text-block')}
 				onChange={(val) => setAttributes(themeSwitch(val, attributes))}
 			>
 

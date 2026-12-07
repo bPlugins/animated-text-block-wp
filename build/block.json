@@ -206,18 +206,18 @@
   },
   "editorScript": [
     "file:./index.js",
-    "textillate",
+    "animated-text-block-textillate",
     "wp-api",
     "wp-api-request"
   ],
   "editorStyle": "file:./index.css",
   "style": [
     "file:./view.css",
-    "animate"
+    "animated-text-block-animate"
   ],
   "render": "file:./render.php",
   "viewScript": [
     "file:./view.js",
-    "textillate"
+    "animated-text-block-textillate"
   ]
 }

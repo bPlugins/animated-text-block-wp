@@ -3,15 +3,14 @@
 /**
  * Plugin Name: Animated Text Block
  * Description: Apply animation on any text.
- * Version: 1.2.9
+ * Version: 1.3.0
  * Requires at least: 6.5
  * Requires PHP: 7.1
  * Author: bPlugins
  * Author URI: https://bplugins.com
- * License: GPLv3
- * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
+ * License: GPLv3 or later
+ * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain: animated-text-block
- * @fs_free_only, /vendor/freemius-lite
  */
 
 // ABS PATH
@@ -35,63 +34,12 @@ if (version_compare(PHP_VERSION, '7.1', '<')) {
 	return;
 }
 
-if (function_exists('atb_fs')) {
-	atb_fs()->set_basename(true, __FILE__);
-} 
-else {
-	define('ATB_VERSION', isset($_SERVER['HTTP_HOST']) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.2.9');
+// When Animated Text Block Pro is active it replaces this free plugin, so the free code does not load.
+if (! (in_array('animated-text-block-pro/plugin.php', (array) get_option('active_plugins', []), true) || (is_multisite() && array_key_exists('animated-text-block-pro/plugin.php', (array) get_site_option('active_sitewide_plugins', []))))) {
+	define('ATB_VERSION', '1.3.0');
 	define('ATB_DIR_URL', plugin_dir_url(__FILE__));
 	define('ATB_DIR_PATH', plugin_dir_path(__FILE__));
 
-
-	if (! function_exists('atb_fs')) {
-		// Create a helper function for easy SDK access.
-		function atb_fs()
-		{
-			global $atb_fs;
-
-			if (! isset($atb_fs)) {
-				
-				$bSDKInitPath = dirname(__FILE__) . '/vendor/freemius-lite/start.php';
-
-			
-					require_once $bSDKInitPath;
-				
-
-				$atbConfig = array(
-					'id'                  => '17879',
-					'slug'                => 'animated-text-block',
-					'premium_slug'        => 'animated-text-block-pro',
-					'type'                => 'plugin',
-					'public_key'          => 'pk_64045f2c4e13c86dc40f805c6062b',
-					'is_premium'          => false,
-					'premium_suffix'      => 'Pro',
-					// If your plugin is a serviceware, set this option to false.
-					'has_premium_version' => true,
-					'has_addons'          => false,
-					'has_paid_plans'      => true,
-					'trial'               => array(
-						'days'               => 7,
-						'is_require_payment' => false,
-					),
-					'menu'                => array(
-						'slug'           => 'edit.php?post_type=animated-text-block',
-						'first-path'           => 'edit.php?post_type=animated-text-block&page=atb_demo_page',
-						'support'        => false,
-					),
-				);
-
-				$atb_fs = fs_lite_dynamic_init($atbConfig);
-			}
-
-			return $atb_fs;
-		}
-
-		// Init Freemius.
-		atb_fs();
-		// Signal that SDK was initiated.
-		do_action('atb_fs_loaded');
-	}
 
 	// ... Your plugin's main file logic ...
 
@@ -199,10 +147,15 @@ else {
 				return [$readCap] === map_meta_cap('read_post', get_current_user_id(), $post->ID);
 			}
 
+			// Renders only the post's first Animated Text block (posts made from the CPT template start with it), never other blocks
 			public function displayContent($post)
 			{
-				$blocks = parse_blocks($post->post_content);
-				return render_block($blocks[0]);
+				foreach (parse_blocks($post->post_content) as $block) {
+					if (isset($block['blockName']) && 'atb/animated-text' === $block['blockName']) {
+						return render_block($block);
+					}
+				}
+				return '';
 			}
 
 
@@ -232,8 +185,8 @@ else {
 						'show_ui' => true,
 						'show_in_rest' => true,
 						'menu_icon' =>  'data:image/svg+xml;base64,' . base64_encode($menuIcon),
+						// New posts start with the Animated Text block; not locked, so other blocks can be added too
 						'template' => [['atb/animated-text']],
-						'template_lock' => 'all',
 					)
 				);
 			}
@@ -242,8 +195,8 @@ else {
 
 			function enqueueBlockAssets()
 			{
-				wp_register_style('animate', ATB_DIR_URL . 'public/css/animate.min.css', [], '4.1.1');
-				wp_register_script('textillate', ATB_DIR_URL . 'public/js/jquery.textillate.min.js', ['jquery'], ATB_VERSION, true);
+				wp_register_style('animated-text-block-animate', ATB_DIR_URL . 'public/css/animate.min.css', [], ATB_VERSION);
+				wp_register_script('animated-text-block-textillate', ATB_DIR_URL . 'public/js/jquery.textillate.min.js', ['jquery'], ATB_VERSION, true);
 			}
 
 			function onInit()
@@ -263,21 +216,14 @@ else {
 				);
 			}
 
-			function renderTemplate($content)
-			{
-				$parseBlocks = parse_blocks($content);
-				return render_block($parseBlocks[0]);
-			}
-
-
 			function atb_render_demo_page() {
 				?>
 				<div 
 					id="atbDashboard"
 					data-info="<?php echo esc_attr(wp_json_encode([
 						'version'=>ATB_VERSION,
-                    	'licenseActiveNonce' => wp_create_nonce( 'bPlLicenseActivation' ),
 						'adminUrl' => admin_url(),
+						'pluginUrl' => ATB_DIR_URL,
 						'deleteDataOnUninstall' => (bool) get_option( 'atbDeleteDataOnUninstall', false ),
 						'uninstallNonce' => wp_create_nonce( 'atb_save_uninstall_option' )
 						]))?>"
@@ -318,44 +264,26 @@ else {
 
 				if (isset($screen->post_type) && $screen->post_type === 'animated-text-block') {
 					// dashboard shortcode copy function
-					wp_enqueue_style('shortcode-style', ATB_DIR_URL . 'build/shortcode-style.css', [], ATB_VERSION);
-					wp_enqueue_script('shortcode-js', ATB_DIR_URL . 'build/shortcode-js.js', [], ATB_VERSION, true);
+					wp_enqueue_style('animated-text-block-shortcode', ATB_DIR_URL . 'build/shortcode-style.css', [], ATB_VERSION);
+					wp_enqueue_script('animated-text-block-shortcode', ATB_DIR_URL . 'build/shortcode-js.js', [], ATB_VERSION, true);
 				}
 
 				// live frontend preview in dashboard
 				wp_register_script('atb-view', ATB_DIR_URL . 'build/view.js', ['react', 'react-dom'], ATB_VERSION, true);
-				wp_register_style('fontAwesome', ATB_DIR_URL . 'assets/css/font-awesome.min.css', [], ATB_VERSION);
-				wp_register_style('atb-view', ATB_DIR_URL . 'build/view.css', ['fontAwesome'], ATB_VERSION);
+				wp_register_style('animated-text-block-font-awesome', ATB_DIR_URL . 'assets/css/font-awesome.min.css', [], ATB_VERSION);
+				wp_register_style('atb-view', ATB_DIR_URL . 'build/view.css', ['animated-text-block-font-awesome'], ATB_VERSION);
 
-				if (isset($screen->base) && in_array($screen->base, ['animated-text-block_page_atb_demo_page', 'animated-text-block_page_' . \ATB\Admin\Deal::SLUG], true)) {
-					wp_enqueue_script('fs', ATB_DIR_URL . 'assets/js/fs.js', [], filemtime(ATB_DIR_PATH . 'assets/js/fs.js'), true);
+				if (isset($screen->base) && in_array($screen->base, ['animated-text-block_page_atb_demo_page'], true)) {
 					wp_enqueue_style('atb-dashboard-help', ATB_DIR_URL . 'build/dashboard.css', ['atb-view'], ATB_VERSION);
-					wp_enqueue_script('atb-dashboard-help', ATB_DIR_URL . 'build/dashboard.js', ['react', 'wp-api', 'react-dom', 'wp-components', 'fs', 'wp-util'], ATB_VERSION, true);
+					wp_enqueue_script('atb-dashboard-help', ATB_DIR_URL . 'build/dashboard.js', ['react', 'wp-api', 'react-dom', 'wp-components', 'wp-util'], ATB_VERSION, true);
 					wp_set_script_translations('atb-dashboard-help', 'animated-text-block', ATB_DIR_URL . 'languages');
 				}
 			}
 		}
 		new ATBPlugin();
 	}
-	   require_once ATB_DIR_PATH . 'includes/admin/Deal.php';
-	   require_once ATB_DIR_PATH . 'includes/class-atb-promo-banner.php';
-	function atbpluginActionLinks( $links, $file ) {
+	function animated_text_block_plugin_action_links( $links, $file ) {
     if ( plugin_basename( __FILE__ ) === $file ) {
-        if ( \ATB\Admin\Deal::isActive() ) {
-            $links['bfcm-deal'] = sprintf(
-                '<a href="%s" style="%s">%s</a>',
-                esc_url( \ATB\Admin\Deal::url() ),
-                'color: #dc2626; font-weight: 700;',
-                sprintf(
-                    /* translators: %s: The discount, e.g. "45%" or "up to 60%". */
-                    __( 'Get Pro Now and Save %s in this BFCM!', 'animated-text-block' ),
-                    \ATB\Admin\Deal::offText()
-                )
-            );
-
-            return $links;
-        }
-
         $goProLink = 'https://bplugins.com/products/animated-text-block/pricing/?utm_source=admin&utm_medium=plugins';
 
         $linkText = __( 'Upgrade to Pro', 'animated-text-block' );
@@ -371,7 +299,7 @@ else {
     return $links;
 }
 
-add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'atbpluginActionLinks', 10, 2 );
+add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'animated_text_block_plugin_action_links', 10, 2 );
 
 	
 }

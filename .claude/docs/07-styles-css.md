@@ -2,6 +2,7 @@
 
 ## Dynamic CSS — `src/Components/Common/Style.js`
 Renders `<style dangerouslySetInnerHTML>` (whitespace collapsed) in both editor and frontend. Uses bpl-tools helpers: `getTypoCSS`, `getBackgroundCSS`, `getBorderCSS`, `getSpaceCSS`, `getMultiShadowCSS`, `isValidCSS`, breakpoints `tabBreakpoint` (`max-width: 1024px`) and `mobileBreakpoint` (`max-width: 640px`).
+Since 2026-12-06 (WP.org #37) the raw values `alignment`, `textAlignment`, `textAlign`, `color`, `prefixColor`, `suffixColor` and the `getMultiShadowCSS()` text-shadow go through a local `css()` helper: for strings it turns control characters into a space and drops `{ } < > ; \`, so a value cannot close its rule or the `<style>`; non-strings (e.g. `undefined`) pass through, so valid saved values give byte-identical CSS.
 
 Key selectors (`prefix = atbAnimatedText`):
 - `mainSl = #id` → `display:flex; justify-content: {alignment}`
@@ -49,6 +50,3 @@ Contains only a comment. `build/index.css` is large because bpl-tools component 
 
 ## Admin shortcode column — `dashboard/post.scss` → `build/shortcode-style.css`
 `.bPlAdminShortcode input` purple pill, hover tooltip "Copy To Clipboard". `.bPlAdminDetails` leftover classes.
-
-## Promo banner
-Inline CSS printed by `atb_PromoBanner::enqueue_styles()` (ids/classes `#atb-promo-banner`, `.atb-brand-ribbon`, `.atb-content-zone`, `.atb-feature-chips`, `.atb-btn-cta`, `.atb-banner-dismiss-btn`).

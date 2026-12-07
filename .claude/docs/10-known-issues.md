@@ -1,6 +1,6 @@
 # 10 — Known Issues, Quirks & Dead Code
 
-Found during the initial exploration (2026-12-05). **None of these are fixed** — fix only when asked, then move the item to "Resolved".
+Found during the initial exploration (2026-12-05). Fix only when asked, then move the item to "Resolved" (struck-through items below are fixed; see Resolved).
 
 ## Functional bugs
 1. ~~Delete-data-on-uninstall does nothing~~ → fixed 2026-12-05 with `uninstall.php` (see Resolved).
@@ -12,7 +12,7 @@ Found during the initial exploration (2026-12-05). **None of these are fixed** �
 7. **TypeFour** splits by characters via `innerText`, so spaces collapse (UI shows a warning).
 8. ~~"Anybody" @font-face always emitted with an external CodePen S3 URL~~ → fixed 2026-12-05 (see Resolved).
 9. **Hardcoded `/wp-admin/...` upsell links** (`AdvertiseCard planLink`, `pricingPage` in utils/data.js) break on sub-directory WordPress installs.
-10. **Shortcode renders only the first block** (`parse_blocks(...)[0]`); an empty post would pass `null`-ish block to `render_block`.
+10. ~~Shortcode renders block `[0]` unchecked~~ → fixed 2026-12-06: it renders the first `atb/animated-text` block only, `''` otherwise (see Resolved).
 11. Editor note "Loop will not work instantly in editor! you have to refresh the page." is outdated — the preview remounts on change since 1.2.6.
 
 ## Mismatches / cosmetic
@@ -20,17 +20,16 @@ Found during the initial exploration (2026-12-05). **None of these are fixed** �
 - Readme lists Highlight / Text Scroll / Modern Effects / Trigger & Playback and "14 styles"; none exist in the free source (Pro only).
 - Demo descriptions in `dashboard/utils/data.js` are copied from a video-player plugin ("Clean player with basic controls", …).
 - Demo labels vs URLs: "Typewriter" → theme-7, "Stretch Wave" → theme-8 while CSS suggests type7 = Stretch Wave, type8 = Typewriter.
-- `ThemeSwitcher` uses text domain `counters-block` for its button label.
-- i18n npm scripts generate `animated-text` domain files, code uses `animated-text-block`.
+- ~~`ThemeSwitcher` uses text domain `counters-block`~~ and ~~i18n npm scripts generate `animated-text` domain files~~ → fixed 2026-12-06 (see Resolved).
 - `textAlign` attribute has no UI control (only set via transforms).
 - Settings.js destructuring defaults for `gsapAnimation` differ from block.json (e.g. perspectiveDepth 800 vs 500, scaleY 0.5 vs 0.2, animateType 'wave' vs 'glitch'); they're unused in free.
 
 ## Dead / unused code
-- `ATBPlugin::renderTemplate()` (duplicate of `displayContent`).
-- `atb-view` script & style + `fontAwesome` registered on every admin page; only `atb-view` style is used (as dependency of dashboard css).
+- ~~`ATBPlugin::renderTemplate()`~~ → removed 2026-12-06.
+- `atb-view` script & style + `animated-text-block-font-awesome` registered on every admin page; only `atb-view` style is used (as dependency of dashboard css).
 - Settings.js: `alertAnimationSpeed/alertRandomColor/alertShadow` state, unused imports (`PanelRow` used; `withSelect` props `device`, `siteURL` unused), commented-out `ProModal`.
 - `src/utils/options.js`: `FeaturesPro`, `splitText`, `animateTypeOptions`, `proFeatures`, `helpfulLinks` unused.
-- `src/utils/data.js`: `siteURL`, `dashPrefix`, `animatedIcon`, `pricingPage` unused (except via imports in Settings: `pluginSlug`, `animatedTextDocs`).
+- `src/utils/data.js`: `siteURL`, `dashPrefix`, `pricingPage` unused (`animatedIcon`, a remote ps.w.org URL, was deleted 2026-12-06) (except via imports in Settings: `pluginSlug`, `animatedTextDocs`).
 - Commented-out old TypeTwo implementation at top of `TypeTwo.js`.
 - `src/utils/proModal.zip` (archived component), `assets/images/*` (marketing gifs), repo zips.
 - `dashboard/post.js` `#ttbCopyBtn` handler; `.bPlAdminDetails` CSS.
@@ -40,12 +39,14 @@ Found during the initial exploration (2026-12-05). **None of these are fixed** �
 
 ## WordPress.org compliance (from the 2026-12-05 audit; full details in `../ANIMATED-TEXT-BLOCK-PLUGIN-REVIEW-AUDIT.md`)
 - Before the next WP.org review, GitHub must match the release: push the current source to `bPlugins/animated-text-block-wp` and create a tag with the release version. The readme's Source Code section says each release is tagged. The GitHub repo still has the old GSAP code and lacks the new files. (All Source Code links are in the readme now; see Resolved.)
-- `dashboard.css` @imports Google Fonts Lato/Roboto (from `bpl-tools/Admin/style.scss:3`; loads only on the plugin's Dashboard/Deal admin pages). Admin images come from bplugins.com and ps.w.org. (The CodePen S3 font is fixed; see Resolved.)
-- The promo banner echoes inline `<style>`/`<script>` (plugin screens only; Plugin Check doesn't flag it). (Freemius-lite global admin assets were fixed; see Resolved.)
-- `public/css/animate.min.css` is Animate.css 3.x (registered as 4.1.1), with a global `body{}` rule and no license header.
-- The plugin's own admin pages (the opt-in page and the Dashboard; since 2026-12-05 the CPT list no longer does) load images and fonts from ps.w.org, img.freemius.com, bplugins.com and Google Fonts. The opt-in JS also requests `ps.w.org/undefined/assets/icon-128x128.png` (an SDK bug).
+- ~~`dashboard.css` @imports Google Fonts; admin images from bplugins.com and ps.w.org~~ → fixed 2026-12-06 (local fonts and images; see Resolved). The Pricing/Compare tabs still fetch `api.bplugins.com` and the Demos tab iframes `bblockswp.com` on click (both disclosed in the readme).
+- `public/css/animate.min.css` is the 2012 Animate.css shipped with Textillate (not 3.x/4.1.1), with a global `body{-webkit-backface-visibility:hidden}` rule. Kept unchanged (decision Q5); since 2026-12-06 it has its licence header and is registered with `ATB_VERSION`.
+- Block typography can load a user-picked Google font from fonts.googleapis.com (bpl-tools `getTypoCSS().googleFontLink`); disclosed in the readme only (decision Q2).
 
 ## Resolved
+- **2026-12-06 — WP.org review-sheet fixes (see `../WPORG-SHEET-ISSUES-PLAN.md` and CHANGELOG):** Textillate/Lettering stored XSS escaped (#18); Style.js values sanitised with a local `css()` helper (#37); shortcode renders only the first ATB block and `renderTemplate()` removed (#38); CPT `template_lock` removed (#48); dashboard Google Fonts self-hosted and the notice-hiding rule dropped via `build-tools/strip-admin-remote-css.js` (#4, #10, #35); dashboard images bundled (#2, #52, #56); `ATB_VERSION` localhost branch removed; text domain `counters-block` and legacy `animated-text*` language files fixed (#15, #20); ABSPATH guard in generated `*.asset.php` and `index.php` (#31); `uninstall.php` without `WP_PLUGIN_DIR` (#14); Animate.css licence header + real version string (#24); minimal Pro-lock CSS cleanup + `licenseActiveNonce` removed (#50); readme disclosures/corrections (#3, #8, #9, #25, #43, #44). All verified identical for old content with the baseline capture.
+- **2026-12-06 — Black Friday Deal page and promo banner removed:** `includes/admin/Deal.php`, `includes/class-atb-promo-banner.php`, `assets/images/icon.svg`, the `#atbDeal` mount and `dealPageInfo`; the action link is always "Upgrade to Pro". The banner's inline `<style>`/`<script>` issue is gone with it. See CHANGELOG 2026-12-06.
+- **2026-12-06 — Freemius-lite SDK removed:** `vendor/freemius-lite`, the `atb_fs()` init, the opt-in screen/notice/telemetry, `assets/js/fs.js`, the SDK parts of `uninstall.php` and `gulp-freemius-deploy` are gone. The local SDK patches listed below no longer apply. See CHANGELOG 2026-12-06.
 - **2026-12-05 — Leftovers of the technical-issues report (Plugin Check, editor CSS, uninstall):**
   - Promo banner:
     - The icon is now bundled at `assets/images/icon.svg`, the same artwork as the WP.org icon. This fixes the Plugin Check `Offloading.OffloadedContent` ERROR.
