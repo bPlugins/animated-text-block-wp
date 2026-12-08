@@ -140,7 +140,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 This plugin ships compiled (minified) JavaScript and CSS. The full, human-readable source code of every compiled file is publicly available:
 
 * Plugin source (`build/`): https://github.com/bPlugins/animated-text-block-wp
-* Shared library bpl-tools (imported into `build/`): https://github.com/bPlugins/bpl-tools - every file in `build/` of this release is built with bpl-tools version 2.0.0 (https://github.com/bPlugins/bpl-tools/tree/v2.0.0).
+* Shared library bpl-tools (imported into `build/`): https://github.com/bPlugins/bpl-tools - every file in `build/` of this release is built with bpl-tools version 2.0.1 (https://github.com/bPlugins/bpl-tools/tree/v2.0.1).
 
 Source files in the plugin repository: block editor and frontend code in `src/`, admin dashboard code in `dashboard/`, build helpers in `build-tools/`.
 
