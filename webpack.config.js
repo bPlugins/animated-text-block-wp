@@ -35,6 +35,24 @@ module.exports = {
 				test: /bpl-tools[\\/]Admin[\\/]style\.scss$/,
 				enforce: 'pre',
 				use: [require.resolve('./build-tools/strip-admin-remote-css.js')]
+			},
+			// Give the bpl-tools gettext calls this plugin's text domain (and reword a few bpl-tools strings)
+			{
+				test: /\.js$/,
+				include: [path.resolve(__dirname, 'src'), path.resolve(__dirname, 'dashboard'), path.resolve(__dirname, '../bpl-tools')],
+				exclude: /node_modules/,
+				enforce: 'pre',
+				use: [{
+					loader: path.resolve(__dirname, 'build-tools/bpl-tools-i18n-loader.js'),
+					options: {
+						domain: 'animated-text-block',
+						replace: {
+							'Go %s Pro & Unlock More!': 'Get more with %s Pro',
+							'Ready to unlock everything?': 'Want every feature?',
+							'See exactly what unlocks when you upgrade.': 'See exactly what Pro adds.'
+						}
+					}
+				}]
 			}
 		]
 	},
@@ -47,6 +65,11 @@ module.exports = {
 		new webpack.NormalModuleReplacementPlugin(
 			/bpl-tools[\\/]Components[\\/]CustomCodeEditor[\\/]CustomCodeEditor\.js$/,
 			path.resolve(__dirname, 'build-tools/stub-custom-code-editor.js')
+		),
+		// The dashboard sets no video, so the bpl-tools video player (with its YouTube iframe) is never shown: ship an empty component
+		new webpack.NormalModuleReplacementPlugin(
+			/bpl-tools[\\/]Admin[\\/]Overview[\\/]VideoPlayer\.js$/,
+			path.resolve(__dirname, 'build-tools/stub-video-player.js')
 		),
 		// Add a direct-access guard to the generated build/*.asset.php files (WordPress includes them with ABSPATH defined)
 		{

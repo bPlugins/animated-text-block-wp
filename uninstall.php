@@ -16,13 +16,14 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
  * Delete this plugin's data on the current site.
  */
 function animated_text_block_uninstall_delete_site_data() {
-	if ( ! get_option( 'atbDeleteDataOnUninstall', false ) ) {
+	// The setting was stored as 'atbDeleteDataOnUninstall' up to 1.2.9; that value counts until it is saved again.
+	if ( ! get_option( 'animated_text_block_delete_data_on_uninstall', get_option( 'atbDeleteDataOnUninstall', false ) ) ) {
 		return;
 	}
 
 	// Saved shortcodes (custom post type "animated-text-block"), with their meta and revisions.
 	// Every status, including trash and auto-draft (which 'any' would skip).
-	$atb_post_ids = get_posts(
+	$animated_text_block_post_ids = get_posts(
 		array(
 			'post_type'   => 'animated-text-block',
 			'post_status' => array_keys( get_post_stati() ),
@@ -30,16 +31,17 @@ function animated_text_block_uninstall_delete_site_data() {
 			'fields'      => 'ids',
 		)
 	);
-	foreach ( $atb_post_ids as $atb_post_id ) {
-		wp_delete_post( $atb_post_id, true );
+	foreach ( $animated_text_block_post_ids as $animated_text_block_post_id ) {
+		wp_delete_post( $animated_text_block_post_id, true );
 	}
 
 	// Plugin options.
-	$atb_options = array(
+	$animated_text_block_options = array(
+		'animated_text_block_delete_data_on_uninstall',
 		'atbDeleteDataOnUninstall',
 	);
-	foreach ( $atb_options as $atb_option ) {
-		delete_option( $atb_option );
+	foreach ( $animated_text_block_options as $animated_text_block_option ) {
+		delete_option( $animated_text_block_option );
 	}
 }
 

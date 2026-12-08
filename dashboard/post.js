@@ -14,6 +14,15 @@ window.copyBPlAdminShortcode = function (postID) {
   tooltip.innerHTML = "Copied Successfully!";
 }
 
+// Shortcode column of the Animated Text list: clicking the shortcode copies it (bound here, no inline onclick in the markup)
+document.addEventListener('click', function (event) {
+  var input = event.target.closest && event.target.closest('.bPlAdminShortcode input');
+  if (!input) {
+    return;
+  }
+  window.copyBPlAdminShortcode(input.parentNode.id.replace('bPlAdminShortcode-', ''));
+});
+
 
 document.addEventListener('DOMContentLoaded', () => {
   const copyBtn = document.getElementById('ttbCopyBtn');

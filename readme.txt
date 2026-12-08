@@ -1,5 +1,5 @@
 === Animated Text Block ===
-Contributors:  bplugins, abuhayat, shihabshamim, farazi1
+Contributors: bplugins, abuhayat, shihabshamim, farazi1
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: text block, animated text, text animation, animation text block
 Requires at least: 6.5
@@ -13,7 +13,7 @@ Animated Text Block – Add dynamic, customizable text animations to your WordPr
 
 == Description ==
 
-The #1 No-Code Animated Text Block Plugin – Trusted by 4000+ Websites Worldwide
+Add animated headlines and text to any page, no code needed.
 
 [**Animated Text Block**](https://bplugins.com/products/animated-text-block/) | [**Documentation**](https://bplugins.com/docs/animated-text-block/) | [**Pricing**](https://bplugins.com/products/animated-text-block/pricing/) | [**Support**](https://bplugins.com/support/) | [**Demo**](https://bplugins.com/products/animated-text-block/#demos)
 
@@ -35,9 +35,9 @@ The #1 No-Code Animated Text Block Plugin – Trusted by 4000+ Websites Worldwid
 - **Multiple Animated Sentences**: Animate several sentences one after another (separate them with `|`).
 
 
-= Upgrade to [Animated Text Block] Pro and unlock powerful features to enhance your experience! =
+= Pro Features =
+The following features are part of the separate Animated Text Block Pro plugin. They are not included in this free plugin.
 
-= 🚀 Pro Features = 
 - **Multiple Themes**: Choose from a variety of pre-designed themes for unique text animations.
 - **Advanced Animations**: Apply smooth and dynamic animations to your text for a more engaging presentation.
 - **Custom Fonts & Styles**:  Choose from a wide range of fonts, colors, and text styles to match your brand.
@@ -74,22 +74,8 @@ The #1 No-Code Animated Text Block Plugin – Trusted by 4000+ Websites Worldwid
 
 ### ⭐ Check out the Parent Plugin of this plugin-
 
-🔥 **[B Blocks](https://bblockswp.com)** – Best gutenberg blocks collections for WordPress.
+🔥 **[B Blocks](https://bblockswp.com)** – A collection of Gutenberg blocks for WordPress.
 
-
-### ⭐ Check out our other WordPress Plugins-
-
-🔥 **[Html5 Audio Player](https://bplugins.com/products/html5-audio-player)** – Best audio player plugin for WordPress.
-
-🔥 **[Html5 Video Player](https://bplugins.com/products/html5-video-player)** – Best video player plugin for WordPress.
-
-🔥 **[PDF Poster](https://bplugins.com/products/pdf-poster)** – A fully-featured PDF Viewer Plugin for WordPress.
-
-🔥 **[Document Embedder](https://bplugins.com/products/document-embedder)** – Best WordPress Document Embedder Plugin.
-
-🔥 **[3D Viewer](https://bplugins.com/products/3d-viewer)** – Display interactive 3D models on the webs.
-
-🔥 **[Advanced Post Block](https://bplugins.com/products/advanced-post-block)** – Best Post Display Plugin for WordPress.
 
 
 == Installation ==
@@ -135,26 +121,26 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Screenshots ==
 
-1. Theme 9
-2. Theme 1
-3. Theme 2
-4. Theme 3
-5. Theme 4
-6. Theme 5
-7. Theme 6
-8. Theme 7
-9. Theme 8
-10. Theme 10
-11. Default
-12. Setting
+1. Theme 9 (Pro plugin only)
+2. Theme 1 (Pro plugin only)
+3. Wave Reveal style (Theme 2)
+4. Zoom style (Theme 3)
+5. Swaying style (Theme 4)
+6. Theme 5 (Pro plugin only)
+7. Theme 6 (Pro plugin only)
+8. Theme 7 (Pro plugin only)
+9. Theme 8 (Pro plugin only)
+10. Theme 10 (Pro plugin only)
+11. Default style
+12. Block settings
 
 
 == Source Code ==
 
 This plugin ships compiled (minified) JavaScript and CSS. The full, human-readable source code of every compiled file is publicly available:
 
-* Plugin source (`build/`): https://github.com/bPlugins/animated-text-block-wp - each release is tagged with its version number, and that tag matches the files in this release.
-* Shared library bpl-tools (imported into `build/`): https://github.com/bPlugins/bpl-tools - in this release the admin dashboard (`build/dashboard.*`) is built with bpl-tools version 2.0.0 (https://github.com/bPlugins/bpl-tools/tree/v2.0.0), and the block editor and frontend files (`build/index.*`, `build/view.*`) with bpl-tools commit `4f63ee3` (https://github.com/bPlugins/bpl-tools/commit/4f63ee38fec0034621560829b70966cdf3fb2592).
+* Plugin source (`build/`): https://github.com/bPlugins/animated-text-block-wp
+* Shared library bpl-tools (imported into `build/`): https://github.com/bPlugins/bpl-tools - every file in `build/` of this release is built with bpl-tools version 2.0.0 (https://github.com/bPlugins/bpl-tools/tree/v2.0.0).
 
 Source files in the plugin repository: block editor and frontend code in `src/`, admin dashboard code in `dashboard/`, build helpers in `build-tools/`.
 
@@ -172,9 +158,10 @@ This plugin uses the following third-party libraries:
 
 * [Textillate.js](https://github.com/jschr/textillate) 0.4.1 with [Lettering.js](https://github.com/davatron5000/Lettering.js) 0.6.1 - MIT License (bundled at `public/js/jquery.textillate.min.js`; Lettering.js is patched locally to insert the text as plain text, not HTML).
 * [Animate.css](https://github.com/animate-css/animate.css) by Dan Eden, the 2012 edition distributed with Textillate.js - MIT-style license, text in the file header (bundled at `public/css/animate.min.css`).
-* [Font Awesome Free](https://fontawesome.com/) 6.4.2 - Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License (bundled at `assets/css/font-awesome.min.css` and `assets/webfonts/`).
-* [Anybody](https://github.com/Etcetera-Type-Co/Anybody) variable font by Etcetera Type Co. - SIL OFL 1.1 (bundled at `assets/webfonts/Anybody-VF.woff2`, license in `assets/webfonts/Anybody-OFL.txt`; loaded locally, no external font request).
-* [Lato](https://github.com/latofonts/lato-source) by Łukasz Dziedzic and [Roboto](https://github.com/googlefonts/roboto-classic) by The Roboto Project Authors - SIL OFL 1.1 (bundled at `assets/webfonts/lato-*.woff2` and `roboto-*.woff2`, licenses in `assets/webfonts/Lato-OFL.txt` and `Roboto-OFL.txt`; used by the admin dashboard and loaded locally, no external font request).
+* [Font Awesome Free](https://fontawesome.com/) 6.4.2 - Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License (bundled at `assets/css/font-awesome.min.css` and `assets/webfonts/fa-*.ttf`).
+* [Anybody](https://github.com/Etcetera-Type-Co/Anybody) variable font by Etcetera Type Co. - SIL OFL 1.1 (bundled at `build/fonts/Anybody-VF.*.woff2`, license in `assets/webfonts/Anybody-OFL.txt`; loaded locally, no external font request).
+* [Lato](https://github.com/latofonts/lato-source) by Łukasz Dziedzic and [Roboto](https://github.com/googlefonts/roboto-classic) by The Roboto Project Authors - SIL OFL 1.1 (bundled at `build/fonts/lato-*.woff2` and `build/fonts/roboto-*.woff2`, licenses in `assets/webfonts/Lato-OFL.txt` and `Roboto-OFL.txt`; used by the admin dashboard and loaded locally, no external font request).
+* JavaScript libraries compiled into `build/`: immer 10.1.1 (https://github.com/immerjs/immer), React Router 7.1.5 with react-router-dom (https://github.com/remix-run/react-router) and its helpers cookie 0.4.2 (https://github.com/jshttp/cookie), set-cookie-parser 2.7.1 (https://github.com/nfriedly/set-cookie-parser) and turbo-stream 2.4.0 (https://github.com/jacob-ebey/turbo-stream, ISC License), dnd kit (@dnd-kit/core 6.3.1, sortable 10.0.0, modifiers 9.0.0, utilities 3.2.2, accessibility 3.1.1 – https://github.com/clauderic/dnd-kit), select-pure 0.6.3 (https://github.com/dudyn5ky1/select-pure), the `react-dom/client` entry of React DOM 18.3.1 (https://github.com/facebook/react; React itself comes from WordPress) and the css-loader 6.11.0 runtime helper (https://github.com/webpack-contrib/css-loader). All MIT License unless noted.
 
 = bpl-tools =
 * Source / GitHub: https://github.com/bPlugins/bpl-tools
@@ -232,6 +219,10 @@ The plugin itself (not bpl-tools) uses these services:
 - **Improved**: Demos in the admin dashboard open on the demo site in a new tab instead of inside the dashboard.
 - **Improved**: Buy buttons in the admin dashboard open the Freemius hosted checkout in a new tab; no checkout script is bundled anymore.
 - **Improved**: WordPress.org guideline fixes: prefixed asset handles, direct access protection for generated PHP files, locally bundled dashboard images and fonts, and an External services section in this readme.
+- **Improved**: Plugin code uses the `animated_text_block` prefix. The "delete data on uninstall" setting is read from its old name until it is saved again.
+- **Improved**: Admin and editor strings, including those from the shared bpl-tools library, carry the `animated-text-block` text domain, and the editor and dashboard scripts load their translations.
+- **Changed**: No upgrade cards in the block settings, and the Plugins screen link uses the normal WordPress colour.
+- **Improved**: The block's plain-text fallback is in a `<noscript>` element (shown only when JavaScript is off), the shortcode copy field in the admin list uses no inline script, and unused images and font copies are no longer shipped.
 
 = 1.2.9 - 02 Dec 26 =
 - **New**: Added a Black Friday deal page with live sale prices; the promotional banner and plugin action link now open it.

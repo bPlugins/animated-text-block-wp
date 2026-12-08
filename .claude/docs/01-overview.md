@@ -22,7 +22,7 @@ Author: bPlugins (package.json author: Wasek Bellah). License GPLv3. Requires WP
 | Help & Demos dashboard | Animated Text → Help & Demos | Welcome, Demos, Pricing, Feature Comparison, Settings (delete data on uninstall) |
 
 ## Free vs Pro
-The free code contains **upsell placeholders** (`AdvertiseCard` from bpl-tools) where Pro controls live: animation speed, repeat delay, effects, random color, text shadow, width, etc. Pro-only themes/ids referenced in config/CSS but **not rendered** in free: `type1` (3D Orbit), `type5` (Axis Wave), `type6` (Elastic Drop), `type7` (Stretch Wave), `type8` (Typewriter), `type9` (Flourish), `type10` (Shaky TV), plus Pro styles Highlight, Text Scroll, Modern Effects and the Trigger & Playback panel (Pro changelog 1.2.6). Pro build is a separate plugin `animated-text-block-pro`; `atb_fs()->set_basename()` deactivates the other copy if both are active.
+The free code contains **upsell placeholders** (`AdvertiseCard` from bpl-tools) where Pro controls live: animation speed, repeat delay, effects, random color, text shadow, width, etc. Pro-only themes/ids referenced in CSS (their presets left `themeSwitch` on 2026-12-08) but **not rendered** in free: `type1` (3D Orbit), `type5` (Axis Wave), `type6` (Elastic Drop), `type7` (Stretch Wave), `type8` (Typewriter), `type9` (Flourish), `type10` (Shaky TV), plus Pro styles Highlight, Text Scroll, Modern Effects and the Trigger & Playback panel (Pro changelog 1.2.6). Pro build is a separate plugin `animated-text-block-pro`; `atb_fs()->set_basename()` deactivates the other copy if both are active.
 
 ### Theme id ↔ display name map
 | id | Name | In free? | Evidence |

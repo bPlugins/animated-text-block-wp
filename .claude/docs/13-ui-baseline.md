@@ -89,7 +89,7 @@ The default theme flies characters in from far left (`fadeInLeftBig`), so mid-an
 
 ### Server markup (render.php), both pages
 ```html
-<div aria-hidden="true" style="display:none;">Animated text for animation</div>
+<div aria-hidden="true" style="display:none;">Animated text for animation</div>   (2026-12-08: now <noscript>Animated text for animation</noscript>; layout checked identical)
 <div class="align wp-block-atb-animated-text" id='atbAnimatedText-{n}' data-attributes='{…json…}'></div>
 ```
 The wrapper carries a bare `align` class (from the empty `align` attribute). After hydration `data-attributes` is removed and the wrapper contains `<style>` + `.atbAnimatedText {theme}`.

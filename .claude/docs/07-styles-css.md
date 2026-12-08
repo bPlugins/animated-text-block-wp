@@ -8,7 +8,7 @@ Key selectors (`prefix = atbAnimatedText`):
 - `mainSl = #id` → `display:flex; justify-content: {alignment}`
 - `animatedTextSl = #id .atbAnimatedText` → `text-align: {textAlign}`, background, `padding`, border
 - `#id .atbAnimatedText .content` → typography (`getTypoCSS`, font family disabled for type7), `color`, `text-align: {textAlignment}`, text-shadow when `gsapAnimation.isTextShadow`
-- Google font `<link>`/@import from `getTypoCSS('', typography).googleFontLink` (only main typography; prefix/suffix families are not loaded)
+- Google font `<link>`/@import from `getTypoCSS('', typography).googleFontLink` (only main typography; prefix/suffix families are not loaded). bpl-tools v2.0.0 returns an empty link unless `setGoogleFonts(true)` was called; `src/utils/googleFonts.js` (imported first by `src/index.js` and `src/view.js`) does that, so the behaviour is the same as before v2.0.0. The per-block "Load Google Font" switch (`isUploadFont`) still turns it off.
 - Per-theme prefix/suffix selectors get `prefixTypo`/`suffixTypo` + `prefixColor`/`suffixColor`:
   - default: `.default .defaultTheme .prefix-text|.suffix-text`
   - type2–type7, type9: `.typeN .content .prefix-text|.suffix-text`

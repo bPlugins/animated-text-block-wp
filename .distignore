@@ -11,3 +11,5 @@
 *.zip
 *.map
 *.stackdump
+# Source copies of the fonts webpack bundles into build/fonts/ (Font Awesome .ttf files and the *-OFL.txt licenses still ship)
+/assets/webfonts/*.woff2

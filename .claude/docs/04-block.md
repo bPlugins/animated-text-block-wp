@@ -68,7 +68,7 @@ Transforms:
 ```php
 if ( ! defined( 'ABSPATH' ) ) { exit; }   // added 2026-12-05 (direct-access guard)
 $id = wp_unique_id('atbAnimatedText-');
-<div aria-hidden="true" style="display:none;">{esc_html content}</div>
+<noscript>{esc_html content}</noscript>   <!-- since 2026-12-08; before: <div aria-hidden="true" style="display:none;"> -->
 <div {get_block_wrapper_attributes()} id='{id}' data-attributes='{esc_attr(wp_json_encode($attributes))}'></div>
 ```
 The wrapper gets class `wp-block-atb-animated-text` (+ `alignwide/alignfull`).

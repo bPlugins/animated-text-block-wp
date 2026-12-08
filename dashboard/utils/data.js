@@ -177,6 +177,8 @@ export const welcomeInfo = (adminUrl = '') => ({
     "<strong>Removed:</strong> The Black Friday deal page, the promotional banner and the bundled Freemius SDK.",
     "<strong>Improved:</strong> Demos open on the demo site in a new tab, and buy buttons open the Freemius hosted checkout in a new tab.",
     "<strong>Improved:</strong> WordPress.org guideline fixes (prefixed asset handles, direct access protection, local dashboard images and fonts).",
+    "<strong>Improved:</strong> Plugin code uses the animated_text_block prefix, and all admin and editor strings can be translated.",
+    "<strong>Changed:</strong> No upgrade cards in the block settings; the Plugins screen link uses the normal WordPress colour.",
   ],
 },
         {

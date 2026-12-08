@@ -5,7 +5,6 @@ import { PanelBody, PanelRow, TabPanel, TextareaControl, ToggleControl, SelectCo
 import { Label, Background, ColorControl, BtnGroup, Typography, HelpPanel } from '../../../../../bpl-tools/Components';
 import { BorderControl, SpaceControl } from '../../../../../bpl-tools/Components/Deprecated';
 import { tabController } from '../../../../../bpl-tools/utils/functions';
-import { AdvertiseCard } from '../../../../../bpl-tools/ProControls/AdvertiseCard';
 
 import { pluginSlug, animatedTextDocs } from '../../../utils/data';
 import { generalStyleTabs } from '../../../utils/options';
@@ -39,7 +38,7 @@ const Settings = ({ attributes, setAttributes }) => {
 	]
 
 	const { theme = {} } = options;
-	const { animationSpeed = 30, perspectiveDepth = 800, enableOscillation = true, repeatBehavior, repeatDelay = 2, animationEffect = "default", autoRepeat = true, transformOrigin = 400, randomColor = false, isTextShadow = false, textShadow = [], fontStretch = "200%", animationDuration = 1, waveEffect = 25, easeType = "elastic(0.3, 0.2)", scaleX = 1.5, scaleY = 0.5, typingSpeed, reStartTime = 1000, animateType = 'wave' } = gsapAnimation;
+	const { animationSpeed = 30, perspectiveDepth = 800, enableOscillation = true, repeatBehavior, repeatDelay = 2, animationEffect = "default", autoRepeat = true, transformOrigin = 400, randomColor = false, textShadow = [], fontStretch = "200%", animationDuration = 1, waveEffect = 25, easeType = "elastic(0.3, 0.2)", scaleX = 1.5, scaleY = 0.5, typingSpeed, reStartTime = 1000, animateType = 'wave' } = gsapAnimation;
 
 	return <>
 		<InspectorControls>
@@ -72,14 +71,7 @@ const Settings = ({ attributes, setAttributes }) => {
 							}
 						/>
 
-					<AdvertiseCard planLink="/wp-admin/edit.php?post_type=animated-text-block&page=atb_demo_page#/pricing" />
 
-						{
-							("type1" === theme) && <>
-					<AdvertiseCard planLink="/wp-admin/edit.php?post_type=animated-text-block&page=atb_demo_page#/pricing" />
-
-							</>
-						}
 
 					</PanelBody>
 
@@ -166,68 +158,13 @@ const Settings = ({ attributes, setAttributes }) => {
 							</>
 						}
 
-						{
-							"type1" === theme && <>
-								<PanelBody className='bPlPanelBody' title={__('Animation Control', 'animated-text-block')}>
 
-									{/* Animation speed control */}
-						<AdvertiseCard planLink="/wp-admin/edit.php?post_type=animated-text-block&page=atb_demo_page#/pricing" />
 
-								</PanelBody>
-							</>
-						}
 
-						{
-							"type2" === theme && <>
-								<PanelBody className='bPlPanelBody' title={__('Animation Control', 'animated-text-block')}>
-									{/* Animation speed control */}
-									<AdvertiseCard planLink="/wp-admin/edit.php?post_type=animated-text-block&page=atb_demo_page#/pricing" />
-								</PanelBody>
-							</>
-						}
 
-						{
-							"type3" === theme && <>
-								<PanelBody className='bPlPanelBody' title={__('Animation Control', 'animated-text-block')}>
 
-									{/* Animation speed control */}
-									<AdvertiseCard planLink="/wp-admin/edit.php?post_type=animated-text-block&page=atb_demo_page#/pricing" />
-								</PanelBody>
 
-								<AdvertiseCard planLink="/wp-admin/edit.php?post_type=animated-text-block&page=atb_demo_page#/pricing" />
 
-							</>
-						}
-
-						{
-							"type4" === theme && <>
-								<AdvertiseCard planLink="/wp-admin/edit.php?post_type=animated-text-block&page=atb_demo_page#/pricing" />
-							</>
-						}
-
-						{
-							"type5" === theme && <>
-								<AdvertiseCard planLink="/wp-admin/edit.php?post_type=animated-text-block&page=atb_demo_page#/pricing" />
-							</>
-						}
-
-						{
-							"type6" === theme && <>
-								<AdvertiseCard planLink="/wp-admin/edit.php?post_type=animated-text-block&page=atb_demo_page#/pricing" />
-							</>
-						}
-
-						{
-							"type7" === theme && <>
-								<AdvertiseCard planLink="/wp-admin/edit.php?post_type=animated-text-block&page=atb_demo_page#/pricing" />
-							</>
-						}
-
-						{
-							"type8" === theme && <>
-								<AdvertiseCard planLink="/wp-admin/edit.php?post_type=animated-text-block&page=atb_demo_page#/pricing" />
-							</>
-						}
 
 						{/* Suffix Contents section */}
 
@@ -241,7 +178,6 @@ const Settings = ({ attributes, setAttributes }) => {
 						{
 							"type9" === theme && <>
 
-								<AdvertiseCard planLink="/wp-admin/edit.php?post_type=animated-text-block&page=atb_demo_page#/pricing" />
 
 								{/* Show typingSpeed dynamically for its duration */}
 								{alertAnimationSpeed !== null && (
@@ -252,11 +188,6 @@ const Settings = ({ attributes, setAttributes }) => {
 							</>
 						}
 
-						{
-							"type10" === theme && <>
-								<AdvertiseCard planLink="/wp-admin/edit.php?post_type=animated-text-block&page=atb_demo_page#/pricing" />
-							</>
-						}
 					</PanelBody>
 				</>}
 
@@ -298,7 +229,6 @@ const Settings = ({ attributes, setAttributes }) => {
 
 						{
 							("type3" === theme) && <>
-								<AdvertiseCard planLink="/wp-admin/edit.php?post_type=animated-text-block&page=atb_demo_page#/pricing" />
 
 								{
 									randomColor ? "" : <ColorControl label={__('Color:', 'animated-text-block')} value={color} onChange={val => setAttributes({ color: val })} />
@@ -308,7 +238,6 @@ const Settings = ({ attributes, setAttributes }) => {
 
 						{
 							("type9" === theme) && <>
-								<AdvertiseCard planLink="/wp-admin/edit.php?post_type=animated-text-block&page=atb_demo_page#/pricing" />
 
 								{/* Show typingSpeed dynamically for its duration */}
 								{alertRandomColor !== null && (
@@ -326,7 +255,6 @@ const Settings = ({ attributes, setAttributes }) => {
 
 						{
 							"type9" === theme ? <>
-								<AdvertiseCard planLink="/wp-admin/edit.php?post_type=animated-text-block&page=atb_demo_page#/pricing" />
 
 								{/* Show typingSpeed dynamically for its duration */}
 								{alertShadow !== null && (
@@ -335,18 +263,7 @@ const Settings = ({ attributes, setAttributes }) => {
 									</p>
 								)}
 
-								{
-									isTextShadow &&
-									<AdvertiseCard planLink="/wp-admin/edit.php?post_type=animated-text-block&page=atb_demo_page#/pricing" />
-								}
-							</> : <>
-								<AdvertiseCard planLink="/wp-admin/edit.php?post_type=animated-text-block&page=atb_demo_page#/pricing" />
-
-								{
-									isTextShadow &&
-									<AdvertiseCard planLink="/wp-admin/edit.php?post_type=animated-text-block&page=atb_demo_page#/pricing" />
-								}
-							</>
+							</> : null
 						}
 
 						<SpaceControl className='mt20' label={__('Padding:', 'animated-text-block')} value={padding} onChange={val => setAttributes({ padding: val })} defaults={{ vertical: '15px', horizontal: '15px' }} />

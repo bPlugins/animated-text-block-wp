@@ -70,7 +70,7 @@ Markup: `<div class="content"> prefix <div class="wrapper"><h1 class="txt">{cont
 - Swaying (`type4`): the old second tween (`fontStretch: 100%` after an infinite stagger) could never start, so it was dropped. Chars yo-yo opacity 0↔1 together with fontStretch/x.
 
 ## Pro-only ids (no component in free)
-`type1`, `type5`–`type10`: CSS (`style.scss`), selectors (`Style.js`), presets (`themeSwitch`) and Settings branches exist, but `SwitchTheme`/`ThemeSwitch` return `null`. See name map in [01-overview.md](01-overview.md).
+`type1`, `type5`–`type10`: CSS (`style.scss`), selectors (`Style.js`), Settings branches exist (their `themeSwitch` presets were removed on 2026-12-08; the free picker never offered them), but `SwitchTheme`/`ThemeSwitch` return `null`. See name map in [01-overview.md](01-overview.md).
 
 ## Theme presets — `themeSwitch(theme, attributes)` (`src/utils/config.js`)
 Called when the user picks a style (inspector select or toolbar switcher). Uses `immer.produce` to set `options.theme` and reset content + styling to a preset:

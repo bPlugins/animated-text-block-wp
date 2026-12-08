@@ -36,16 +36,16 @@ if (version_compare(PHP_VERSION, '7.1', '<')) {
 
 // When Animated Text Block Pro is active it replaces this free plugin, so the free code does not load.
 if (! (in_array('animated-text-block-pro/plugin.php', (array) get_option('active_plugins', []), true) || (is_multisite() && array_key_exists('animated-text-block-pro/plugin.php', (array) get_site_option('active_sitewide_plugins', []))))) {
-	define('ATB_VERSION', '1.3.0');
-	define('ATB_DIR_URL', plugin_dir_url(__FILE__));
-	define('ATB_DIR_PATH', plugin_dir_path(__FILE__));
+	define('ANIMATED_TEXT_BLOCK_VERSION', '1.3.0');
+	define('ANIMATED_TEXT_BLOCK_DIR_URL', plugin_dir_url(__FILE__));
+	define('ANIMATED_TEXT_BLOCK_DIR_PATH', plugin_dir_path(__FILE__));
 
 
 	// ... Your plugin's main file logic ...
 
 
-	if (!class_exists('ATBPlugin')) {
-		class ATBPlugin
+	if (!class_exists('AnimatedTextBlockPlugin')) {
+		class AnimatedTextBlockPlugin
 		{
 
 			public function __construct()
@@ -58,13 +58,13 @@ if (! (in_array('animated-text-block-pro/plugin.php', (array) get_option('active
 				add_action('admin_enqueue_scripts', [$this, 'adminEnqueueScripts']);
 
 				// dashboard settings (delete data on uninstall)
-				add_action('wp_ajax_atbSaveUninstallOption', [$this, 'atbSaveUninstallOption']);
+				add_action('wp_ajax_animated_text_block_save_uninstall_option', [$this, 'saveUninstallOption']);
 
 				// Post Type function hooks 
-				add_action('init', array($this, 'atb_animated_text_block_post_type'));
+				add_action('init', array($this, 'registerPostType'));
 
 				// shortcode type function hooks 
-				add_shortcode('animated-text', [$this, 'atb_shortcode_handler']);
+				add_shortcode('animated-text', [$this, 'renderShortcode']);
 
 				//manage column 
 				add_filter('manage_animated-text-block_posts_columns', [$this, 'animatedTextManageColumns'], 10);
@@ -77,8 +77,8 @@ if (! (in_array('animated-text-block-pro/plugin.php', (array) get_option('active
 			function animatedTextManageColumns($defaults)
 			{
 				unset($defaults['date']);
-				$defaults['shortcode'] = 'ShortCode';
-				$defaults['date'] = 'Date';
+				$defaults['shortcode'] = __('ShortCode', 'animated-text-block');
+				$defaults['date'] = __('Date', 'animated-text-block');
 				return $defaults;
 			}
 
@@ -87,13 +87,13 @@ if (! (in_array('animated-text-block-pro/plugin.php', (array) get_option('active
 			{
 				if ($column_name == 'shortcode') {
 					echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr($post_ID) . '">
-				 <input value="[animated-text id=' . esc_attr($post_ID) . ']" onclick="copyBPlAdminShortcode(\'' . esc_attr($post_ID) . '\')" readonly>
-				 <span class="tooltip">Copy To Clipboard</span>
+				 <input value="[animated-text id=' . esc_attr($post_ID) . ']" readonly>
+				 <span class="tooltip">' . esc_html__('Copy To Clipboard', 'animated-text-block') . '</span>
 			 </div>';
 				}
 			}
 
-			public function atb_shortcode_handler($atts)
+			public function renderShortcode($atts)
 			{
 				$atts = shortcode_atts(['id' => 0], $atts, 'animated-text');
 				$post_id = absint($atts['id']);
@@ -113,7 +113,7 @@ if (! (in_array('animated-text-block-pro/plugin.php', (array) get_option('active
 						}
 						return $this->displayContent($post);
 					case 'private':
-						if (current_user_can('read_private_posts')) {
+						if (current_user_can('read_post', $post_id)) {
 							return $this->displayContent($post);
 						}
 						return '';
@@ -160,7 +160,7 @@ if (! (in_array('animated-text-block-pro/plugin.php', (array) get_option('active
 
 
 			// Custom Post Type function calls
-			function atb_animated_text_block_post_type()
+			function registerPostType()
 			{
 
 				$menuIcon = "<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 195 195' fill='#fff'><path fill='#fff' d='M40.4 53.2C25.6 64.3 17.9 79.5 17.9 97.5C17.9 104.9 18.4 108.5 20.5 114.5C24.2 125.7 30.6 134.4 40.5 141.9L43.5 144.2L39 143.5C12.7 139.2 -5.1 112.1 1.5 86.5C5.9 69.8 19.7 55.9 35.7 52.1C42.5 50.5 43.6 50.7 40.4 53.2Z' /><path fill='#fff' d='M65.4 53.2C50.6 64.3 42.9 79.5 42.9 97.5C42.9 104.9 43.4 108.5 45.5 114.5C49.2 125.7 55.6 134.4 65.5 141.9L68.5 144.2L64 143.5C37.7 139.2 19.9 112.1 26.5 86.5C30.9 69.8 44.7 55.9 60.7 52.1C67.5 50.5 68.6 50.7 65.4 53.2Z' /><path fill='#fff' d='M91.4 53.2C76.6 64.3 68.9 79.5 68.9 97.5C68.9 104.9 69.4 108.5 71.5 114.5C75.2 125.7 81.6 134.4 91.5 141.9L94.5 144.2L90 143.5C63.7 139.2 45.9 112.1 52.5 86.5C56.9 69.8 70.7 55.9 86.7 52.1C93.5 50.5 94.6 50.7 91.4 53.2Z' /><path fill='#fff' d='M116.4 53.2C101.6 64.3 93.9 79.5 93.9 97.5C93.9 104.9 94.4 108.5 96.5 114.5C100.2 125.7 106.6 134.4 116.5 141.9L119.5 144.2L115 143.5C88.7 139.2 70.9 112.1 77.5 86.5C81.9 69.8 95.7 55.9 111.7 52.1C118.5 50.5 119.6 50.7 116.4 53.2Z' /><path fill='#fff' d='M161.9 52.9C177.8 57.8 190.5 71.8 193.9 87.8C199.9 116.6 177.8 144.1 148.7 144C134.9 143.9 124.9 139.9 115.4 130.5C96.7 111.9 96.7 83 115.4 64.5C121.7 58.3 128.2 54.5 136 52.4C142.9 50.5 154.9 50.7 161.9 52.9Z' /></svg>";
@@ -168,18 +168,18 @@ if (! (in_array('animated-text-block-pro/plugin.php', (array) get_option('active
 				register_post_type(
 					'animated-text-block',
 					array(
-						'label' => 'Animated Text',
+						'label' => __('Animated Text', 'animated-text-block'),
 						'labels' => [
-							'name' => 'Animated Text',
-							'singular_name' => 'Animated Text',
-							'menu_name' => 'Animated Text',
-							'all_items' => 'ShortCode Generator',
-							'add_new' => 'Add New ShortCode',
-							'add_new_item' => 'Add New ShortCode',
-							'edit_item' => 'Edit Animated',
-							'not_found' => 'There is no please add one',
-							'item_published' => 'Published',
-							'item_updated' => 'Updated'
+							'name' => __('Animated Text', 'animated-text-block'),
+							'singular_name' => __('Animated Text', 'animated-text-block'),
+							'menu_name' => __('Animated Text', 'animated-text-block'),
+							'all_items' => __('ShortCode Generator', 'animated-text-block'),
+							'add_new' => __('Add New ShortCode', 'animated-text-block'),
+							'add_new_item' => __('Add New ShortCode', 'animated-text-block'),
+							'edit_item' => __('Edit Animated', 'animated-text-block'),
+							'not_found' => __('There is no please add one', 'animated-text-block'),
+							'item_published' => __('Published', 'animated-text-block'),
+							'item_updated' => __('Updated', 'animated-text-block')
 						],
 						'public' => false,
 						'show_ui' => true,
@@ -195,37 +195,41 @@ if (! (in_array('animated-text-block-pro/plugin.php', (array) get_option('active
 
 			function enqueueBlockAssets()
 			{
-				wp_register_style('animated-text-block-animate', ATB_DIR_URL . 'public/css/animate.min.css', [], ATB_VERSION);
-				wp_register_script('animated-text-block-textillate', ATB_DIR_URL . 'public/js/jquery.textillate.min.js', ['jquery'], ATB_VERSION, true);
+				wp_register_style('animated-text-block-animate', ANIMATED_TEXT_BLOCK_DIR_URL . 'public/css/animate.min.css', [], ANIMATED_TEXT_BLOCK_VERSION);
+				wp_register_script('animated-text-block-textillate', ANIMATED_TEXT_BLOCK_DIR_URL . 'public/js/jquery.textillate.min.js', ['jquery'], ANIMATED_TEXT_BLOCK_VERSION, true);
 			}
 
 			function onInit()
 			{
 				register_block_type(__DIR__ . '/build');
+
+				// The handle WordPress gives the block's editor script (from the block name atb/animated-text)
+				wp_set_script_translations('atb-animated-text-editor-script', 'animated-text-block', ANIMATED_TEXT_BLOCK_DIR_PATH . 'languages');
 			}
 
 			function addSubmenu()
 			{
 				add_submenu_page(
 					'edit.php?post_type=animated-text-block',
-					'Demo Page',
-					'Help & Demos',
+					__('Demo Page', 'animated-text-block'),
+					__('Help & Demos', 'animated-text-block'),
 					'manage_options',
 					'atb_demo_page',
-					[$this, 'atb_render_demo_page']
+					[$this, 'renderDemoPage']
 				);
 			}
 
-			function atb_render_demo_page() {
+			function renderDemoPage() {
 				?>
 				<div 
 					id="atbDashboard"
 					data-info="<?php echo esc_attr(wp_json_encode([
-						'version'=>ATB_VERSION,
+						'version'=>ANIMATED_TEXT_BLOCK_VERSION,
 						'adminUrl' => admin_url(),
-						'pluginUrl' => ATB_DIR_URL,
-						'deleteDataOnUninstall' => (bool) get_option( 'atbDeleteDataOnUninstall', false ),
-						'uninstallNonce' => wp_create_nonce( 'atb_save_uninstall_option' )
+						'pluginUrl' => ANIMATED_TEXT_BLOCK_DIR_URL,
+						// Saved as 'atbDeleteDataOnUninstall' up to 1.2.9: that value is used until the setting is saved again.
+						'deleteDataOnUninstall' => (bool) get_option( 'animated_text_block_delete_data_on_uninstall', get_option( 'atbDeleteDataOnUninstall', false ) ),
+						'uninstallNonce' => wp_create_nonce( 'animated_text_block_save_uninstall_option' )
 						]))?>"
 						>
 				</div>
@@ -234,10 +238,10 @@ if (! (in_array('animated-text-block-pro/plugin.php', (array) get_option('active
 
 			// Persist the dashboard "delete data on uninstall" toggle.
 			// Contract matches bpl-tools/Admin/Settings: reads $_POST['nonce'] and $_POST['enabled'].
-			function atbSaveUninstallOption() {
+			function saveUninstallOption() {
 				$nonce = sanitize_text_field( wp_unslash( $_POST['nonce'] ?? '' ) );
 
-				if ( ! wp_verify_nonce( $nonce, 'atb_save_uninstall_option' ) ) {
+				if ( ! wp_verify_nonce( $nonce, 'animated_text_block_save_uninstall_option' ) ) {
 					wp_send_json_error( [ 'message' => __( 'Invalid security token.', 'animated-text-block' ) ], 403 );
 				}
 
@@ -248,7 +252,9 @@ if (! (in_array('animated-text-block-pro/plugin.php', (array) get_option('active
 				$raw_enabled = isset( $_POST['enabled'] ) ? sanitize_text_field( wp_unslash( $_POST['enabled'] ) ) : '';
 				$enabled     = ( 'true' === $raw_enabled || '1' === $raw_enabled );
 
-				update_option( 'atbDeleteDataOnUninstall', $enabled );
+				update_option( 'animated_text_block_delete_data_on_uninstall', $enabled );
+				// Up to 1.2.9 the setting was stored as 'atbDeleteDataOnUninstall'; it now lives in the option above.
+				delete_option( 'atbDeleteDataOnUninstall' );
 
 				wp_send_json_success( [
 					'enabled' => $enabled,
@@ -264,23 +270,23 @@ if (! (in_array('animated-text-block-pro/plugin.php', (array) get_option('active
 
 				if (isset($screen->post_type) && $screen->post_type === 'animated-text-block') {
 					// dashboard shortcode copy function
-					wp_enqueue_style('animated-text-block-shortcode', ATB_DIR_URL . 'build/shortcode-style.css', [], ATB_VERSION);
-					wp_enqueue_script('animated-text-block-shortcode', ATB_DIR_URL . 'build/shortcode-js.js', [], ATB_VERSION, true);
+					wp_enqueue_style('animated-text-block-shortcode', ANIMATED_TEXT_BLOCK_DIR_URL . 'build/shortcode-style.css', [], ANIMATED_TEXT_BLOCK_VERSION);
+					wp_enqueue_script('animated-text-block-shortcode', ANIMATED_TEXT_BLOCK_DIR_URL . 'build/shortcode-js.js', [], ANIMATED_TEXT_BLOCK_VERSION, true);
 				}
 
 				// live frontend preview in dashboard
-				wp_register_script('atb-view', ATB_DIR_URL . 'build/view.js', ['react', 'react-dom'], ATB_VERSION, true);
-				wp_register_style('animated-text-block-font-awesome', ATB_DIR_URL . 'assets/css/font-awesome.min.css', [], ATB_VERSION);
-				wp_register_style('atb-view', ATB_DIR_URL . 'build/view.css', ['animated-text-block-font-awesome'], ATB_VERSION);
+				wp_register_script('animated-text-block-view', ANIMATED_TEXT_BLOCK_DIR_URL . 'build/view.js', ['react', 'react-dom'], ANIMATED_TEXT_BLOCK_VERSION, true);
+				wp_register_style('animated-text-block-font-awesome', ANIMATED_TEXT_BLOCK_DIR_URL . 'assets/css/font-awesome.min.css', [], ANIMATED_TEXT_BLOCK_VERSION);
+				wp_register_style('animated-text-block-view', ANIMATED_TEXT_BLOCK_DIR_URL . 'build/view.css', ['animated-text-block-font-awesome'], ANIMATED_TEXT_BLOCK_VERSION);
 
 				if (isset($screen->base) && in_array($screen->base, ['animated-text-block_page_atb_demo_page'], true)) {
-					wp_enqueue_style('atb-dashboard-help', ATB_DIR_URL . 'build/dashboard.css', ['atb-view'], ATB_VERSION);
-					wp_enqueue_script('atb-dashboard-help', ATB_DIR_URL . 'build/dashboard.js', ['react', 'wp-api', 'react-dom', 'wp-components', 'wp-util'], ATB_VERSION, true);
-					wp_set_script_translations('atb-dashboard-help', 'animated-text-block', ATB_DIR_URL . 'languages');
+					wp_enqueue_style('animated-text-block-dashboard', ANIMATED_TEXT_BLOCK_DIR_URL . 'build/dashboard.css', ['animated-text-block-view'], ANIMATED_TEXT_BLOCK_VERSION);
+					wp_enqueue_script('animated-text-block-dashboard', ANIMATED_TEXT_BLOCK_DIR_URL . 'build/dashboard.js', ['react', 'wp-api', 'react-dom', 'wp-components', 'wp-util'], ANIMATED_TEXT_BLOCK_VERSION, true);
+					wp_set_script_translations('animated-text-block-dashboard', 'animated-text-block', ANIMATED_TEXT_BLOCK_DIR_PATH . 'languages');
 				}
 			}
 		}
-		new ATBPlugin();
+		new AnimatedTextBlockPlugin();
 	}
 	function animated_text_block_plugin_action_links( $links, $file ) {
     if ( plugin_basename( __FILE__ ) === $file ) {
@@ -288,11 +294,10 @@ if (! (in_array('animated-text-block-pro/plugin.php', (array) get_option('active
 
         $linkText = __( 'Upgrade to Pro', 'animated-text-block' );
 
-        $links['help-and-demos'] = sprintf(
-            '<a href="%s" target="_blank" rel="noopener noreferrer" style="%s">%s</a>',
+        $links['animated-text-block-go-pro'] = sprintf(
+            '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>',
             esc_url( $goProLink ),
-            'color:#d63638;font-weight:bold;',
-            $linkText
+            esc_html( $linkText )
         );
     }
 

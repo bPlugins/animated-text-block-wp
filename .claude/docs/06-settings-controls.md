@@ -4,7 +4,9 @@ File: `src/Components/Backend/Settings/Settings.js`. Exported wrapped in `withSe
 
 `itemOption` (theme list shown in UI): Default (`default`), Wave Reveal (`type2`), Zoom (`type3`), Swaying (`type4`).
 Unused local state: `alertAnimationSpeed`, `alertRandomColor`, `alertShadow` (never set; only render if non-null).
-Upsell link used everywhere: `AdvertiseCard planLink="/wp-admin/edit.php?post_type=animated-text-block&page=atb_demo_page#/pricing"`.
+**Since 2026-12-07 there are no `AdvertiseCard` upsell cards in the block settings:** all 19 cards, the empty type1/type2/type3 "Animation Control" panels and the empty theme fragments were removed; every real control is unchanged. The lines below describe where the cards used to be.
+
+Upsell link used until 2026-12-07: `AdvertiseCard planLink="/wp-admin/edit.php?post_type=animated-text-block&page=atb_demo_page#/pricing"`.
 
 ## Inspector — `TabPanel` (`bPlTabPanel`, tabs from `generalStyleTabs`: General / Style, `onSelect={tabController}` from bpl-tools — makes panel bodies accordion-like)
 

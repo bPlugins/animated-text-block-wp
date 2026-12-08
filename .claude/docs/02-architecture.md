@@ -3,7 +3,7 @@
 ## Folder tree (excluding node_modules, .git)
 ```
 animated-text-block/             # (local folder renamed from animated-text-block-wp on 2026-12-05)
-├── plugin.php                  # Main plugin file: header, Pro guard, constants, ATBPlugin class, action links
+├── plugin.php                  # Main plugin file: header, Pro guard, constants, AnimatedTextBlockPlugin class, action links
 ├── index.php                   # "Silent is golden"
 ├── uninstall.php               # Runs on plugin delete: SDK uninstall event (opted-in only) + data deletion when the Dashboard setting is on (2026-12-05)
 ├── build-tools/strip-global-editor-css.js  # Webpack pre-loader: drops 3 unscoped editor-wide rules of bpl-tools/Components/style.scss from this build (dev only, not shipped)
@@ -68,7 +68,7 @@ save() returns null → only the block comment with attributes is stored.
 
 Frontend request
   register_block_type(build/) → render.php
-     outputs: hidden <div aria-hidden> with plain content (SEO/no-JS fallback)
+     outputs: <noscript> with the plain content (no-JS fallback; was a display:none aria-hidden div until 2026-12-08)
               <div class="wp-block-atb-animated-text" id="atbAnimatedText-N" data-attributes='{json}'>
   Enqueued via block.json: view.js + textillate (+jquery), view.css + animate.css
   view.js on DOMContentLoaded: for each .wp-block-atb-animated-text
@@ -76,7 +76,7 @@ Frontend request
      remove data-attributes
 
 Shortcode [animated-text id=X]
-  ATBPlugin::atb_shortcode_handler → permission checks → parse_blocks(post_content)[0] → render_block()
+  AnimatedTextBlockPlugin::renderShortcode → permission checks → parse_blocks(post_content)[0] → render_block()
   → same render.php path → block assets are enqueued by render_block.
 ```
 

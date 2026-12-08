@@ -29,7 +29,7 @@
 
 					<Route path='our-plugins' element={<OurPlugins {...props} />} />
 
-					<Route path='settings' element={<Settings {...props} ajaxAction='atbSaveUninstallOption' />} />
+					<Route path='settings' element={<Settings {...props} ajaxAction='animated_text_block_save_uninstall_option' />} />
 
 					<Route path='*' element={<Navigate to='/welcome' replace />} />
 				</Route>
