@@ -18,12 +18,13 @@ import { TextControl } from '@wordpress/components';
 import ThemeSwitcher from '../../../utils/panel/ThemeSwitcher';
 
 const Settings = ({ attributes, setAttributes }) => {
-	const { loop, animateIn, inEffect, inSequence, outEffect, outSequence, background, content, typography, color, padding, border, options, gsapAnimation = {}, animatedSize = {}, textAlignment = "center", repeat = true, alignment, prefixText = "", suffixText = "", prefixColor = "", prefixTypo = {}, suffixColor = "", suffixTypo = {} } = attributes;
+	const { loop, animateIn, inEffect, inSequence, outEffect, outSequence, background, content, typography, color, padding, border, options, gsapAnimation = {}, textAlignment = "center", alignment, prefixText = "", suffixText = "", prefixColor = "", prefixTypo = {}, suffixColor = "", suffixTypo = {} } = attributes;
 
 
-	const [alertAnimationSpeed, setAlertAnimationSpeed] = useState(null);
-	const [alertRandomColor, setAlertRandomColor] = useState(null);
-	const [alertShadow, setAlertShadow] = useState(null);
+	// Never set anywhere, so these notices stay hidden (kept as before; only the unused setters were dropped)
+	const [alertAnimationSpeed] = useState(null);
+	const [alertRandomColor] = useState(null);
+	const [alertShadow] = useState(null);
 
 
 
@@ -38,7 +39,7 @@ const Settings = ({ attributes, setAttributes }) => {
 	]
 
 	const { theme = {} } = options;
-	const { animationSpeed = 30, perspectiveDepth = 800, enableOscillation = true, repeatBehavior, repeatDelay = 2, animationEffect = "default", autoRepeat = true, transformOrigin = 400, randomColor = false, textShadow = [], fontStretch = "200%", animationDuration = 1, waveEffect = 25, easeType = "elastic(0.3, 0.2)", scaleX = 1.5, scaleY = 0.5, typingSpeed, reStartTime = 1000, animateType = 'wave' } = gsapAnimation;
+	const { randomColor = false, animateType = 'wave' } = gsapAnimation;
 
 	return <>
 		<InspectorControls>

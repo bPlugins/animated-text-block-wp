@@ -15,11 +15,11 @@
   <span class="tooltip">Copy To Clipboard</span>
 </div>
 ```
-`dashboard/post.js` defines `window.copyBPlAdminShortcode(postID)` (select + `execCommand('copy')`, tooltip → "Copied Successfully!") and, since 2026-12-08, a delegated `click` listener on `.bPlAdminShortcode input` that calls it with the id from the wrapper (`bPlAdminShortcode-{ID}`); the inline `onclick` was removed from the PHP markup. It also has a Clipboard-API handler for `#ttbCopyBtn` / `#ttbShortcodeInput` — markup that doesn't exist in this plugin (copied from another bPlugins plugin; harmless).
+`dashboard/post.js` defines `window.copyBPlAdminShortcode(postID)` (select + `execCommand('copy')`, tooltip → "Copied Successfully!") and, since 2026-12-08, a delegated `click` listener on `.bPlAdminShortcode input` that calls it with the id from the wrapper (`bPlAdminShortcode-{ID}`); the inline `onclick` was removed from the PHP markup. It also has a Clipboard-API handler for `#ttbCopyBtn` / `#ttbShortcodeInput` — markup that doesn't exist in this plugin (copied from another bPlugins plugin; harmless). Its two `console.warn`/`console.error` calls were removed on 2026-12-09 (ESLint `no-console`); the fallback copy and the `alert` stay.
 
 ## React dashboard (`build/dashboard.js`)
 Entry `dashboard/admin.js`:
-- Imports `./fonts.scss` (local Lato/Roboto @font-face, 2026-12-06) and `../../bpl-tools/Admin/style.scss` (the `DealPage` import was removed on 2026-12-06). The build strips that stylesheet's Google Fonts `@import` and its rule that hid all `.notice` elements (`build-tools/strip-admin-remote-css.js`), so other plugins' notices show on the dashboard again.
+- Imports `./fonts.scss` (local Lato/Roboto @font-face, 2026-12-06) and `../../bpl-tools/Admin/style.scss` (the `DealPage` import was removed on 2026-12-06). The build strips that stylesheet's Google Fonts `@import` and its rule that hid all `.notice` elements (`build-tools/strip-admin-remote-css.js`), so other plugins' notices show on the dashboard again. bpl-tools v2.0.1 no longer has either part, so the loader is a no-op with it.
 - `mount(id, render)`: reads `data-info` JSON from the container, renders, removes attribute; silently returns if container missing.
 - `#atbDashboard` → `<App {...dashboardInfo(info)} />`.
 

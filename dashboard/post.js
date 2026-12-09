@@ -38,8 +38,8 @@ document.addEventListener('DOMContentLoaded', () => {
           await navigator.clipboard.writeText(shortcode);
           showCopiedMessage();
           return;
-        } catch (err) {
-          console.warn('Clipboard API failed, using fallback.', err);
+        } catch {
+          // Clipboard API refused (e.g. no permission): copy with the textarea fallback instead
           fallbackCopy(shortcode);
         }
       } else {
@@ -57,8 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       document.execCommand('copy');
       showCopiedMessage();
-    } catch (err) {
-      console.error('Fallback copy failed:', err);
+    } catch {
       alert('Copy failed. Please copy manually.');
     }
     document.body.removeChild(temp);

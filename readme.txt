@@ -3,7 +3,7 @@ Contributors: bplugins, abuhayat, shihabshamim, farazi1
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: text block, animated text, text animation, animation text block
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 1.3.0
 Requires PHP: 7.1
 License: GPLv3 or later
@@ -36,6 +36,7 @@ Add animated headlines and text to any page, no code needed.
 
 
 = Pro Features =
+
 The following features are part of the separate Animated Text Block Pro plugin. They are not included in this free plugin.
 
 - **Multiple Themes**: Choose from a variety of pre-designed themes for unique text animations.
