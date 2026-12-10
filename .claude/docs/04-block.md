@@ -5,10 +5,10 @@
 - `supports`: `align: ['wide','full']`, `html: false`.
 - `example.attributes.preview: true` (no `preview` attribute exists; just triggers inserter preview).
 - Assets:
-  - `editorScript`: `file:./index.js`, `animated-text-block-textillate`, `wp-api`, `wp-api-request`
+  - `editorScript`: `file:./index.js`, `wp-api`, `wp-api-request` (`animated-text-block-textillate` removed 2026-12-10)
   - `editorStyle`: `file:./index.css`
   - `style` (editor + front): `file:./view.css`, `animated-text-block-animate`
-  - `viewScript` (front): `file:./view.js`, `animated-text-block-textillate` (handles renamed from `textillate`/`animate` on 2026-12-06: WordPress.org prefix rule)
+  - `viewScript` (front): `file:./view.js` (it also listed `animated-text-block-textillate` until 2026-12-10; handles renamed from `textillate`/`animate` on 2026-12-06: WordPress.org prefix rule)
   - `render`: `file:./render.php`
 
 ### Attributes reference
@@ -19,8 +19,8 @@
 | `prefixText` | string | `""` | Static text before animation |
 | `suffixText` | string | `""` | Static text after animation |
 | `extraOptions` | object | *(typo `defalut` → no default)* | Unused |
-| `loop` | boolean | `true` | Default theme (Textillate `loop`) |
-| `animateIn` | string | `char` | Default theme: `char` / `word` (Textillate `type`) |
+| `loop` | boolean | `true` | Default theme: plays the in/out effects again and again |
+| `animateIn` | string | `char` | Default theme: `char` / `word` (animate letter or word spans) |
 | `inEffect` | string | `fadeInLeftBig` | Default theme in-effect (Animate.css name) |
 | `inSequence` | string | `default` | `default`/`sync`/`shuffle`/`reverse` |
 | `outEffect` | string | `rollOut` | Default theme out-effect |

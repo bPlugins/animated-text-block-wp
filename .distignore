@@ -11,7 +11,7 @@
 *.zip
 *.map
 *.stackdump
-# Source copies of the fonts webpack bundles into build/fonts/ (the Font Awesome fa-*.woff2 files and the *-OFL.txt licenses still ship)
+# Source copies of the fonts webpack bundles into build/fonts/ (the *-OFL.txt licenses still ship)
 /assets/webfonts/Anybody-VF.woff2
 /assets/webfonts/lato-*.woff2
 /assets/webfonts/roboto-*.woff2

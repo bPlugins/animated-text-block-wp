@@ -1,4 +1,10 @@
+import product from './product-17879.json';
+
 const slug = "animated-text-block";
+
+// Pro-only features: the Pro plan rows the free plan does not have, the same rule the Feature Comparison page uses
+const planFeatures = (name) => (product.plans.find((plan) => name === plan.name)?.features || []).map((feature) => feature.title);
+const proOnlyFeatures = planFeatures('pro').filter((title) => !planFeatures('free').includes(title));
 
 
 export const dashboardInfo = (info) => {
@@ -42,14 +48,15 @@ export const dashboardInfo = (info) => {
         googleFontsNonce,
         startButton: {
 			label: 'Start Now',
-			url: 'wp-admin/post-new.php?post_type=animated-text-block'
+			// adminUrl comes from admin_url() (ends with "/"), so the link works on subfolder installs too
+			url: `${adminUrl}post-new.php?post_type=animated-text-block`
 		}
     }
 }
 
 export const welcomeInfo = (adminUrl = '') => ({
     // Hero card keyword chips
-    keywords: ['Typing', 'Looping', '10+ Themes'],
+    keywords: ['Wave Reveal', 'Zoom', 'Swaying', 'Looping'],
     keywordsLabel: 'Effects',
 
     // Getting Started tabbed steps
@@ -73,7 +80,7 @@ export const welcomeInfo = (adminUrl = '') => ({
                     {
                         num: 3,
                         title: 'Pick a Theme',
-                        body: 'Choose from <strong>10+ animation themes</strong> and tune speed and effects.',
+                        body: 'Choose from <strong>4 animation styles</strong> (10 more in Pro) and pick the effects.',
                     },
                     {
                         num: 4,
@@ -174,8 +181,12 @@ export const welcomeInfo = (adminUrl = '') => ({
   type: "update",
   list: [
     "<strong>Changed:</strong> Google Fonts load only after an administrator turns on \"Load Google Fonts\" in Settings (off by default; sites that already showed a Google font start with it on).",
+    "<strong>Improved:</strong> Wave Reveal, Zoom and Swaying run on new animation code written for this plugin (same look, smaller front-end script).",
     "<strong>Improved:</strong> Pricing and Feature Comparison use plan data bundled with the plugin (no request to the bPlugins server).",
-    "<strong>Updated:</strong> Font Awesome Free 6.4.2 to 7.3.1.",
+    "<strong>Removed:</strong> Font Awesome (no screen used it) and other unused files and packages.",
+    "<strong>Updated:</strong> Animate.css 4.1.1 (some Default-style In/Out effects move a little differently; Shake keeps working) and React Router 7.18.7.",
+    "<strong>Improved:</strong> The Default style runs on new animation code written for this plugin instead of Textillate.js and Lettering.js (same look, no jQuery on the front end).",
+    "<strong>Fixed:</strong> The free and Pro feature lists of the readme, Feature Comparison, Pricing and Welcome pages are the same and describe the free plugin correctly.",
     "<strong>Fixed:</strong> Pro styles are marked \"(Pro)\" on the Demos tab.",
     "<strong>Removed:</strong> The \"Delete plugin data on uninstall\" setting; deleting the plugin keeps its shortcodes and settings.",
     "<strong>Removed:</strong> The \"Our Plugins\" page.",
@@ -289,17 +300,8 @@ export const welcomeInfo = (adminUrl = '') => ({
     changelogsLimit: 6,
     changelogsReadMoreLabel: 'View More Changelogs',
 
-    proFeatures: [
-        'Choose from a variety of pre-designed themes for unique text animations',
-        'Highlight style: hand-drawn SVG shapes that draw themselves around your text',
-        'Access premium animation styles for stunning visuals',
-        'Fine-tune the speed of text animations for better effects',
-        'Choose from a wide range of fonts, colors, and text styles to match your brand',
-        'Enhance 3D effects with adjustable perspective depth',
-        'Add dynamic motion with oscillating text effects',
-        // Looping and multiple sentences are free features (readme "Loop" and "Multiple Animated Sentences"), so they are not listed here
-        'Modern effects: Blur In, Scramble, Shiny Sweep, Line Mask, Glitch, Rotating Words and Number Count-Up'
-    ],
+    // The Pro-only rows of the Feature Comparison (dashboard/utils/product-17879.json), also listed in readme.txt "Pro Features"
+    proFeatures: proOnlyFeatures,
 });
 
 export const demoInfo = {
@@ -310,7 +312,7 @@ export const demoInfo = {
     demos: [
         {
             "title": "Default Style",
-            "description": "Letters animate in and out with the textillate effects you pick.",
+            "description": "Letters animate in and out with the In and Out effects you pick.",
             "url": "https://bblockswp.com/demo/animated-text-default/",
             "icon": (<svg stroke='#000' fill='#000' strokeWidth='0' viewBox='0 0 24 24' height='1em' width='1em' xmlns='http://www.w3.org/2000/svg'><path d='M5 9V7H7V9H5Z' fill='currentColor'></path><path d='M9 9H19V7H9V9Z' fill='currentColor'></path><path d='M5 15V17H7V15H5Z' fill='currentColor'></path><path d='M19 17H9V15H19V17Z' fill='currentColor'></path><path fillRule='evenodd' clipRule='evenodd' d='M1 6C1 4.34315 2.34315 3 4 3H20C21.6569 3 23 4.34315 23 6V18C23 19.6569 21.6569 21 20 21H4C2.34315 21 1 19.6569 1 18V6ZM4 5H20C20.5523 5 21 5.44772 21 6V11H3V6C3 5.44772 3.44772 5 4 5ZM3 13V18C3 18.5523 3.44772 19 4 19H20C20.5523 19 21 18.5523 21 18V13H3Z' fill='currentColor'></path></svg>)
         },

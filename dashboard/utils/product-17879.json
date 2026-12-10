@@ -10,23 +10,51 @@
 			"description": null,
 			"features": [
 				{
-					"title": "Loop Animation Toggle",
+					"title": "4 Animation Styles: Default, Wave Reveal, Zoom and Swaying",
 					"description": null
 				},
 				{
-					"title": "Animate by Character or Word",
+					"title": "Quick Style Switcher in the Block Toolbar",
 					"description": null
 				},
 				{
-					"title": "In-View Animation Effects",
+					"title": "Loop Animation Toggle (Default style)",
 					"description": null
 				},
 				{
-					"title": "Out-of-View Animation Effects",
+					"title": "Animate by Character or Word (Default style)",
 					"description": null
 				},
 				{
-					"title": "Text Style & Design Controls",
+					"title": "In Effects and In Sequence (Default style)",
+					"description": null
+				},
+				{
+					"title": "Out Effects and Out Sequence (Default style)",
+					"description": null
+				},
+				{
+					"title": "Multiple Animated Sentences (Wave Reveal and Zoom styles)",
+					"description": null
+				},
+				{
+					"title": "Prefix and Suffix Text",
+					"description": null
+				},
+				{
+					"title": "Text Alignment",
+					"description": null
+				},
+				{
+					"title": "Background, Typography, Colors, Padding and Border Controls",
+					"description": null
+				},
+				{
+					"title": "Shortcode to Use Animated Text Anywhere",
+					"description": null
+				},
+				{
+					"title": "Replay Button in the Editor",
 					"description": null
 				}
 			]
@@ -52,51 +80,91 @@
 			],
 			"features": [
 				{
-					"title": "Loop Animation Toggle",
+					"title": "4 Animation Styles: Default, Wave Reveal, Zoom and Swaying",
 					"description": null
 				},
 				{
-					"title": "Animate by Character or Word",
+					"title": "Quick Style Switcher in the Block Toolbar",
 					"description": null
 				},
 				{
-					"title": "In-View Animation Effects",
+					"title": "Loop Animation Toggle (Default style)",
 					"description": null
 				},
 				{
-					"title": "Out-of-View Animation Effects",
+					"title": "Animate by Character or Word (Default style)",
 					"description": null
 				},
 				{
-					"title": "Text Style & Design Controls",
+					"title": "In Effects and In Sequence (Default style)",
 					"description": null
 				},
 				{
-					"title": "Multiple Pre-Designed Animation Themes",
+					"title": "Out Effects and Out Sequence (Default style)",
 					"description": null
 				},
 				{
-					"title": "Advanced Smooth Text Animations",
+					"title": "Multiple Animated Sentences (Wave Reveal and Zoom styles)",
 					"description": null
 				},
 				{
-					"title": "ShortCode to use Animated Text anywhere",
+					"title": "Prefix and Suffix Text",
 					"description": null
 				},
 				{
-					"title": "Custom Fonts, Colors & Styles",
+					"title": "Text Alignment",
 					"description": null
 				},
 				{
-					"title": "Max-Width Text Layout Control",
+					"title": "Background, Typography, Colors, Padding and Border Controls",
 					"description": null
 				},
 				{
-					"title": "Customizable Text Shadow Effects",
+					"title": "Shortcode to Use Animated Text Anywhere",
 					"description": null
 				},
 				{
-					"title": "Adjust Animation Speed Timing",
+					"title": "Replay Button in the Editor",
+					"description": null
+				},
+				{
+					"title": "7 More Animation Themes (Themes 1 and 5 to 10)",
+					"description": null
+				},
+				{
+					"title": "Highlight Style: 20 Hand-Drawn SVG Shapes Around Your Text",
+					"description": null
+				},
+				{
+					"title": "Text Scroll Style: Text Lights Up or Unmasks as You Scroll",
+					"description": null
+				},
+				{
+					"title": "Modern Effects Style: Blur In, Scramble, Shiny Sweep, Line Mask, Glitch, Rotating Words and Number Count-Up",
+					"description": null
+				},
+				{
+					"title": "Trigger & Playback: Start on Page Load, Scroll, Hover, Click or Scroll Scrub",
+					"description": null
+				},
+				{
+					"title": "Animation Speed Control",
+					"description": null
+				},
+				{
+					"title": "Repeat Delay Control",
+					"description": null
+				},
+				{
+					"title": "Auto Repeat On/Off",
+					"description": null
+				},
+				{
+					"title": "Text Shadow Control",
+					"description": null
+				},
+				{
+					"title": "Random Color Option",
 					"description": null
 				},
 				{
@@ -104,27 +172,15 @@
 					"description": null
 				},
 				{
-					"title": "Oscillating Text Motion Effect",
+					"title": "Oscillating Text Motion",
 					"description": null
 				},
 				{
-					"title": "Auto-Repeat Animation Loop",
+					"title": "Max-Width Layout Control",
 					"description": null
 				},
 				{
-					"title": "Repeat Delay Time Control",
-					"description": null
-				},
-				{
-					"title": "Premium Animation Effects",
-					"description": null
-				},
-				{
-					"title": "Random Color Animation Option",
-					"description": null
-				},
-				{
-					"title": "Extra Layouts & Visual Effects",
+					"title": "Priority Support",
 					"description": null
 				}
 			]

@@ -319,13 +319,6 @@ const Settings = ({ attributes, setAttributes }) => {
 
 		</BlockControls>
 
-		{/* <ProModal isProModalOpen={isProModalOpen}
-			setIsProModalOpen={setIsProModalOpen}
-			link={pricingPage}
-			features={FeaturesPro}>
-
-		</ProModal> */}
-
 
 
 

@@ -2,6 +2,163 @@
 
 Record every task done on the plugin here (newest first): date, request summary, files changed, docs updated.
 
+## 2026-12-10: RDM-1 free vs Pro lists made correct and identical (readme = Feature Comparison)
+- **Request:** fix WP.org review RDM-1 (the Feature Comparison, the Welcome card and the readme Pro list misdescribed free vs Pro). The readme and the Feature Comparison must show the same lists; nothing else.
+- **One list, 3 places:**
+  - Free, 12 items:
+    - 4 animation styles
+    - quick style switcher
+    - Loop, character/word, In effects/sequence and Out effects/sequence (Default style)
+    - multiple sentences (Wave Reveal, Zoom)
+    - prefix/suffix
+    - text alignment
+    - background/typography/colours/padding/border
+    - shortcode
+    - Replay
+  - Pro-only, 14 items:
+    - 7 more themes (Themes 1 and 5–10)
+    - Highlight, Text Scroll and Modern Effects styles
+    - Trigger & Playback
+    - speed, repeat delay, auto repeat, text shadow, random colour, 3D perspective, oscillation, max-width
+    - priority support
+  - Removed from the Pro lists because they were free or vague:
+    - "Custom Fonts, Colors & Styles"
+    - "ShortCode" (it was a Pro-only row)
+    - "Multiple Pre-Designed Animation Themes", "Advanced Smooth Text Animations", "Premium Animation Effects", "Extra Layouts & Visual Effects"
+    - readme "Updates"
+- **Changed files:**
+  - `dashboard/utils/product-17879.json`: only the 2 `features` arrays; prices and ids unchanged (checked).
+  - `readme.txt`:
+    - "= Features =" and "= Pro Features =" rewritten with exactly those titles;
+    - a 1.3.1 changelog "Fixed" line.
+  - `dashboard/utils/data.js`:
+    - imports the JSON; `proFeatures` = the Pro-only titles from it;
+    - chips Wave Reveal/Zoom/Swaying/Looping (were Typing/Looping/10+ Themes);
+    - Getting Started step 3 "Choose from 4 animation styles (10 more in Pro) and pick the effects" (was "10+ animation themes … tune speed");
+    - a changelog "Fixed" line.
+  - `dashboard/utils/bundledProduct.js`: comment.
+  - `build/dashboard.js` rebuilt (production); all other build files byte-identical to the LIB-4 build.
+  - `animated-text-block.zip` rebuilt (38 files). It had been deleted at 15:43, not by this work.
+- **Tests (`scratchpad/rdm1/check.cjs`, real Chromium, reads the readme lists):**
+  - Feature Comparison: 26 rows = readme Features + Pro Features (same text, same order); Free ✓ exactly on the 12 free rows; Pro ✓ on all; "Pro only" tag exactly on the 14.
+  - Pricing: lists all 14 Pro features and no free one.
+  - Welcome: the Pro card = the 14 in the same order, no free feature as Pro, no "10+"/"Typing", step 3 text correct.
+  - 0 console errors, 0 failed requests. The only off-site requests are WordPress core's admin-bar gravatar and emoji SVG.
+  - Screenshots checked: `scratchpad/rdm1/feature-comparison.png`, `welcome.png`, `pricing.png`.
+  - Plugin Check on the zip: no errors.
+- **Not changed (outside the request):**
+  - bpl-tools' default Feature Comparison banner text "get every feature, future updates, and priority support";
+  - the 1.2.6 changelog entries about Pro styles.
+- **Docs updated:** docs/08.
+
+## 2026-12-10: LIB-4 unused Font Awesome, empty build file, unused npm packages removed
+- **Request:** fix WP.org review LIB-4 and test; do not touch SVN.
+- **Changed files:**
+  - Font Awesome:
+    - deleted `assets/css/font-awesome.min.css` and `assets/webfonts/fa-{brands-400,regular-400,solid-900}.woff2` (`git rm`, about 340 KB);
+    - `plugin.php`: the `animated-text-block-font-awesome` registration is removed, and the `animated-text-block-view` style has no dependencies;
+    - `src/utils/options.js`: the unused `helpfulLinks` (the only `fa fa-*` classes) is removed;
+    - `.distignore`: comment updated.
+  - Empty build file:
+    - `webpack.config.js`: the CSS-only `shortcode-style` entry is removed;
+    - `dashboard/post.js` imports `./post.scss`, so the CSS is built as `build/shortcode-js.css` (byte-identical to the old `shortcode-style.css`);
+    - `plugin.php` enqueues `build/shortcode-js.css` (same handle `animated-text-block-shortcode`);
+    - `build/shortcode-style.{js,css,asset.php}` are gone (the build cleans `build/`).
+  - npm: `npm uninstall split-text install gulp`.
+    - `package.json`: dependencies are immer and react-router-dom; devDependencies are `@wordpress/*` and eslint-webpack-plugin.
+    - `package-lock.json`: 74 packages removed, 0 added, 0 version changes.
+  - `readme.txt`: the Font Awesome credit is removed. The 1.3.1 changelog line "Updated Font Awesome" became 2 "Removed" lines.
+  - `dashboard/utils/data.js`: the same changelog change.
+  - `build/` production build: index.js, view.js and all block CSS are byte-identical to the LIB-2 build; dashboard.js differs only in the changelog text.
+  - `animated-text-block.zip`: 38 files (was 44), no empty file, 752 KB.
+- **Tests:**
+  - Admin capture before/after (`atb-lib4-A` vs `atb-lib4-B`), `compare.cjs`: 0 diffs.
+  - Screenshots:
+    - plugins row, the Animated Text list and Add New are pixel-identical;
+    - the dashboard tabs differ only in the animated logo, the pulsing "Plugin Active" dot and the new changelog line on Welcome.
+  - Help & Demos (all 5 tabs):
+    - 0 Font Awesome requests and 0 `fa-*` elements;
+    - fonts loaded: dashicons, Lato, Roboto;
+    - 0 HTTP errors and 0 console errors.
+  - Animated Text list: `shortcode-js.css` + `.js` load and `.bPlAdminShortcode` keeps `position:relative; display:inline-block`. Clicking the shortcode shows "Copied Successfully!". Tested with a temporary published post, deleted afterwards.
+  - Plugin Check on the zip: no errors.
+- **Not done (user's SVN step):** files still in SVN trunk (1.3.0) that the plugin no longer has:
+  - `uninstall.php`
+  - `public/js/jquery.textillate.min.js`
+  - `languages/animated-text-block-en_US.po`, `.mo` and the 2 `animated-text-block-en_US-*.json` files
+  - `assets/webfonts/fa-brands-400.ttf`, `fa-regular-400.ttf`, `fa-solid-900.ttf`
+  - `assets/webfonts/Anybody-VF.woff2`, `lato-*.woff2` (4), `roboto-*.woff2` (9)
+  - `build/shortcode-style.js`, `build/shortcode-style.asset.php`, `build/shortcode-style.css`
+  - `assets/css/font-awesome.min.css`
+- **Note:** a running `npm start` watcher still has the old webpack config (with the `shortcode-style` entry). Restart it, or run `npm run build` before zipping.
+- **Docs updated:** docs/02, 03, 07, 09 (entries, outputs, npm deps, bundled third-party), 10 (dead code + Resolved).
+
+## 2026-12-10: LIB-2 Textillate and Lettering replaced by own code
+- **Request:** fix WP.org review LIB-2 ("Textillate and Lettering unmaintained"), test old users' style, functionality and UI, and report.
+- **Changed files:**
+  - New `src/utils/defaultAnimation.js`: written for ATB (not a port), with no jQuery. It keeps the Default theme's behaviour: word/letter spans, the Animate.css `animated <effect>` classes, a 75 ms step (sync 50 ms, shuffle, reverse), waiting for `animationend`, the In/Out visibility rules, the 2 s hold and the loop.
+  - `src/utils/config.js`: `textillateConfig()` → `defaultAnimationOptions()`.
+  - `src/Components/Backend/Themes/Default.js`: uses it; no jQuery.
+  - `src/block.json`: `animated-text-block-textillate` removed from `editorScript` and `viewScript`.
+  - `plugin.php`: its `wp_register_script` removed.
+  - `public/js/jquery.textillate.min.js` deleted (`git rm`; the LIB-1 Lettering 0.7.0 edit goes with it).
+  - `readme.txt`: 1.3.1 changelog "Improved" line replaces the Lettering update line; the Textillate/Lettering credit was removed and the Animate.css credit no longer names Textillate.
+  - `dashboard/utils/data.js`: same changelog change; the Default demo text no longer says "textillate".
+  - `build/` production rebuild: view.js 23,029 → 24,494 bytes, no `jQuery`; `view.asset.php` deps are react and react-dom.
+  - `animated-text-block.zip` rebuilt (44 files).
+- **Tests:**
+  - Side-by-side harness `lib2/eq.cjs`: the old Textillate file and the new module run on the same page with Animate.css 4.1.1. It records every class/style change and DOM rebuild for 11 s.
+    - 20 scenarios: char/word, default/sync/reverse/shuffle, loop off, flash/flash, bounceIn/hinge, shake/wobble, double space, empty, edge spaces, HTML-like text, emoji, Bengali, one letter, pulse/bounceOut.
+    - Same trace and same mount/end HTML in all of them.
+    - Timing within 2–33 ms. Variation only comes from frame noise when 27 animations end together, or when bounceIn's 750 ms end ties with a start.
+    - Shuffle: the same events over one full cycle, and the 2nd round starts at 7509 vs 7508 ms.
+    - Also run against HEAD's file (Lettering 0.6.1): same result.
+  - Chromium AX tree: same text read as before.
+  - Site capture (`atb-lib2-B`) vs LIB-1 state (`atb-lib1-B`), `compare.cjs`: computed styles, rects, editor states and admin are unchanged. The only diffs are the expected ones:
+    - the hidden `ul.texts`/`li.current` classes are gone;
+    - jQuery, jQuery Migrate and Textillate are no longer enqueued on pages 5/241.
+  - Full-page screenshots outside the block are pixel-identical; tablet shows the known y≈1006 capture noise. 0 console errors, 0 failed requests.
+  - Editor (`lib2/editor.cjs`): fast setting changes, type2↔default and loop off/on always leave exactly one holder span and the right pieces, with 0 errors.
+  - Plugin Check on the zip: no errors.
+- **Docs updated:** README (engines), docs/01, 02, 03, 04, 05 (Default section rewritten), 09 (bundled third-party), 10 (Resolved + notes).
+
+## 2026-12-10: LIB-1 libraries updated (Animate.css 4.1.1, Lettering.js 0.7.0, React Router 7.18.7)
+- **Request:** update the 3 libraries named by WP.org review LIB-1 to their latest versions and test old users' style, functionality and UI. User decision on Animate.css: "Use 4.1.1, accept new look".
+- **Changed files:**
+  - `public/css/animate.min.css`: Animate.css 4.1.1 `animate.compat.css` (unprefixed class names, MIT header). Replaces the 2012 file, which had a global `body{-webkit-backface-visibility:hidden}`.
+  - `public/js/jquery.textillate.min.js`: Lettering part is now 0.7.0. ATB patches: text escaped; the 0.7.0 `aria-hidden`/`aria-label` are not added. Textillate part unchanged.
+  - `src/utils/config.js`: `RENAMED_EFFECTS = { shake: 'shakeX' }`, used only for the Textillate options; saved attributes keep `shake`.
+  - `package.json` / `package-lock.json`: `react-router-dom` ^7.18.7.
+  - `readme.txt`: 1.3.1 changelog (2 "Updated" lines), Third-Party credits (versions, Lettering patch note, React Router deps).
+  - `dashboard/utils/data.js`: same changelog lines.
+  - `build/` production rebuild (`view.js`/`index.js` contain `shake:"shakeX"`; `dashboard.js` has router 7.18.7); `animated-text-block.zip` rebuilt (45 files, all equal to disk).
+- **Tests:**
+  - Effects (Chromium, every effect in `options.js`): 20 of 53 identical to the 2012 file, 33 move differently (intended).
+  - Textillate run (61 effect runs, old vs new): same event order, all loop, no errors. Shorter only for bounceIn, bounceOut, flipOutX, flipOutY (0.75 s in 4.x).
+  - Lettering 0.7.0: span DOM and letter positions identical to 0.6.1; HTML-like text stays text.
+  - Accessibility tree: identical to old after the aria patch. Unpatched 0.7.0 exposed no text.
+  - Site capture vs HEAD with `compare.cjs`, editor + frontend + admin: 0 diffs.
+  - Full-page pixels outside the block differ only in text anti-aliasing. Adding just the old body rule back gives 0 differing px, so the cause is that rule's removal.
+  - Dashboard on React Router 7.18.7: all routes; `#/our-plugins` and unknown → Welcome; hash navigation and Back; 0 console errors.
+  - Plugin Check (`--include-experimental`) on the zip: no errors.
+- **Not caused by this change:** the Settings screenshot shows "Google Fonts OFF" versus ON in `atb-v5`. That capture set the option to 1 on purpose; the site's real value is unset/0.
+- **Docs updated:** docs/05 (Default theme effect note), docs/09 (runtime deps, bundled third-party), docs/10 (compliance note struck, Resolved entry, 2026-12-08 note).
+
+## 2026-12-10: STD-5 items 1 and 2 fixed (hard-coded wp-admin URLs)
+- **Request:** fix STD-5 points 1 (`dashboard/utils/data.js:45`) and 2 (`src/utils/data.js:11`) and test. Point 3 (SVN `trunk/uninstall.php`) is a deploy step, not done.
+- **Changed files:** `dashboard/utils/data.js` (`startButton.url` = `${adminUrl}post-new.php?post_type=animated-text-block`), `src/utils/data.js` (unused `pricingPage` export deleted), `src/Components/Backend/Settings/Settings.js` (commented-out `ProModal` block that referenced it deleted), `build/dashboard.js` rebuilt, `animated-text-block.zip` rebuilt (also carries the readme Source Code links change).
+- **Build:** `index.js`/`view.js` byte-identical to the LIC-1 build (`pricingPage` was already tree-shaken); `dashboard.js` differs from HEAD only in the Start Now URL and the LIC-1 changelog line; CSS unchanged.
+- **Tests:** Playwright on the local site: Start Now on the dashboard default page and `#/welcome` → `http://close-plugins.local/wp-admin/post-new.php?post_type=animated-text-block`, opens the Animated Text editor (post type `animated-text-block`), no console error; the old link resolved to `/wp-admin/wp-admin/post-new.php…` = HTTP 404. Plugin Check on the zip: no errors. Test auto-drafts 441/442 and the session removed.
+- **Note:** a `wp-scripts start` watcher was running on the plugin and rewrites `build/` as a development build when sources change; run `npm run build` (production) before zipping/committing.
+- **Docs updated:** docs/08, 10 (Resolved).
+
+## 2026-12-10: LIC-1 fixed — the GSAP-derived `motion.js` replaced
+- **Request:** fix review item LIC-1 (`src/utils/motion.js` was a GSAP-core port while its header said "Original code") and test that old users' style, functionality and UI stay the same.
+- **Changed files:** `src/utils/motion.js` deleted; new `src/utils/animationKit.js` (shared rAF loop `onFrame`, easing formulas, `progress`/`cyclePosition`, colour parse/mix, transform/opacity writers); `src/utils/themeAnimations.js` rewritten: Wave Reveal, Zoom and Swaying compute each element's look from elapsed time (no timeline/tween engine), same exported functions and arguments, components unchanged. Swaying builds its char spans with `createElement`/`textContent` instead of `innerHTML`. `readme.txt` + `dashboard/utils/data.js`: 1.3.1 changelog line. `build/index.js`, `build/view.js` (+ asset files) and `build/dashboard.js` rebuilt; `animated-text-block.zip` rebuilt (same 45 files).
+- **Build:** view.js 39.5 KB → 23 KB, index.js 208.6 KB → 192 KB, same script dependencies; dashboard.css, index.css, view.css, block.json, render.php byte-identical; no GSAP internals (`zTime`, `crossingStart`, lag constants) in the build.
+- **Tests:** (1) jsdom side-by-side (old `motion.js` from git HEAD vs new, fake clock, seeded random), 40 scenarios: every frame within 0.0001 opacity / 0.002 px / 1 colour step / 0.0001 % font-stretch. (2) Same in Chromium with the plugin's `view.css` (computed matrices with the z origin folded in, element boxes, colours, visibility), 22 scenarios: within 0.0001 / 0.02 px, no page errors, cleanup restores the markup. (3) Site capture (`capture.cjs --only=editor,frontend`) with the HEAD build vs the new build: compare.cjs 0 diffs (68 timing notes only); type2/3/4 screenshots look the same. (4) Plugin Check on the zip: no errors. Intended differences: after a > 250 ms frame gap (hidden tab) one frame counts 16.7 ms instead of 33 ms; Wave Reveal with `animationSpeed` 0 shows the text instead of leaving it invisible (not reachable in free). Harness kept in the session scratchpad `lic1/`.
+- **Docs updated:** README.md, docs/02, 05 (engine section rewritten), 09, 10 (Resolved).
+
 ## 2026-12-10: "Our Plugins" dashboard page removed
 - **Request:** remove all code related to `#our-plugins` (Help & Demos > Our Plugins), then push to GitHub.
 - **Changed files:** `dashboard/App.js` (no `OurPlugins` import/route; old links go to Welcome via `*`), `dashboard/utils/data.js` (`displayOurPlugins` removed; dashboard changelog 1.3.1 line), new `build-tools/no-our-plugins-loader.js` + rule in `webpack.config.js` (header link dropped from the build), `build-tools/strip-unused-css-rules-plugin.js` (`.linkButton`), `readme.txt` (WordPress.org Plugins API service entry removed, bpl-tools "External Services" line and the services intro reworded, 1.3.1 changelog line), `.pot` regenerated (−24 Our Plugins strings).

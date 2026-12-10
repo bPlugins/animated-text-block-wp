@@ -199,7 +199,6 @@ if (! (in_array('animated-text-block-pro/plugin.php', (array) get_option('active
 		function enqueueBlockAssets()
 		{
 			wp_register_style('animated-text-block-animate', ANIMATED_TEXT_BLOCK_DIR_URL . 'public/css/animate.min.css', [], ANIMATED_TEXT_BLOCK_VERSION);
-			wp_register_script('animated-text-block-textillate', ANIMATED_TEXT_BLOCK_DIR_URL . 'public/js/jquery.textillate.min.js', ['jquery'], ANIMATED_TEXT_BLOCK_VERSION, true);
 		}
 
 		function onInit()
@@ -349,14 +348,13 @@ if (! (in_array('animated-text-block-pro/plugin.php', (array) get_option('active
 
 			if (isset($screen->post_type) && $screen->post_type === 'animated-text-block') {
 				// dashboard shortcode copy function
-				wp_enqueue_style('animated-text-block-shortcode', ANIMATED_TEXT_BLOCK_DIR_URL . 'build/shortcode-style.css', [], ANIMATED_TEXT_BLOCK_VERSION);
+				wp_enqueue_style('animated-text-block-shortcode', ANIMATED_TEXT_BLOCK_DIR_URL . 'build/shortcode-js.css', [], ANIMATED_TEXT_BLOCK_VERSION);
 				wp_enqueue_script('animated-text-block-shortcode', ANIMATED_TEXT_BLOCK_DIR_URL . 'build/shortcode-js.js', [], ANIMATED_TEXT_BLOCK_VERSION, true);
 			}
 
 			// live frontend preview in dashboard
 			wp_register_script('animated-text-block-view', ANIMATED_TEXT_BLOCK_DIR_URL . 'build/view.js', ['react', 'react-dom'], ANIMATED_TEXT_BLOCK_VERSION, true);
-			wp_register_style('animated-text-block-font-awesome', ANIMATED_TEXT_BLOCK_DIR_URL . 'assets/css/font-awesome.min.css', [], ANIMATED_TEXT_BLOCK_VERSION);
-			wp_register_style('animated-text-block-view', ANIMATED_TEXT_BLOCK_DIR_URL . 'build/view.css', ['animated-text-block-font-awesome'], ANIMATED_TEXT_BLOCK_VERSION);
+			wp_register_style('animated-text-block-view', ANIMATED_TEXT_BLOCK_DIR_URL . 'build/view.css', [], ANIMATED_TEXT_BLOCK_VERSION);
 
 			if (isset($screen->base) && in_array($screen->base, ['animated-text-block_page_atb_demo_page'], true)) {
 				wp_enqueue_style('animated-text-block-dashboard', ANIMATED_TEXT_BLOCK_DIR_URL . 'build/dashboard.css', ['animated-text-block-view'], ANIMATED_TEXT_BLOCK_VERSION);

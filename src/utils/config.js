@@ -1,36 +1,20 @@
 import { produce } from 'immer';
 
-export const textillateConfig = (attributes) => {
+// Effects that Animate.css 4 renamed: saved blocks keep the old name, the new class is used only when animating
+const RENAMED_EFFECTS = { shake: 'shakeX' };
+const effectClass = (effect) => RENAMED_EFFECTS[effect] || effect;
+
+// Options of the Default style animation (src/utils/defaultAnimation.js)
+export const defaultAnimationOptions = (attributes) => {
 	const { loop, animateIn, inEffect, inSequence, outEffect, outSequence } = attributes;
 
 	return {
 		loop,
-		minDisplayTime: 2000, // each text before it is replaced
-		initialDelay: 0,
-		autoStart: true,
-		inEffects: [], // Custom set of 'in' effects
-		outEffects: ['hinge'], // Custom set of 'out' effects
-
-		in: {
-			effect: inEffect,
-			delayScale: 1.5,
-			delay: 50,
-			sync: 'sync' === inSequence, // sequence of char/word
-			shuffle: 'shuffle' === inSequence, // (doesn't make sense with sync = true)
-			reverse: 'reverse' === inSequence // (doesn't make sense with sync = true)
-		},
-
-		out: {
-			effect: outEffect,
-			delayScale: 1.5,
-			delay: 50,
-			sync: 'sync' === outSequence,
-			shuffle: 'shuffle' === outSequence,
-			reverse: 'reverse' === outSequence
-		},
-
-		type: animateIn // Animate in type (available types: 'char' and 'word')
-	}
+		type: animateIn, // 'char' or 'word'
+		hold: 2000, // ms the text stays before the out effect
+		in: { effect: effectClass(inEffect), order: inSequence }, // order: default, sync, shuffle, reverse
+		out: { effect: effectClass(outEffect), order: outSequence }
+	};
 };
 
 

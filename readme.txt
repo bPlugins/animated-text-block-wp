@@ -24,40 +24,40 @@ Add animated headlines and text to any page, no code needed.
 
 
 = Features =
-- **Loop**: Enable/Disable loop for the animation.
-- **Animate in**: Apply animate effect in character or word.
-- **In Effect**: Apply effect when content enters the view.
-- **Out Effect**: Apply effect when content is out from the view.
-- **Style**: Apply the style for text. Such as Background, Typography, Color, Padding, and Border.
-- **Quick Style Options**: Instantly switch between predefined styles to update the animated text appearance.
-- **Shortcode Support**: Easily embed animated text anywhere using the `[animated-text id=…]` shortcode.
-- **Prefix and Suffix Content**: Add text before and after the animated content.
-- **Multiple Animated Sentences**: Animate several sentences one after another (separate them with `|`).
+These features are included in this free plugin (the same list as the Feature Comparison page of the plugin dashboard):
+
+- 4 Animation Styles: Default, Wave Reveal, Zoom and Swaying
+- Quick Style Switcher in the Block Toolbar
+- Loop Animation Toggle (Default style)
+- Animate by Character or Word (Default style)
+- In Effects and In Sequence (Default style)
+- Out Effects and Out Sequence (Default style)
+- Multiple Animated Sentences (Wave Reveal and Zoom styles)
+- Prefix and Suffix Text
+- Text Alignment
+- Background, Typography, Colors, Padding and Border Controls
+- Shortcode to Use Animated Text Anywhere
+- Replay Button in the Editor
 
 
 = Pro Features =
 
-The following features are part of the separate Animated Text Block Pro plugin. They are not included in this free plugin.
+The following features are part of the separate Animated Text Block Pro plugin. They are not included in this free plugin. Pro also includes every free feature above.
 
-- **Multiple Themes**: Choose from a variety of pre-designed themes for unique text animations.
-- **Advanced Animations**: Apply smooth and dynamic animations to your text for a more engaging presentation.
-- **Custom Fonts & Styles**:  Choose from a wide range of fonts, colors, and text styles to match your brand.
-- **Max-Width Layout**: Control the maximum width for optimal text display.
-- **Text Shadow**: Add depth and contrast with customizable text shadows.
-- **Animation Speed**: Fine-tune the speed of text animations for better effects.
-- **Perspective Depth**: Enhance 3D effects with adjustable perspective depth.
-- **Enable Oscillation**: Add dynamic motion with oscillating text effects.
-- **Auto Repeat**: Turn repeating on or off for the Pro animation themes (the free Loop option is included in this plugin).
-- **Repeat Delay Timing**: Control the delay before repeating animations.
-- **Animation Effects**: Access premium animation styles for stunning visuals.
-- **Random Color**: Apply randomized colors for a vibrant animated text look.
-- **More Layouts & Effects**:  Get exclusive text layouts and stunning effects for creative designs.
-- **Highlight Style**: 20 hand-drawn SVG shapes that draw themselves around your text, with solid or gradient colours, loop and position options.
-- **Text Scroll Style**: Text lights up or unmasks line by line as you scroll, with 4 effects (vertical/horizontal highlight and mask).
-- **Modern Effects Style**: 7 effects – Blur In, Scramble, Shiny Sweep, Line Mask, Glitch, Rotating Words and Number Count-Up.
-- **Trigger & Playback**: Start on page load, scroll into view, hover, click or scroll scrub, with viewport offset, start delay, play once or every time, letter/word stagger, and pause when off-screen or when the tab is hidden.
-- **Priority Support**: Get fast and dedicated support for any issues or questions.
-- **Updates**:  Stay ahead with new features and improvements in every update.
+- 7 More Animation Themes (Themes 1 and 5 to 10)
+- Highlight Style: 20 Hand-Drawn SVG Shapes Around Your Text
+- Text Scroll Style: Text Lights Up or Unmasks as You Scroll
+- Modern Effects Style: Blur In, Scramble, Shiny Sweep, Line Mask, Glitch, Rotating Words and Number Count-Up
+- Trigger & Playback: Start on Page Load, Scroll, Hover, Click or Scroll Scrub
+- Animation Speed Control
+- Repeat Delay Control
+- Auto Repeat On/Off
+- Text Shadow Control
+- Random Color Option
+- 3D Perspective Depth Control
+- Oscillating Text Motion
+- Max-Width Layout Control
+- Priority Support
 
 
 = How to use =
@@ -140,8 +140,8 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 This plugin ships compiled (minified) JavaScript and CSS. The full, human-readable source code of every compiled file is publicly available:
 
-* Plugin source (`build/`): https://github.com/bPlugins/animated-text-block-wp - the source of this release is the tag v1.3.1 (https://github.com/bPlugins/animated-text-block-wp/tree/v1.3.1).
-* Shared library bpl-tools (imported into `build/`): https://github.com/bPlugins/bpl-tools - every file in `build/` of this release is built with bpl-tools version 2.0.1 (https://github.com/bPlugins/bpl-tools/tree/v2.0.1).
+* Plugin source (`build/`): https://github.com/bPlugins/animated-text-block-wp
+* Shared library bpl-tools (imported into `build/`): https://github.com/bPlugins/bpl-tools
 
 Source files in the plugin repository: block editor and frontend code in `src/`, admin dashboard code in `dashboard/`, build helpers in `build-tools/`.
 
@@ -157,12 +157,10 @@ The build uses `@wordpress/scripts` (webpack), configured in `package.json` and 
 
 This plugin uses the following third-party libraries:
 
-* [Textillate.js](https://github.com/jschr/textillate) 0.4.1 with [Lettering.js](https://github.com/davatron5000/Lettering.js) 0.6.1 - MIT License (bundled at `public/js/jquery.textillate.min.js`; Lettering.js is patched locally to insert the text as plain text, not HTML).
-* [Animate.css](https://github.com/animate-css/animate.css) by Dan Eden, the 2012 edition distributed with Textillate.js - MIT-style license, text in the file header (bundled at `public/css/animate.min.css`).
-* [Font Awesome Free](https://fontawesome.com/) 7.3.1 - Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License (bundled at `assets/css/font-awesome.min.css` and `assets/webfonts/fa-*.woff2`).
+* [Animate.css](https://github.com/animate-css/animate.css) 4.1.1, the compat build (class names without the `animate__` prefix, as the Default style uses them) - MIT License (bundled at `public/css/animate.min.css`).
 * [Anybody](https://github.com/Etcetera-Type-Co/Anybody) variable font by Etcetera Type Co. - SIL OFL 1.1 (bundled at `build/fonts/Anybody-VF.*.woff2`, license in `assets/webfonts/Anybody-OFL.txt`; loaded locally, no external font request).
 * [Lato](https://github.com/latofonts/lato-source) by Łukasz Dziedzic and [Roboto](https://github.com/googlefonts/roboto-classic) by The Roboto Project Authors - SIL OFL 1.1 (bundled at `build/fonts/lato-*.woff2` and `build/fonts/roboto-*.woff2`, licenses in `assets/webfonts/Lato-OFL.txt` and `Roboto-OFL.txt`; used by the admin dashboard and loaded locally, no external font request).
-* JavaScript libraries compiled into `build/`: immer 10.1.1 (https://github.com/immerjs/immer), React Router 7.1.5 with react-router-dom (https://github.com/remix-run/react-router) and its helpers cookie 0.4.2 (https://github.com/jshttp/cookie), set-cookie-parser 2.7.1 (https://github.com/nfriedly/set-cookie-parser) and turbo-stream 2.4.0 (https://github.com/jacob-ebey/turbo-stream, ISC License), dnd kit (@dnd-kit/core 6.3.1, sortable 10.0.0, modifiers 9.0.0, utilities 3.2.2, accessibility 3.1.1 – https://github.com/clauderic/dnd-kit), select-pure 0.6.3 by Maksym Dudynskyi (published source: https://cdn.jsdelivr.net/npm/select-pure@0.6.3/), the `react-dom/client` entry of React DOM 18.3.1 (https://github.com/facebook/react; React itself comes from WordPress) and the css-loader 6.11.0 runtime helper (https://github.com/webpack-contrib/css-loader). All MIT License unless noted.
+* JavaScript libraries compiled into `build/`: immer 10.1.1 (https://github.com/immerjs/immer), React Router 7.18.7 with react-router-dom (https://github.com/remix-run/react-router) and its helpers cookie 1.1.1 (https://github.com/jshttp/cookie) and set-cookie-parser 2.7.3 (https://github.com/nfriedly/set-cookie-parser), dnd kit (@dnd-kit/core 6.3.1, sortable 10.0.0, modifiers 9.0.0, utilities 3.2.2, accessibility 3.1.1 – https://github.com/clauderic/dnd-kit), select-pure 0.6.3 by Maksym Dudynskyi (published source: https://cdn.jsdelivr.net/npm/select-pure@0.6.3/), the `react-dom/client` entry of React DOM 18.3.1 (https://github.com/facebook/react; React itself comes from WordPress) and the css-loader 6.11.0 runtime helper (https://github.com/webpack-contrib/css-loader). All MIT License unless noted.
 
 = bpl-tools =
 * Source / GitHub: https://github.com/bPlugins/bpl-tools
@@ -206,8 +204,14 @@ The plugin itself (not bpl-tools) uses these services:
 == Changelog ==
 = 1.3.1 - 10 Dec 26 =
 - **Changed**: Google Fonts load only after an administrator turns on "Load Google Fonts" in Animated Text > Help & Demos > Settings (off by default). Sites updated from an earlier version that already showed a Google font in an Animated Text block start with it on, so their pages look the same.
+- **Improved**: The Wave Reveal, Zoom and Swaying styles run on new animation code written for this plugin. They look and move the same, and the front-end script is smaller (39 KB to 23 KB).
 - **Improved**: The Pricing and Feature Comparison pages of the admin dashboard use plan data bundled with the plugin and no longer contact the bPlugins server.
-- **Updated**: Font Awesome Free 6.4.2 to 7.3.1 (the latest version). It loads only on the plugin's Help & Demos page.
+- **Removed**: Font Awesome. No screen of the plugin showed its icons (it only loaded on the Help & Demos page), so the plugin is about 340 KB smaller.
+- **Removed**: Unused files and packages: an empty build file and the npm packages split-text, install and gulp.
+- **Updated**: Animate.css from the 2012 edition to 4.1.1 (the latest version). Some In/Out effects of the Default style move a little differently: Fade In/Out Up, Down, Left and Right move further; Bounce In/Out and Flip Out are shorter (0.75 s); Bounce In/Out Up, Down, Left and Right, Flip In, Rotate In/Out and Bounce, Tada, Pulse, Flip changed slightly. "Shake" keeps working (Animate.css 4 calls it Shake X). Visitors who ask their system for reduced motion see the text without animation.
+- **Improved**: The Default style runs on new animation code written for this plugin instead of Textillate.js and Lettering.js, which are no longer maintained. It looks and moves the same (same effects, order, timing and loop), and the block no longer loads jQuery on the front end.
+- **Updated**: React Router 7.1.5 to 7.18.7 (the latest version).
+- **Fixed**: The free and Pro feature lists of this readme, the Feature Comparison, Pricing and Welcome pages are now the same list and describe the free plugin correctly (shortcode, fonts and colours and the 4 animation styles are free).
 - **Fixed**: Demos tab: the Pro styles are marked "(Pro)" and each demo describes its own animation. The Welcome page lists only Pro features as Pro.
 - **Removed**: The "Delete plugin data on uninstall" setting and the uninstall routine. Deleting the plugin keeps its saved shortcodes and settings.
 - **Removed**: The "Our Plugins" page of the admin dashboard (it listed other plugins from WordPress.org and could install them).

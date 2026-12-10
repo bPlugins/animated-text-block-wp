@@ -19,7 +19,7 @@
 ### `Animated_Text_Block_Plugin` hooks (constructor)
 | Hook | Method | Purpose |
 |---|---|---|
-| `enqueue_block_assets` | `enqueueBlockAssets()` | Registers style `animated-text-block-animate` (was `animate` until 2026-12-06; public/css/animate.min.css, version `ANIMATED_TEXT_BLOCK_VERSION` since 2026-12-06; it was a wrong `4.1.1`) and script `textillate` (public/js/jquery.textillate.min.js, deps `jquery`, footer). Referenced by handle from block.json. |
+| `enqueue_block_assets` | `enqueueBlockAssets()` | Registers style `animated-text-block-animate` (was `animate` until 2026-12-06; public/css/animate.min.css, version `ANIMATED_TEXT_BLOCK_VERSION` since 2026-12-06; it was a wrong `4.1.1`) Referenced by handle from block.json. Until 2026-12-10 it also registered the script `animated-text-block-textillate` (public/js/jquery.textillate.min.js, deps `jquery`); removed with Textillate (WP.org review LIB-2). |
 | `init` | `onInit()` | `register_block_type(__DIR__ . '/build')` |
 | `admin_menu` | `addSubmenu()` | Submenu "Help & Demos" (`atb_demo_page`, cap `manage_options`) under the CPT menu |
 | `admin_enqueue_scripts` | `adminEnqueueScripts()` | See below |
@@ -51,8 +51,8 @@
 - `renderTemplate($content)` (unused duplicate) was removed on 2026-12-06.
 
 ### `adminEnqueueScripts()`
-- On any screen whose `post_type === 'animated-text-block'`: enqueue style + script `animated-text-block-shortcode` (build/shortcode-style.css, build/shortcode-js.js; handles were `shortcode-style` / `shortcode-js` until 2026-12-06).
-- Always registers (not enqueues): `animated-text-block-view` script (build/view.js, deps react/react-dom), `animated-text-block-font-awesome` style (was `fontAwesome`), `animated-text-block-view` style (build/view.css, dep animated-text-block-font-awesome).
+- On any screen whose `post_type === 'animated-text-block'`: enqueue style + script `animated-text-block-shortcode` (build/shortcode-js.css, build/shortcode-js.js; the CSS file was build/shortcode-style.css until 2026-12-10; handles were `shortcode-style` / `shortcode-js` until 2026-12-06).
+- Always registers (not enqueues): `animated-text-block-view` script (build/view.js, deps react/react-dom), `animated-text-block-view` style (build/view.css, no deps; until 2026-12-10 it depended on the `animated-text-block-font-awesome` style, removed with Font Awesome).
 - On `animated-text-block_page_atb_demo_page` only (the `atb-deal` screen went with the Deal page on 2026-12-06):
   - `animated-text-block-dashboard` style (build/dashboard.css, dep `animated-text-block-view`) + script (build/dashboard.js, deps react, wp-api, react-dom, wp-components, wp-util), `wp_set_script_translations(..., 'animated-text-block', languages/)`. The Freemius Checkout JS (`window.FS`) used by the Pricing/Compare buy buttons is bundled into dashboard.js from `bpl-tools/Admin/lib/fs`; the separate `assets/js/fs.js` (handle `fs`) was deleted on 2026-12-06.
 

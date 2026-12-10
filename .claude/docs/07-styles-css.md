@@ -48,5 +48,5 @@ Contains only a comment. `build/index.css` is large because bpl-tools component 
 ## Toolbar theme switcher — `src/utils/panel/style.scss`
 `.bpl_theme_picker` buttons (active purple, optional PRO label), `.bpl_theme_picker_popover` 4-column card grid with preview bars, `.locked` state, `.pro-tag`.
 
-## Admin shortcode column — `dashboard/post.scss` → `build/shortcode-style.css`
+## Admin shortcode column — `dashboard/post.scss` → `build/shortcode-js.css` (imported by `dashboard/post.js` since 2026-12-10; `build/shortcode-style.css` before)
 `.bPlAdminShortcode input` purple pill, hover tooltip "Copy To Clipboard". `.bPlAdminDetails` leftover classes.

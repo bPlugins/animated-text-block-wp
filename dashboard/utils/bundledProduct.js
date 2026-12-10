@@ -5,8 +5,11 @@
  * The bpl-tools components fetch this data from api.bplugins.com. At build time
  * build-tools/bundled-product-loader.js replaces that fetch() call with this function, which returns the
  * bundled data in the same shape as a fetch() Response, so the pages show the same content.
- * product-17879.json is the id, slug, title and plans of the API response, unchanged (the only fields
- * those pages read). To update the prices, replace it with the same fields of a new API response.
+ * product-17879.json is the id, slug, title and plans of the API response (the only fields those pages read).
+ * The prices are unchanged. The feature titles were rewritten on 2026-12-10 (WP.org review RDM-1) so that the
+ * free and Pro lists match readme.txt "Features" / "Pro Features" item for item; the Welcome page's Pro card
+ * reads the Pro-only titles from here too. Keep the readme and this file the same when either changes.
+ * To update the prices, copy only the pricing fields of a new API response.
  */
 import product from './product-17879.json';
 

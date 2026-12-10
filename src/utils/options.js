@@ -176,27 +176,3 @@ export const proFeatures = [
 		description: "Infinite animation repeat ensures an animation loops continuously, creating a never-ending effect without stopping."
 	}
 ];
-
-export const helpfulLinks = [
-	{
-		title: 'Need any Assistance?',
-		description: 'Our Expert Support Team is always ready to help you out promptly.',
-		iconClass: 'fa fa-life-ring',
-		link: 'https://bplugins.com/support',
-		linkText: 'Contact Support'
-	},
-	{
-		title: 'Looking for Documentation?',
-		description: 'We have detailed documentation on every aspects of the plugin.',
-		iconClass: 'fa fa-file-text',
-		link: 'http://bplugins.com/docs/animated-text-block',
-		linkText: 'Documentation'
-	},
-	{
-		title: 'Liked This Plugin?',
-		description: 'Glad to know that, you can support us by leaving a 5 &#11088; rating.',
-		iconClass: 'fa fa-thumbs-up',
-		link: 'https://wordpress.org/support/plugin/animated-text-block/reviews/#new-post',
-		linkText: 'Rate the Plugin'
-	}
-];

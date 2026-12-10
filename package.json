@@ -28,13 +28,10 @@
 		"@wordpress/data": "^10.5.0",
 		"@wordpress/i18n": "^5.5.0",
 		"@wordpress/scripts": "^27.9.0",
-		"eslint-webpack-plugin": "^4.2.0",
-		"gulp": "^5.0.0"
+		"eslint-webpack-plugin": "^4.2.0"
 	},
 	"dependencies": {
 		"immer": "^10.1.1",
-		"install": "^0.13.0",
-		"react-router-dom": "^7.1.5",
-		"split-text": "^1.0.0"
+		"react-router-dom": "^7.18.7"
 	}
 }

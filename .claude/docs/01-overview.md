@@ -8,13 +8,13 @@ Author: bPlugins (package.json author: Wasek Bellah). License GPLv3. Requires WP
 ## User-facing features (free build in this repo)
 | Feature | Where | Notes |
 |---|---|---|
-| 4 animation styles ("themes") | Inspector → General → *Animation Styles*, and toolbar quick switcher | Default (Textillate), Wave Reveal (`type2`), Zoom (`type3`), Swaying (`type4`) |
+| 4 animation styles ("themes") | Inspector → General → *Animation Styles*, and toolbar quick switcher | Default (own code + Animate.css; Textillate until 2026-12-10), Wave Reveal (`type2`), Zoom (`type3`), Swaying (`type4`) |
 | Animated text content | General → *Animate text* textarea | Wave Reveal & Zoom accept multiple sentences separated by `|` |
 | Prefix / Suffix text | General | Static text before/after the animated part (all 4 free themes) |
 | Text alignment (inside box) | General → *Text Alignment* select (`textAlignment`) | left / center / right |
 | Block alignment (box position) | Toolbar dropdown (`alignment`) | justify-content of the wrapper |
 | Wide/Full align | Block `supports.align` | `align` attribute |
-| Default theme: Loop, Animate in (char/word), In effect, In sequence, Out effect, Out sequence | General (Default theme only) | Textillate + Animate.css effect names |
+| Default theme: Loop, Animate in (char/word), In effect, In sequence, Out effect, Out sequence | General (Default theme only) | Animate.css effect names (played by `src/utils/defaultAnimation.js`) |
 | Style: background, typography (animated/prefix/suffix), colors, padding, border | Style tab | via bpl-tools controls |
 | Replay button | Block toolbar | Remounts preview; preview also auto-remounts 300 ms after any animation setting change |
 | Transforms | Block transforms | from/to `core/paragraph`, `core/heading`; prefix shortcut `animated-text` |

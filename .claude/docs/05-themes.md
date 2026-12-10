@@ -3,7 +3,7 @@
 Theme id is `attributes.options.theme`. Root element: `<div class="atbAnimatedText {theme}">`. All themes support prefix/suffix spans (`.prefix-text` / `.suffix-text`).
 Every theme component follows the same React pattern: `useRef` to the container → in `useEffect` save original child nodes → mutate DOM / start animation → cleanup kills the animation and restores original nodes (so React reconciliation and editor remounts stay safe). They always use `container.ownerDocument` so they work in the iframed editor.
 
-## `default` — Default (Textillate + Animate.css)
+## `default` — Default (own code + Animate.css)
 File: `src/Components/Backend/Themes/Default.js` (used by editor and frontend).
 Markup:
 ```html
@@ -13,29 +13,29 @@ Markup:
   <span class="suffix-text">…</span>
 </div>
 ```
-- Uses `jQuery.fn.textillate` from the block's own document (`contentEl.ownerDocument.defaultView.jQuery`) if available, else global `jQuery`.
-- Options from `textillateConfig(attributes)` (`src/utils/config.js`):
-  - `loop`, `minDisplayTime 2000`, `initialDelay 0`, `autoStart true`, `inEffects []`, `outEffects ['hinge']`
-  - `in: {effect: inEffect, delayScale 1.5, delay 50, sync/shuffle/reverse from inSequence}`
-  - `out: {effect: outEffect, …from outSequence}`
-  - `type: animateIn` (`char` | `word`)
-- Cleanup: `instance.stop()`, disable `autoStart/loop`, `removeData('textillate')`, restore children.
+- Animation: `playDefaultAnimation(contentEl, defaultAnimationOptions(attributes))` from `src/utils/defaultAnimation.js` (since 2026-12-10; Textillate 0.4.1 + Lettering.js through jQuery before, removed because both are unmaintained, WP.org review LIB-2). No jQuery; nodes are made with `contentEl.ownerDocument`, so it works in the iframed editor.
+- Options from `defaultAnimationOptions(attributes)` (`src/utils/config.js`): `{ loop, type: animateIn, hold: 2000, in: { effect, order: inSequence }, out: { effect, order: outSequence } }` (effects go through `effectClass()`, `shake` → `shakeX`).
+- What it does (same behaviour as Textillate had; checked side by side):
+  - Mount: `p.content` gets one `<span>` holding the text; it is `visibility:hidden` when the in effect name contains `In`, else `visible` when the out effect contains `Out` or is `hinge`.
+  - Two timer turns later the "in" phase builds `span.word1 … wordN` (split on `' '`, a text space after each, empty words kept) and, in `char` mode, `span.charN` per UTF-16 unit inside each word (word spans get `display:inline-block; transform:translate3d(0px,0px,0px)`). The animated pieces (`[class^="char"]` or `[class^="word"]`) get `display:inline-block` and `visibility:hidden` for an In effect / `visible` for an Out effect.
+  - Each piece with text gets `animated <effect>` + `visibility:visible` at `i × 75 ms` (`sync`: all at 50 ms; `shuffle`: random order; `reverse`: last first); on its own `animationend` the classes are removed and it becomes visible (In effect) / hidden (Out effect or `hinge`). Pieces without text finish at once. A phase ends when every piece has finished; if `animationend` never comes (block hidden with `display:none`), it waits, as before.
+  - After the in phase: if `loop`, wait `hold` (2000 ms), play the out effect on the same pieces, then rebuild and play in again. Without loop the text stays.
+  - The stop function (effect cleanup) clears timers and `animationend` listeners; `Default.js` then puts React's original children back.
+  - Not kept from Textillate: the hidden `<ul class="texts"><li class="current">` copy of the text and the jQuery events `*.tlt` (nothing used them). Screen readers read the same letters as before (Chromium AX tree checked).
 - Effect deps: loop, animateIn, inEffect, inSequence, outEffect, outSequence, content.
 - Effect lists (`src/utils/options.js`): `effects` (flash, bounce, shake, tada, swing, wobble, pulse, flip) shared by in/out; `inEffects` (fadeIn…, flipInX/Y, bounceIn…, rotateIn…, rollIn — 22 items); `outEffects` (fadeOut…, flipOutX/Y, bounceOut…, rotateOut…, hinge, rollOut — 23 items); `sequences` (default, sync, shuffle, reverse); `animateInOpt` (char, word).
+- Since 2026-12-10 the effects come from Animate.css 4.1.1 compat (was the 2012 file): 33 of the 53 effects move differently, and bounceIn/bounceOut/flipOutX/flipOutY run 0.75 s. `shake` became `shakeX` in 4.x: `config.js` maps it (`RENAMED_EFFECTS`/`effectClass()`) when it builds `in.effect`/`out.effect`, and the saved attribute stays `shake`. Visitors with reduced motion get a 1 ms animation. Details: docs/09.
 
-## Animation engine for type2/3/4 — `src/utils/motion.js` (GSAP removed 2026-12-05)
-The three themes used GSAP 3.12.7 (non-GPL licence, WordPress.org blocker). They now call functions in `src/utils/themeAnimations.js`, which run on the plugin's own engine `src/utils/motion.js` (original code, no dependency). The components keep their markup, props and effect dependencies; each effect just does `return waveReveal(...) / zoomWords(...) / swaying(...)` (the function returns the cleanup).
+## Animation code for type2/3/4 — `src/utils/themeAnimations.js` + `src/utils/animationKit.js` (since 2026-12-10)
+History: GSAP 3.12.7 until 2026-12-05 (non-GPL licence), then `src/utils/motion.js` until 2026-12-10. `motion.js` claimed to be original but reproduced GSAP's core internals (ticker constants 500/33/240, `zTime`/`tTime`/`crossingStart`, Timeline.render), so the 2026-12-10 WP.org review (LIC-1) flagged it as a GSAP port. It was deleted and replaced by a new design that has no general timeline/tween engine at all.
 
-`motion.js` reproduces the GSAP timing model exactly, so the output is identical (not just similar):
-- **Clock:** `requestAnimationFrame` + `Date.now` (captured at module load), max 240 updates/s, lag smoothing (frame > 500 ms counts as 33 ms), starts at module load, idle check at frame 30 then every 120 frames (sleeps when the root has no children), wakes on every new animation object.
-- **Root group:** children in insertion order, start at the root time of the last update. A child given a negative start (Swaying's `seek(6)` in the first 6 s) shifts the whole root clock forward, like GSAP's root. Children are walked like a linked list; if the next child was removed during the walk, the rest is skipped for that frame (a GSAP quirk, reproduced).
-- **Groups (timelines):** sorted by start, `repeat` (-1 forever), `repeatDelay`, `yoyo`, iteration-wrap render (end of previous iteration, then reset at -0.0001 with events suppressed). Times rounded to 7 decimals.
-- **Tweens:** opacity, autoAlpha (opacity + visibility inherit/hidden), scale, x, y, rotationX, transformOrigin (incl. z origin), color (rgba/hsla interpolation), fontStretch; numbers written rounded to 4 decimals; transforms rebuilt from a per-element cache into GSAP's exact string (`translate(xPercent%, yPercent%) translate3d(...) rotateX(...) scale(...)`, 3D only mid-tween, z-origin compensation, writes `translate/rotate/scale: none`).
-- **from():** shows the from-values at once, then on the first frame restores the original inline styles, reads the natural values and animates back (ratio inverted).
-- **Stagger:** one tween per element on a nested group, offsets `i/(n-1) * each*(n-1)` (rounded), parent plays the group with `dur * (t / dur)`.
-- **Eases:** none, power1-3 (in/out/inOut), sine, back (default 1.70158, `back.out(1.7)` parsed). Unknown names fall back to power1.out (like GSAP).
+The components keep their markup, props and effect dependencies; each effect does `return waveReveal(...) / zoomWords(...) / swaying(...)` (the function returns the cleanup). Each function works out the look of every element **from the time since it started** on every frame:
+- `animationKit.js`: `onFrame(job)` — one shared `requestAnimationFrame` loop (`performance.now`), starts on demand, stops when no job is left; each job gets its own elapsed seconds, rounded to whole microseconds (so 270 × 16.67 ms = exactly 4.5 s). A gap > 250 ms (hidden tab) counts as one 16.7 ms frame, so the animation continues where it was. `easing` (linear, quadOut, quadInOut, cubicOut, quartOut, sineInOut, backOut(overshoot)), `progress()` (snaps to 0/1 within 0.1 µs of either end), `cyclePosition()` (a time exactly at a round's end still shows that round's last frame), `parseColor`/`mixColor`, `writeTransform()` (`base` + `translate3d` while moving / `translate` at rest + `rotateX` + `scale`, values rounded to 4 decimals, empty → `transform` removed), `writeOpacity(el, v, visible?)`, `computedNumber()`.
+- Wave Reveal: round = sentences × (`animationSpeed` + 0.5 s) (+ `repeatDelay` when `autoRepeat`); the current sentence is re-rendered when its slot starts (key = round × n + index) and its chars animate from the effect's start values to their normal look, char i starting `i × gap` s after the sentence. 3D turns use a native 3-value `transform-origin` (`0% 50% -50px` / `50% 50% -50px`). A finished char has no inline opacity/transform/origin. Without repeat the job stops when the last sentence is in.
+- Zoom: word start times and zoom-out starts are kept in whole microseconds. Per word: zoom in (scale 0→1.2, opacity 0→1, colour → random/chosen, quadOut), zoom out from the values it has on its first frame (cached for later rounds) to 0; hidden (`visibility`) before its turn and after its zoom out. `repeatBehavior` −1 = forever, n = n more rounds (`true` = 1), `repeatDelay` only when repeating. The job stops after the last round.
+- Swaying: chars are built with `createElement` + `textContent` (was `innerHTML`); char i at `6 s + t − 0.2·i` goes there and back (sineInOut) every `animationDuration` s: opacity CSS→1, font-stretch CSS→`fontStretch` (%), x 0→`sin(i·0.5)·waveEffect`. Block fades CSS opacity→1 over 4 s (visibility inherit). Cleanup restores the block's inline opacity/visibility.
 
-**Verification:** a jsdom harness with a fake clock ran the old GSAP code and the new code side by side and compared every inline style of every element on every frame. 43 scenarios were all bit-identical: each theme and effect, repeat on/off, remounts, a 2 s lag, a 9 s hidden tab, 120/240 Hz, random frame jitter, sleep/wake, several blocks on one page, hidden parents, odd sizes, and a 130 s long run. The harness lives in the session scratchpad only (`atb-parity/`, not part of the plugin).
+**Verification (2026-12-10):** old `motion.js` (git HEAD) and the new code were run side by side with a fake clock and seeded `Math.random` on 40 scenarios (each theme/effect, multi-sentence, repeat on/off/n/true/undefined, random/chosen colour, remount, 120 Hz, jitter, several blocks, hidden parent, long gaps): in jsdom and in Chromium (computed matrices, rects, colours with the plugin's `view.css`). Every frame matched within 0.0001 opacity / 0.002 px, except on purpose: (1) after a > 250 ms gap the new code counts 16.7 ms where `motion.js` counted 33 ms (≈16 ms shift); (2) `animationSpeed` 0 in Wave Reveal: `motion.js` left the chars invisible forever, the new code shows them at once (not reachable in free: no control, preset 2). Harness: session scratchpad `lic1/` (not part of the plugin).
 
 ## `type2` — Wave Reveal
 File: `src/Components/Common/Themes/TypeTwo.js` (top of file contains an older commented-out version). Logic: `waveReveal()` in `src/utils/themeAnimations.js`.
@@ -64,7 +64,7 @@ Markup: `<div class="content"> prefix <div class="wrapper"><h1 class="txt">{cont
 - Outer timeline yoyo/repeat -1 containing a timeline with one stagger tween on the block's `.char` spans: `fontStretch` → value, `sine.inOut`, duration `animationDuration`, each char yoyo-repeats forever, 0.2 s after the previous one, opacity 0→1, `x = sin(i*0.5)*waveEffect`. Starts at `seek(6)`. Container fades in (`autoAlpha 1`, 4 s, linear). Cleanup reverts the container's inline opacity/visibility.
 - CSS: `.content` starts `opacity:0`, `.char` starts `opacity:0`.
 
-## Behaviours inherited from the GSAP version (kept on purpose)
+## Behaviours inherited from the GSAP version (kept on purpose, also in the 2026-12-10 code)
 - Zoom (`type3`): the old `ease: "slow(...)"` never existed without EasePack, so GSAP ran `power1.out`; the new code says `power1.out` explicitly.
 - Wave Reveal (`type2`): `back` = `back.out(1.70158)`; the "zoom" effect uses `back.out(1.7)`.
 - Swaying (`type4`): the old second tween (`fontStretch: 100%` after an infinite stagger) could never start, so it was dropped. Chars yo-yo opacity 0↔1 together with fontStretch/x.

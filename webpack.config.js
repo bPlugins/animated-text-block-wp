@@ -17,8 +17,8 @@ module.exports = {
 	entry: {
 		...defaultConfig.entry(),
 		'dashboard': './dashboard/admin.js',
-		'shortcode-js': './dashboard/post.js',
-		'shortcode-style': './dashboard/post.scss'
+		// post.js imports post.scss, so the CSS comes out as shortcode-js.css (a CSS-only entry left an empty .js file)
+		'shortcode-js': './dashboard/post.js'
 	},
 	module: {
 		...defaultConfig.module,

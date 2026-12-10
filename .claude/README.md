@@ -10,7 +10,7 @@ Current version documented: **1.3.1** (bumped 2026-12-10; 1.3.0 from 2026-12-07,
 | Main file | `plugin.php` |
 | Block name | `atb/animated-text` (title "Animated Text", category `widgets`) |
 | Rendering | Dynamic block (`save: () => null`, `render.php`), hydrated on the front end with React (`view.js`) |
-| Animation engines | Textillate.js + Animate.css (Default theme), own engine `src/utils/motion.js` (Wave Reveal, Zoom, Swaying themes; GSAP removed 2026-12-05) |
+| Animation engines | own code `src/utils/defaultAnimation.js` + Animate.css (Default theme; Textillate.js + Lettering.js until 2026-12-10, WP.org review LIB-2), own code `src/utils/themeAnimations.js` + `src/utils/animationKit.js` (Wave Reveal, Zoom, Swaying themes; GSAP removed 2026-12-05, the GSAP-derived `motion.js` replaced 2026-12-10) |
 | Custom post type | `animated-text-block` (shortcode generator) |
 | Shortcode | `[animated-text id="123"]` |
 | Admin pages | "Help & Demos" (`atb_demo_page`, React dashboard). The Black Friday page and promo banner were removed on 2026-12-06 |

@@ -1,3 +1,5 @@
+import './post.scss';
+
 // Shortcode column of the Animated Text list (plugin.php animatedTextManageCustomColumns): clicking the shortcode copies it.
 // Bound here (no inline onclick, no global function); ids use this plugin's prefix: animated-text-block-shortcode-{post id}.
 const animatedTextBlockCopyShortcode = (id) => {

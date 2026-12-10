@@ -206,7 +206,6 @@
   },
   "editorScript": [
     "file:./index.js",
-    "animated-text-block-textillate",
     "wp-api",
     "wp-api-request"
   ],
@@ -217,7 +216,6 @@
   ],
   "render": "file:./render.php",
   "viewScript": [
-    "file:./view.js",
-    "animated-text-block-textillate"
+    "file:./view.js"
   ]
 }
