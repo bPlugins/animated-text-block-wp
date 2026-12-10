@@ -2,7 +2,7 @@ const slug = "animated-text-block";
 
 
 export const dashboardInfo = (info) => {
-    const { version, adminUrl, deleteDataOnUninstall, uninstallNonce, pluginUrl = '', googleFonts = false, googleFontsNonce = '' } = info;
+    const { version, adminUrl, pluginUrl = '', googleFonts = false, googleFontsNonce = '' } = info;
 
  
 
@@ -14,7 +14,6 @@ export const dashboardInfo = (info) => {
         slug,
         version,
   
-        displayOurPlugins: true,
         media: {
             // Bundled with the plugin, so the dashboard loads no remote media: logo.png is the same animated icon browsers got from
             // ps.w.org/animated-text-block/assets/icon-128x128.png, the thumbnail is the bplugins.com product image.
@@ -39,8 +38,6 @@ export const dashboardInfo = (info) => {
         
         adminUrl,
         pluginUrl,
-        deleteDataOnUninstall,
-        uninstallNonce,
         googleFonts,
         googleFontsNonce,
         startButton: {
@@ -179,7 +176,9 @@ export const welcomeInfo = (adminUrl = '') => ({
     "<strong>Changed:</strong> Google Fonts load only after an administrator turns on \"Load Google Fonts\" in Settings (off by default; sites that already showed a Google font start with it on).",
     "<strong>Improved:</strong> Pricing and Feature Comparison use plan data bundled with the plugin (no request to the bPlugins server).",
     "<strong>Updated:</strong> Font Awesome Free 6.4.2 to 7.3.1.",
-    "<strong>Fixed:</strong> Pro styles are marked \"(Pro)\" on the Demos tab, and the Danger Zone lists only what the plugin deletes.",
+    "<strong>Fixed:</strong> Pro styles are marked \"(Pro)\" on the Demos tab.",
+    "<strong>Removed:</strong> The \"Delete plugin data on uninstall\" setting; deleting the plugin keeps its shortcodes and settings.",
+    "<strong>Removed:</strong> The \"Our Plugins\" page.",
     "<strong>Improved:</strong> WordPress.org code cleanup (prefixed names, no Pro-edition code in the free dashboard).",
   ],
 },

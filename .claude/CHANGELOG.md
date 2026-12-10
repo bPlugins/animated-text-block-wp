@@ -2,6 +2,22 @@
 
 Record every task done on the plugin here (newest first): date, request summary, files changed, docs updated.
 
+## 2026-12-10: "Our Plugins" dashboard page removed
+- **Request:** remove all code related to `#our-plugins` (Help & Demos > Our Plugins), then push to GitHub.
+- **Changed files:** `dashboard/App.js` (no `OurPlugins` import/route; old links go to Welcome via `*`), `dashboard/utils/data.js` (`displayOurPlugins` removed; dashboard changelog 1.3.1 line), new `build-tools/no-our-plugins-loader.js` + rule in `webpack.config.js` (header link dropped from the build), `build-tools/strip-unused-css-rules-plugin.js` (`.linkButton`), `readme.txt` (WordPress.org Plugins API service entry removed, bpl-tools "External Services" line and the services intro reworded, 1.3.1 changelog line), `.pot` regenerated (−24 Our Plugins strings).
+- **Build check:** `dashboard.js`/`dashboard.css` have no `our-plugins`, `OurPlugins`, `api.wordpress.org`, `plugins/info`, `wp/v2/plugins`, `.linkButton`, `bPlDashboardOurPlugins`; `index.js`/`view.js`/CSS byte-identical.
+- **Tests:** admin capture vs the previous run: 0 diffs in checked fields; screenshots differ only in the header (the "Our Plugins" link and its divider gone). `#our-plugins` and `#/our-plugins` open Welcome; all 5 tabs load; no console error; no request to WordPress.org from the dashboard. Plugin Check on the zip: see the commit.
+- **Docs updated:** docs/08, 09, 10.
+
+## 2026-12-10: uninstall.php and the "Delete plugin data on uninstall" setting removed
+- **Request:** remove `uninstall.php` and the code related to it, without any old-user / style / functionality / UI issue.
+- **Removed:** `uninstall.php`; in `plugin.php` the `wp_ajax_animated_text_block_save_uninstall_option` hook, `saveUninstallOption()` and the `deleteDataOnUninstall`/`uninstallNonce` data-info keys; in `dashboard/utils/data.js` the same two props; `build-tools/settings-defaults-loader.js` + its webpack rule (bpl-tools Settings is no longer imported).
+- **Settings page:** new `dashboard/Components/SettingsPage.js` (bpl-tools Settings look and stylesheet, hero + "Your data is protected" strip + the "Load Google Fonts" card; no Danger Zone). `dashboard/App.js` uses it. `strip-unused-css-rules-plugin.js` drops the 37 Danger Zone CSS rules.
+- **Kept on purpose:** the options `animated_text_block_delete_data_on_uninstall` / `atbDeleteDataOnUninstall` in old sites' databases (not read, not deleted; Pro may use the legacy one). `GoogleFontsSetting` unchanged.
+- **readme / dashboard changelog 1.3.1:** "Removed: the Delete plugin data on uninstall setting… deleting the plugin keeps its shortcodes and settings". .pot regenerated (−25 Danger Zone strings, +1).
+- **Tests:** `index.js`/`view.js`/`index.css`/`view.css` byte-identical; Settings page renders hero, status strip and Google Fonts card, no Danger Zone, no console error; Google Fonts toggle off/on saved across reloads; with the old uninstall options set to 1 the page still works; removed AJAX action → 400; `is_uninstallable_plugin()` false (deleting the plugin runs nothing). Full capture vs 1.3.0 (Google Fonts on): editor, frontend, CSS, DOM, styles, animations identical; only the known intended diffs (inline Google Fonts script, no copy global, "(Pro)" demo titles) plus the Settings headings ("Load Google Fonts" instead of "Delete plugin data on uninstall"). Screenshots vs the previous 1.3.1 run: only Settings (shorter) and the Welcome changelog line. Plugin Check on the rebuilt zip: 0 errors, 0 warnings.
+- **Docs updated:** CLAUDE.md, README.md, docs/01, 02, 03, 08, 09, 10.
+
 ## 2026-12-10: Services Section 78-rule review applied to ATB, Font Awesome 7.3.1, version 1.3.1
 - **Request:** fix the issues found when checking the Services Section WP.org review list against ATB, update Font Awesome to the latest version, test old users / style / functionality / UI, bump the version, test again, commit to GitHub.
 - **Demos (guideline 9):** `dashboard/utils/data.js` demo cards: the 11 Pro styles end in "(Pro)" (only Default, Wave Reveal, Zoom, Swaying are free), descriptions describe each animation (were video-player texts), unused `type: 'iframe'` keys removed.

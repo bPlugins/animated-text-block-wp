@@ -4,7 +4,7 @@ import { __ } from '@wordpress/i18n';
 import useWPAjax from '../../../bpl-tools/hooks/useWPAjax';
 
 /**
- * "Load Google Fonts" card on the dashboard Settings page (shown above the Danger Zone, bpl-tools Admin/Settings children).
+ * "Load Google Fonts" card on the dashboard Settings page (dashboard/Components/SettingsPage.js).
  * Off by default: fonts chosen in the block's Typography load from Google only after an administrator turns this on.
  * Saved by the AJAX action animated_text_block_save_google_fonts (plugin.php, saveGoogleFonts). Uses the Settings page's classes.
  */

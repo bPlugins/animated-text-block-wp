@@ -11,7 +11,10 @@
 // `.planBadge.isPro` is the "Pro Plan" badge of the Pro-edition dashboard (see build-tools/free-edition-loader.js);
 // the free dashboard always renders `.planBadge.isFree`.
 // `.bPlVideoModal` belongs to the bpl-tools video player, which this plugin builds as an empty component (stub-video-player.js).
-const UNUSED_CLASSES = ['.labelPro', '.planBadge.isPro', '.bPlVideoModal'];
+// `.dangerZone`, `.dangerBadge`, `.cleanupList`, `.cleanupLabel`, `.settingsWarn`, `.settingsConfirmModal` belong to the
+// "Delete plugin data on uninstall" Danger Zone of bpl-tools Admin/Settings, which this plugin no longer shows (removed 2026-12-10).
+// `.linkButton` is the header's "Our Plugins" link (build-tools/no-our-plugins-loader.js; the Our Plugins page was removed 2026-12-10).
+const UNUSED_CLASSES = ['.labelPro', '.planBadge.isPro', '.bPlVideoModal', '.dangerZone', '.dangerBadge', '.cleanupList', '.cleanupLabel', '.settingsWarn', '.settingsConfirmModal', '.linkButton'];
 
 // A rule without nested blocks: "selectors{declarations}", preceded by the start, "{" or "}".
 const RULE = /(?<=^|[{}])([^{}@][^{}]*)\{[^{}]*\}/g;

@@ -36,6 +36,12 @@ module.exports = {
 				enforce: 'pre',
 				use: [require.resolve('./build-tools/strip-admin-remote-css.js')]
 			},
+			// No "Our Plugins" link in the bpl-tools Header (the Our Plugins page was removed)
+			{
+				test: /bpl-tools[\\/]Admin[\\/]Header[\\/]index\.js$/,
+				enforce: 'pre',
+				use: [require.resolve('./build-tools/no-our-plugins-loader.js')]
+			},
 			// Pricing and Feature Comparison use the bundled product data instead of fetching it from api.bplugins.com
 			{
 				test: /bpl-tools[\\/]Admin[\\/](Pricing|FeatureCompare)[\\/]index\.js$/,
@@ -47,12 +53,6 @@ module.exports = {
 				test: /bpl-tools[\\/]Admin[\\/](Header|Demos|Overview|Welcome|Welcome[\\/]Overview)[\\/]index\.js$/,
 				enforce: 'pre',
 				use: [require.resolve('./build-tools/free-edition-loader.js')]
-			},
-			// Settings always gets this plugin's own cleanup list: leave the unused bpl-tools default list out of the build
-			{
-				test: /bpl-tools[\\/]Admin[\\/]Settings[\\/]index\.js$/,
-				enforce: 'pre',
-				use: [require.resolve('./build-tools/settings-defaults-loader.js')]
 			},
 			// Give the bpl-tools gettext calls this plugin's text domain (and reword a few bpl-tools strings)
 			{

@@ -14,7 +14,7 @@ Current version documented: **1.3.1** (bumped 2026-12-10; 1.3.0 from 2026-12-07,
 | Custom post type | `animated-text-block` (shortcode generator) |
 | Shortcode | `[animated-text id="123"]` |
 | Admin pages | "Help & Demos" (`atb_demo_page`, React dashboard). The Black Friday page and promo banner were removed on 2026-12-06 |
-| Options stored | `animated_text_block_google_fonts` (since 2026-12-10, `1`/`0`; added once per site, see docs/03) · `animated_text_block_delete_data_on_uninstall` (since 1.3.0; the old name `atbDeleteDataOnUninstall` is read as a fallback and deleted when the setting is saved or on uninstall) (old Freemius-lite options may remain in existing sites' databases; the plugin no longer reads or deletes them) |
+| Options stored | `animated_text_block_google_fonts` (since 2026-12-10, `1`/`0`; added once per site, see docs/03) · `animated_text_block_delete_data_on_uninstall` / legacy `atbDeleteDataOnUninstall` (the uninstall setting; removed with `uninstall.php` on 2026-12-10, nothing reads or deletes them any more, old values stay in the database) (old Freemius-lite options may remain in existing sites' databases; the plugin no longer reads or deletes them) |
 | Licensing | None. The Freemius-lite SDK was removed on 2026-12-06. Pricing/Feature Comparison buy buttons still open the Freemius Checkout (JS bundled from bpl-tools; product id 17879 in `dashboard/utils/data.js`) |
 | Shared library | `../bpl-tools` (sibling folder, imported by relative path) |
 | Build | `@wordpress/scripts` 27 (`npm run build` / `npm start`) |
@@ -26,7 +26,7 @@ Current version documented: **1.3.1** (bumped 2026-12-10; 1.3.0 from 2026-12-07,
 | [CHANGELOG.md](CHANGELOG.md) | Log of work done in sessions + doc updates |
 | [docs/01-overview.md](docs/01-overview.md) | What the plugin does, free vs pro, user-facing features |
 | [docs/02-architecture.md](docs/02-architecture.md) | Folder tree, file responsibilities, data flow (editor → DB → frontend) |
-| [docs/03-php-backend.md](docs/03-php-backend.md) | `plugin.php`, `Animated_Text_Block_Plugin` class, CPT, shortcode, AJAX, assets, action links, Pro guard, uninstall |
+| [docs/03-php-backend.md](docs/03-php-backend.md) | `plugin.php`, `Animated_Text_Block_Plugin` class, CPT, shortcode, AJAX, assets, action links, Pro guard (no uninstall routine since 2026-12-10) |
 | [docs/04-block.md](docs/04-block.md) | `block.json` attributes (full reference), registration, transforms, Edit, render.php, view.js |
 | [docs/05-themes.md](docs/05-themes.md) | Every animation theme: markup, engine, parameters, `themeSwitch` presets |
 | [docs/06-settings-controls.md](docs/06-settings-controls.md) | Inspector controls (General / Style tabs), toolbar controls, per-theme visibility matrix |

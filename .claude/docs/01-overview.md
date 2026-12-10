@@ -19,7 +19,7 @@ Author: bPlugins (package.json author: Wasek Bellah). License GPLv3. Requires WP
 | Replay button | Block toolbar | Remounts preview; preview also auto-remounts 300 ms after any animation setting change |
 | Transforms | Block transforms | from/to `core/paragraph`, `core/heading`; prefix shortcut `animated-text` |
 | Shortcode generator | Admin menu "Animated Text" | CPT `animated-text-block` locked to one `atb/animated-text` block |
-| Help & Demos dashboard | Animated Text → Help & Demos | Welcome, Demos, Pricing, Feature Comparison, Settings (Load Google Fonts, off by default; delete data on uninstall) |
+| Help & Demos dashboard | Animated Text → Help & Demos | Welcome, Demos, Pricing, Feature Comparison, Settings (Load Google Fonts, off by default; the "Delete plugin data on uninstall" toggle was removed on 2026-12-10) |
 
 ## Free vs Pro
 The free code contains **upsell placeholders** (`AdvertiseCard` from bpl-tools) where Pro controls live: animation speed, repeat delay, effects, random color, text shadow, width, etc. Pro-only themes/ids referenced in CSS (their presets left `themeSwitch` on 2026-12-08) but **not rendered** in free: `type1` (3D Orbit), `type5` (Axis Wave), `type6` (Elastic Drop), `type7` (Stretch Wave), `type8` (Typewriter), `type9` (Flourish), `type10` (Shaky TV), plus Pro styles Highlight, Text Scroll, Modern Effects and the Trigger & Playback panel (Pro changelog 1.2.6). Pro build is a separate plugin `animated-text-block-pro`; `atb_fs()->set_basename()` deactivates the other copy if both are active.

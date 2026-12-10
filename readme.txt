@@ -168,19 +168,13 @@ This plugin uses the following third-party libraries:
 * Source / GitHub: https://github.com/bPlugins/bpl-tools
 * License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
 * Purpose: Shared utility library providing admin dashboard components and common Gutenberg editor controls.
-* External Services: The library may connect to bPlugins, WordPress.org, and Freemius services for product data and checkout functionality. See full details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
+* External Services: In this plugin the library contacts no service by itself. Its only external link in use is the Freemius hosted checkout (see External services below); product data is bundled with the plugin.
 
 == External services ==
 
-This plugin connects to the services below. Nothing is sent to any of them before the action described under "When" or "Purpose". The first two are used through the bpl-tools library.
+This plugin connects to the services below. Nothing is sent to any of them before the action described under "When" or "Purpose". The first one is used through the bpl-tools library.
 
 The prices and plan details on the Pricing and Feature Comparison tabs of the plugin's admin dashboard (Animated Text > Help & Demos) are bundled with the plugin: these tabs make no request to bplugins.com or any other server.
-
-= WordPress.org Plugins API =
-* Service URL: https://api.wordpress.org/plugins/info/1.2/
-* Purpose: The admin dashboard queries the official WordPress.org Plugins API to retrieve and display a curated list of other plugins by the same author ("Our Plugins" section).
-* Data Sent: Plugin slugs and author name; no personal or site data is collected.
-* Privacy Policy: https://wordpress.org/about/privacy/
 
 = Freemius Checkout =
 * Service URL: https://checkout.freemius.com
@@ -215,7 +209,8 @@ The plugin itself (not bpl-tools) uses these services:
 - **Improved**: The Pricing and Feature Comparison pages of the admin dashboard use plan data bundled with the plugin and no longer contact the bPlugins server.
 - **Updated**: Font Awesome Free 6.4.2 to 7.3.1 (the latest version). It loads only on the plugin's Help & Demos page.
 - **Fixed**: Demos tab: the Pro styles are marked "(Pro)" and each demo describes its own animation. The Welcome page lists only Pro features as Pro.
-- **Fixed**: The Settings Danger Zone lists only what the plugin deletes on uninstall. Uninstall keeps the data while the Pro plugin is installed, wherever the plugins folder is.
+- **Removed**: The "Delete plugin data on uninstall" setting and the uninstall routine. Deleting the plugin keeps its saved shortcodes and settings.
+- **Removed**: The "Our Plugins" page of the admin dashboard (it listed other plugins from WordPress.org and could install them).
 - **Improved**: WordPress.org code cleanup: prefixed class name and shortcode-copy script, no Pro-edition code in the free dashboard, empty translation files removed.
 
 = 1.3.0 - 07 Dec 26 =

@@ -5,7 +5,6 @@
 animated-text-block/             # (local folder renamed from animated-text-block-wp on 2026-12-05)
 ├── plugin.php                  # Main plugin file: header, Pro guard, constants, Animated_Text_Block_Plugin class, action links
 ├── index.php                   # "Silent is golden"
-├── uninstall.php               # Runs on plugin delete: SDK uninstall event (opted-in only) + data deletion when the Dashboard setting is on (2026-12-05)
 ├── build-tools/strip-global-editor-css.js  # Webpack pre-loader: drops 3 unscoped editor-wide rules of bpl-tools/Components/style.scss from this build (dev only, not shipped)
 ├── readme.txt                  # WP.org readme (features, changelog, 3rd-party/external services disclosure)
 ├── readme.md                   # One-line title only

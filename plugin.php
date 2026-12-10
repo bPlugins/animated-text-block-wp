@@ -57,8 +57,6 @@ if (! (in_array('animated-text-block-pro/plugin.php', (array) get_option('active
 			add_action('admin_menu', [$this, 'addSubmenu']);
 			add_action('admin_enqueue_scripts', [$this, 'adminEnqueueScripts']);
 
-			// dashboard settings (delete data on uninstall)
-			add_action('wp_ajax_animated_text_block_save_uninstall_option', [$this, 'saveUninstallOption']);
 
 			// Google Fonts setting (off by default): first value, dashboard toggle, and the flag for the editor/view scripts
 			add_action('init', [$this, 'maybeAddGoogleFontsOption'], 5);
@@ -291,7 +289,7 @@ if (! (in_array('animated-text-block-pro/plugin.php', (array) get_option('active
 			]) . ';', 'before');
 		}
 
-		// Saves the dashboard "Load Google Fonts" toggle. Contract like the uninstall toggle: $_POST['nonce'] and $_POST['enabled'].
+		// Saves the dashboard "Load Google Fonts" toggle: reads $_POST['nonce'] and $_POST['enabled'].
 		function saveGoogleFonts()
 		{
 			$nonce = sanitize_text_field(wp_unslash($_POST['nonce'] ?? ''));
@@ -337,43 +335,12 @@ if (! (in_array('animated-text-block-pro/plugin.php', (array) get_option('active
 					'version'=>ANIMATED_TEXT_BLOCK_VERSION,
 					'adminUrl' => admin_url(),
 					'pluginUrl' => ANIMATED_TEXT_BLOCK_DIR_URL,
-					// Saved as 'atbDeleteDataOnUninstall' up to 1.2.9: that value is used until the setting is saved again.
-					'deleteDataOnUninstall' => (bool) get_option( 'animated_text_block_delete_data_on_uninstall', get_option( 'atbDeleteDataOnUninstall', false ) ),
-					'uninstallNonce' => wp_create_nonce( 'animated_text_block_save_uninstall_option' ),
 					'googleFonts' => self::googleFonts(),
 					'googleFontsNonce' => wp_create_nonce( 'animated_text_block_save_google_fonts' )
 					]))?>"
 					>
 			</div>
 			<?php
-		}
-
-		// Persist the dashboard "delete data on uninstall" toggle.
-		// Contract matches bpl-tools/Admin/Settings: reads $_POST['nonce'] and $_POST['enabled'].
-		function saveUninstallOption() {
-			$nonce = sanitize_text_field( wp_unslash( $_POST['nonce'] ?? '' ) );
-
-			if ( ! wp_verify_nonce( $nonce, 'animated_text_block_save_uninstall_option' ) ) {
-				wp_send_json_error( [ 'message' => __( 'Invalid security token.', 'animated-text-block' ) ], 403 );
-			}
-
-			if ( ! current_user_can( 'manage_options' ) ) {
-				wp_send_json_error( [ 'message' => __( 'You do not have permission to perform this action.', 'animated-text-block' ) ], 403 );
-			}
-
-			$raw_enabled = isset( $_POST['enabled'] ) ? sanitize_text_field( wp_unslash( $_POST['enabled'] ) ) : '';
-			$enabled     = ( 'true' === $raw_enabled || '1' === $raw_enabled );
-
-			update_option( 'animated_text_block_delete_data_on_uninstall', $enabled );
-			// Up to 1.2.9 the setting was stored as 'atbDeleteDataOnUninstall'; it now lives in the option above.
-			delete_option( 'atbDeleteDataOnUninstall' );
-
-			wp_send_json_success( [
-				'enabled' => $enabled,
-				'message' => $enabled
-					? __( 'Data deletion enabled.', 'animated-text-block' )
-					: __( 'Data will be preserved on uninstall.', 'animated-text-block' ),
-			] );
 		}
 
 		function adminEnqueueScripts()

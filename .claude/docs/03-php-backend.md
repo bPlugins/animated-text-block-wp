@@ -23,7 +23,6 @@
 | `init` | `onInit()` | `register_block_type(__DIR__ . '/build')` |
 | `admin_menu` | `addSubmenu()` | Submenu "Help & Demos" (`atb_demo_page`, cap `manage_options`) under the CPT menu |
 | `admin_enqueue_scripts` | `adminEnqueueScripts()` | See below |
-| `wp_ajax_animated_text_block_save_uninstall_option` | `saveUninstallOption()` | Saves dashboard Settings toggle |
 | `init` (priority 5) | `maybeAddGoogleFontsOption()` | Adds `animated_text_block_google_fonts` once per site (2026-12-10) |
 | `wp_ajax_animated_text_block_save_google_fonts` | `saveGoogleFonts()` | Saves the dashboard "Load Google Fonts" card |
 | `enqueue_block_editor_assets` | `printEditorGoogleFonts()` | Prints `window.animatedTextBlockGoogleFonts = {enabled, settingsUrl}` before `atb-animated-text-editor-script` |
@@ -58,7 +57,7 @@
   - `animated-text-block-dashboard` style (build/dashboard.css, dep `animated-text-block-view`) + script (build/dashboard.js, deps react, wp-api, react-dom, wp-components, wp-util), `wp_set_script_translations(..., 'animated-text-block', languages/)`. The Freemius Checkout JS (`window.FS`) used by the Pricing/Compare buy buttons is bundled into dashboard.js from `bpl-tools/Admin/lib/fs`; the separate `assets/js/fs.js` (handle `fs`) was deleted on 2026-12-06.
 
 ### Dashboard page `renderDemoPage()`
-Prints `<div id="atbDashboard" data-info='{json}'>` with: `version`, `adminUrl`, `pluginUrl` (`ANIMATED_TEXT_BLOCK_DIR_URL`, for the bundled dashboard images; added 2026-12-06), `deleteDataOnUninstall` (option `atbDeleteDataOnUninstall`), `uninstallNonce` (nonce `animated_text_block_save_uninstall_option`).
+Prints `<div id="atbDashboard" data-info='{json}'>` with: `version`, `adminUrl`, `pluginUrl` (`ANIMATED_TEXT_BLOCK_DIR_URL`, for the bundled dashboard images; added 2026-12-06), `googleFonts`, `googleFontsNonce` (`deleteDataOnUninstall` and `uninstallNonce` were removed on 2026-12-10 with the uninstall setting).
 
 ### Google Fonts setting (2026-12-10, WP.org review: no request to Google without opt-in)
 - Option `animated_text_block_google_fonts` (`1`/`0`), read by `Animated_Text_Block_Plugin::googleFonts()`. Off by default.
@@ -67,9 +66,8 @@ Prints `<div id="atbDashboard" data-info='{json}'>` with: `version`, `adminUrl`,
 - `saveGoogleFonts()`: POST `nonce` (`animated_text_block_save_google_fonts`, else 403), `manage_options` (else 403), `enabled` `'true'|'1'`.
 - Dashboard data adds `googleFonts`, `googleFontsNonce`.
 
-### AJAX `animated_text_block_save_uninstall_option`
-POST `nonce` (verify `animated_text_block_save_uninstall_option`, else 403), cap `manage_options` (else 403), `enabled` = `'true'|'1'` → `update_option('animated_text_block_delete_data_on_uninstall', bool)` and `delete_option('atbDeleteDataOnUninstall')` (legacy name up to 1.2.9; the dashboard reads the new option with the legacy one as fallback); JSON success `{enabled, message}`. Contract matches `bpl-tools/Admin/Settings` (`useWPAjax`).
-> ⚠ No uninstall routine reads this option (see known issues).
+### AJAX `animated_text_block_save_uninstall_option` — removed 2026-12-10
+With the "Delete plugin data on uninstall" setting: the hook, `saveUninstallOption()` and the `deleteDataOnUninstall` / `uninstallNonce` dashboard data are gone. The action now returns WordPress's default `0` (HTTP 400). The options `animated_text_block_delete_data_on_uninstall` and legacy `atbDeleteDataOnUninstall` are no longer read, written or deleted.
 
 ### Plugin action links `animated_text_block_plugin_action_links()` (named `atbpluginActionLinks()` before 2026-12-06; renamed for the Plugin Check prefix rule)
 - "Upgrade to Pro" → `https://bplugins.com/products/animated-text-block/pricing/?utm_source=admin&utm_medium=plugins` (new tab). Always shown (the BFCM deal link branch was removed on 2026-12-06).
@@ -77,12 +75,8 @@ POST `nonce` (verify `animated_text_block_save_uninstall_option`, else 403), cap
 ## Deal page and promo banner — removed 2026-12-06
 `includes/admin/Deal.php` (`ATB\Admin\Deal`, submenu `atb-deal`), `includes/class-atb-promo-banner.php` (`atb_PromoBanner`) and the banner icon `assets/images/icon.svg` were deleted, with the `#atbDeal` mount and `dealPageInfo` in the dashboard JS. Browsers that dismissed the banner may still hold the localStorage key `atb_promo_banner_dismissed_permanent`; it is harmless and nothing reads it.
 
-## `uninstall.php` (added 2026-12-05)
-WordPress runs this file instead of loading the plugin when the plugin is deleted. Since 2026-12-06 it has no SDK code: no uninstall event, no SDK options, no `fs_lite_accounts` edit.
-1. Data deletion runs only if `animated_text_block_delete_data_on_uninstall` (fallback: legacy `atbDeleteDataOnUninstall`) is on (set in Dashboard > Settings; the default is off, so data is kept), and only when `animated-text-block-pro/plugin.php` isn't installed (since 2026-12-10 checked with `get_plugins()` keys, after loading `wp-admin/includes/plugin.php` if needed; WP.org flagged the earlier `dirname( __DIR__ )` path for symlinked setups), because Pro shares the post type and options. On multisite it runs for every site. It deletes:
-   - all `animated-text-block` CPT posts in every status, including trash and auto-draft, with meta and revisions
-   - the options `animated_text_block_delete_data_on_uninstall`, `atbDeleteDataOnUninstall` and (since 2026-12-10) `animated_text_block_google_fonts`
-2. It never touches posts that contain the block or anything stored by other plugins (old SDK options such as `animated-text-block-opt_in` and `fs_lite_accounts` are left as they are).
+## `uninstall.php` — removed 2026-12-10
+The file (added 2026-12-05) deleted the shortcode posts and the plugin options on plugin delete, only when the Dashboard setting was on and Pro was not installed. On user request it was removed with the setting. Deleting the plugin now runs no code (`is_uninstallable_plugin()` is false) and keeps all data, as before 1.2.9's setting existed. The Danger Zone is gone from the Settings page.
 
 ## `vendor/freemius-lite` — removed 2026-12-06
 The whole SDK folder (`vendor/`) was deleted, with the opt-in screen/modal, admin notice, telemetry and AJAX handlers it added. Its old DB options stay in existing sites' databases untouched (user decision).
