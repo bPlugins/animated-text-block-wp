@@ -36,6 +36,24 @@ module.exports = {
 				enforce: 'pre',
 				use: [require.resolve('./build-tools/strip-admin-remote-css.js')]
 			},
+			// Pricing and Feature Comparison use the bundled product data instead of fetching it from api.bplugins.com
+			{
+				test: /bpl-tools[\\/]Admin[\\/](Pricing|FeatureCompare)[\\/]index\.js$/,
+				enforce: 'pre',
+				use: [require.resolve('./build-tools/bundled-product-loader.js')]
+			},
+			// Free edition of the bpl-tools dashboard components: the never-passed `isPremium` prop becomes `false`
+			{
+				test: /bpl-tools[\\/]Admin[\\/](Header|Demos|Overview|Welcome|Welcome[\\/]Overview)[\\/]index\.js$/,
+				enforce: 'pre',
+				use: [require.resolve('./build-tools/free-edition-loader.js')]
+			},
+			// Settings always gets this plugin's own cleanup list: leave the unused bpl-tools default list out of the build
+			{
+				test: /bpl-tools[\\/]Admin[\\/]Settings[\\/]index\.js$/,
+				enforce: 'pre',
+				use: [require.resolve('./build-tools/settings-defaults-loader.js')]
+			},
 			// Give the bpl-tools gettext calls this plugin's text domain (and reword a few bpl-tools strings)
 			{
 				test: /\.js$/,
@@ -59,7 +77,7 @@ module.exports = {
 	plugins: [
 		...plugins,
 		new ESLintPlugin(),
-		// Drop the bpl-tools `.labelPro` badge rules: no control in this plugin renders that Pro label
+		// Drop CSS rules for classes this plugin never renders (`.labelPro`, `.planBadge.isPro`, `.bPlVideoModal`)
 		new StripUnusedCssRulesPlugin(),
 		// The block never renders the bpl-tools Ace code editor: build it as an empty component (keeps Ace and its remote URL strings out of build/)
 		new webpack.NormalModuleReplacementPlugin(
@@ -92,8 +110,25 @@ module.exports = {
 		minimizer: [
 			// Keep third-party license comments inside the bundles instead of writing separate *.LICENSE.txt files
 			new TerserPlugin({
+				exclude: /^dashboard\.js$/,
 				extractComments: false,
 				terserOptions: {
+					format: {
+						comments: /@license|@preserve|^!/i
+					}
+				}
+			}),
+			// dashboard.js: same, but functions that take arguments are not inlined. Inlined, react-router's
+			// `dedupe(h)` becomes `(f=h,[...new Set(f)])`, which the gettext parser of `wp i18n make-pot` (and so
+			// translate.wordpress.org) cannot read, and none of the dashboard strings reach the .pot file.
+			// The code does the same; only its minified form changes.
+			new TerserPlugin({
+				include: /^dashboard\.js$/,
+				extractComments: false,
+				terserOptions: {
+					compress: {
+						inline: 1
+					},
 					format: {
 						comments: /@license|@preserve|^!/i
 					}

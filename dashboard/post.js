@@ -1,75 +1,24 @@
-window.copyBPlAdminShortcode = function (postID) {
-  // Get the input element by ID
-  var copyText = document.querySelector('#bPlAdminShortcode-' + postID + ' input');
-
-  // Select the text field
-  copyText.select();
-  copyText.setSelectionRange(0, 99999); // For mobile devices
-
-  // Copy the text inside the text field
-  document.execCommand("copy");
-
-  // Optional: Provide feedback to the user, e.g., change the tooltip text
-  var tooltip = document.querySelector('#bPlAdminShortcode-' + postID + ' .tooltip');
-  tooltip.innerHTML = "Copied Successfully!";
-}
-
-// Shortcode column of the Animated Text list: clicking the shortcode copies it (bound here, no inline onclick in the markup)
-document.addEventListener('click', function (event) {
-  var input = event.target.closest && event.target.closest('.bPlAdminShortcode input');
-  if (!input) {
+// Shortcode column of the Animated Text list (plugin.php animatedTextManageCustomColumns): clicking the shortcode copies it.
+// Bound here (no inline onclick, no global function); ids use this plugin's prefix: animated-text-block-shortcode-{post id}.
+const animatedTextBlockCopyShortcode = (id) => {
+  const wrap = document.getElementById('animated-text-block-shortcode-' + id);
+  const input = wrap && wrap.querySelector('input');
+  const tooltip = wrap && wrap.querySelector('.tooltip');
+  if (!input || !tooltip) {
     return;
   }
-  window.copyBPlAdminShortcode(input.parentNode.id.replace('bPlAdminShortcode-', ''));
-});
 
+  // Select the text field and copy it
+  input.select();
+  input.setSelectionRange(0, 99999); // For mobile devices
+  document.execCommand('copy');
 
-document.addEventListener('DOMContentLoaded', () => {
-  const copyBtn = document.getElementById('ttbCopyBtn');
-  const input = document.getElementById('ttbShortcodeInput');
+  tooltip.textContent = 'Copied Successfully!';
+};
 
-  if (copyBtn && input) {
-    copyBtn.addEventListener('click', async () => {
-      const shortcode = input.value;
-
-      // Try modern Clipboard API
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        try {
-          await navigator.clipboard.writeText(shortcode);
-          showCopiedMessage();
-          return;
-        } catch {
-          // Clipboard API refused (e.g. no permission): copy with the textarea fallback instead
-          fallbackCopy(shortcode);
-        }
-      } else {
-        fallbackCopy(shortcode);
-      }
-    });
-  }
-
-  function fallbackCopy(text) {
-    const temp = document.createElement('textarea');
-    temp.value = text;
-    document.body.appendChild(temp);
-    temp.select();
-    temp.setSelectionRange(0, 99999);
-    try {
-      document.execCommand('copy');
-      showCopiedMessage();
-    } catch {
-      alert('Copy failed. Please copy manually.');
-    }
-    document.body.removeChild(temp);
-  }
-
-  function showCopiedMessage() {
-    const originalText = copyBtn.textContent;
-    copyBtn.textContent = '✅ Successfully Copied!';
-    copyBtn.disabled = true;
-    setTimeout(() => {
-      copyBtn.textContent = originalText;
-      copyBtn.disabled = false;
-    }, 2000);
+document.addEventListener('click', (event) => {
+  const input = event.target.closest && event.target.closest('.bPlAdminShortcode input[data-animated-text-block-id]');
+  if (input) {
+    animatedTextBlockCopyShortcode(input.dataset.animatedTextBlockId);
   }
 });

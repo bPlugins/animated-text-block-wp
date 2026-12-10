@@ -39,6 +39,7 @@ function animated_text_block_uninstall_delete_site_data() {
 	$animated_text_block_options = array(
 		'animated_text_block_delete_data_on_uninstall',
 		'atbDeleteDataOnUninstall',
+		'animated_text_block_google_fonts',
 	);
 	foreach ( $animated_text_block_options as $animated_text_block_option ) {
 		delete_option( $animated_text_block_option );
@@ -46,8 +47,11 @@ function animated_text_block_uninstall_delete_site_data() {
 }
 
 // The Pro version uses the same post type and options: keep the data while it is installed.
-// dirname( __DIR__ ) is the plugins folder this plugin is installed in (no WP_PLUGIN_DIR constant needed).
-if ( ! file_exists( dirname( __DIR__ ) . '/animated-text-block-pro/plugin.php' ) ) {
+// get_plugins() lists the installed plugins by basename, wherever the plugins directory is (symlinks included).
+if ( ! function_exists( 'get_plugins' ) ) {
+	require_once ABSPATH . 'wp-admin/includes/plugin.php';
+}
+if ( ! array_key_exists( 'animated-text-block-pro/plugin.php', get_plugins() ) ) {
 	if ( is_multisite() ) {
 		$animated_text_block_site_ids = get_sites(
 			array(

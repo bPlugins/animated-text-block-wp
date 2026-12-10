@@ -3,7 +3,7 @@
 ## Folder tree (excluding node_modules, .git)
 ```
 animated-text-block/             # (local folder renamed from animated-text-block-wp on 2026-12-05)
-├── plugin.php                  # Main plugin file: header, Pro guard, constants, AnimatedTextBlockPlugin class, action links
+├── plugin.php                  # Main plugin file: header, Pro guard, constants, Animated_Text_Block_Plugin class, action links
 ├── index.php                   # "Silent is golden"
 ├── uninstall.php               # Runs on plugin delete: SDK uninstall event (opted-in only) + data deletion when the Dashboard setting is on (2026-12-05)
 ├── build-tools/strip-global-editor-css.js  # Webpack pre-loader: drops 3 unscoped editor-wide rules of bpl-tools/Components/style.scss from this build (dev only, not shipped)
@@ -50,7 +50,7 @@ animated-text-block/             # (local folder renamed from animated-text-bloc
 │   ├── css/animate.min.css     # Animate.css 4.1.1 (handle 'animated-text-block-animate'; was 'animate' until 2026-12-06)
 │   └── js/jquery.textillate.min.js  # Textillate + Lettering (handle 'animated-text-block-textillate', deps jquery; was 'textillate')
 ├── assets/
-│   ├── css/font-awesome.min.css + webfonts/   # FA 6.4.2 (handle 'animated-text-block-font-awesome', dashboard only; was 'fontAwesome')
+│   ├── css/font-awesome.min.css + webfonts/   # FA 7.3.1, woff2 (6.4.2 + .ttf until 2026-12-10) (handle 'animated-text-block-font-awesome', dashboard only; was 'fontAwesome')
 │   │   webfonts/Anybody-VF.woff2 + Anybody-OFL.txt  # "Anybody" variable font (OFL) for .type7; built into build/fonts/
 │   └── images/*.gif, logo.png  # Marketing images (not referenced by code)
 ├── languages/                  # .pot/.po/.mo/.json for 'animated-text-block' and legacy 'animated-text'
@@ -76,7 +76,7 @@ Frontend request
      remove data-attributes
 
 Shortcode [animated-text id=X]
-  AnimatedTextBlockPlugin::renderShortcode → permission checks → parse_blocks(post_content)[0] → render_block()
+  Animated_Text_Block_Plugin::renderShortcode → permission checks → parse_blocks(post_content)[0] → render_block()
   → same render.php path → block assets are enqueued by render_block.
 ```
 

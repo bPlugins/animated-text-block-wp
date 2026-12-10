@@ -8,7 +8,10 @@
  *
  * Runs after minification (same stage as the other CSS post-processing steps).
  */
-const UNUSED_CLASSES = ['.labelPro'];
+// `.planBadge.isPro` is the "Pro Plan" badge of the Pro-edition dashboard (see build-tools/free-edition-loader.js);
+// the free dashboard always renders `.planBadge.isFree`.
+// `.bPlVideoModal` belongs to the bpl-tools video player, which this plugin builds as an empty component (stub-video-player.js).
+const UNUSED_CLASSES = ['.labelPro', '.planBadge.isPro', '.bPlVideoModal'];
 
 // A rule without nested blocks: "selectors{declarations}", preceded by the start, "{" or "}".
 const RULE = /(?<=^|[{}])([^{}@][^{}]*)\{[^{}]*\}/g;

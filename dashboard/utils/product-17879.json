@@ -1,0 +1,133 @@
+{
+	"id": "17879",
+	"slug": "animated-text-block",
+	"title": "Animated Text Block",
+	"plans": [
+		{
+			"id": "29698",
+			"name": "free",
+			"title": "Free",
+			"description": null,
+			"features": [
+				{
+					"title": "Loop Animation Toggle",
+					"description": null
+				},
+				{
+					"title": "Animate by Character or Word",
+					"description": null
+				},
+				{
+					"title": "In-View Animation Effects",
+					"description": null
+				},
+				{
+					"title": "Out-of-View Animation Effects",
+					"description": null
+				},
+				{
+					"title": "Text Style & Design Controls",
+					"description": null
+				}
+			]
+		},
+		{
+			"id": "29699",
+			"name": "pro",
+			"title": "Pro",
+			"description": null,
+			"pricing": [
+				{
+					"licenses": 1,
+					"lifetime": 29.99
+				},
+				{
+					"licenses": 3,
+					"lifetime": 79.99
+				},
+				{
+					"licenses": null,
+					"lifetime": 199.99
+				}
+			],
+			"features": [
+				{
+					"title": "Loop Animation Toggle",
+					"description": null
+				},
+				{
+					"title": "Animate by Character or Word",
+					"description": null
+				},
+				{
+					"title": "In-View Animation Effects",
+					"description": null
+				},
+				{
+					"title": "Out-of-View Animation Effects",
+					"description": null
+				},
+				{
+					"title": "Text Style & Design Controls",
+					"description": null
+				},
+				{
+					"title": "Multiple Pre-Designed Animation Themes",
+					"description": null
+				},
+				{
+					"title": "Advanced Smooth Text Animations",
+					"description": null
+				},
+				{
+					"title": "ShortCode to use Animated Text anywhere",
+					"description": null
+				},
+				{
+					"title": "Custom Fonts, Colors & Styles",
+					"description": null
+				},
+				{
+					"title": "Max-Width Text Layout Control",
+					"description": null
+				},
+				{
+					"title": "Customizable Text Shadow Effects",
+					"description": null
+				},
+				{
+					"title": "Adjust Animation Speed Timing",
+					"description": null
+				},
+				{
+					"title": "3D Perspective Depth Control",
+					"description": null
+				},
+				{
+					"title": "Oscillating Text Motion Effect",
+					"description": null
+				},
+				{
+					"title": "Auto-Repeat Animation Loop",
+					"description": null
+				},
+				{
+					"title": "Repeat Delay Time Control",
+					"description": null
+				},
+				{
+					"title": "Premium Animation Effects",
+					"description": null
+				},
+				{
+					"title": "Random Color Animation Option",
+					"description": null
+				},
+				{
+					"title": "Extra Layouts & Visual Effects",
+					"description": null
+				}
+			]
+		}
+	]
+}

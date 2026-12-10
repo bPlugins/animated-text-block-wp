@@ -2,35 +2,35 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Content-Transfer-Encoding: 8bit\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"MIME-Version: 1.0\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-07T10:47:31+00:00\n"
-"Project-Id-Version: Animated Text Block 1.3.0\n"
+"Project-Id-Version: Animated Text Block 1.3.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/animated-text-block\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-10T03:24:51+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: animated-text-block\n"
-"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: plugin.php:4
+#: plugin.php
 msgid "Animated Text Block"
 msgstr ""
 
 #. Description of the plugin
-#: plugin.php:5
+#: plugin.php
 msgid "Apply animation on any text."
 msgstr ""
 
 #. Author of the plugin
-#: plugin.php:9
+#: plugin.php
 msgid "bPlugins"
 msgstr ""
 
 #. Author URI of the plugin
-#: plugin.php:10
+#: plugin.php
 msgid "https://bplugins.com"
 msgstr ""
 
@@ -40,86 +40,92 @@ msgstr ""
 msgid "Animated Text Block requires PHP %1$s or higher. Your server is running PHP %2$s, so the plugin is not loaded. Please update PHP."
 msgstr ""
 
-#: plugin.php:80
+#: plugin.php:85
 msgid "ShortCode"
 msgstr ""
 
-#: plugin.php:81
+#: plugin.php:86
 msgid "Date"
 msgstr ""
 
-#: plugin.php:91
+#: plugin.php:96
 msgid "Copy To Clipboard"
 msgstr ""
 
-#: plugin.php:171
-#: plugin.php:173
-#: plugin.php:174
-#: plugin.php:175
+#: plugin.php:176
+#: plugin.php:178
+#: plugin.php:179
+#: plugin.php:180
 #: build/index.js:1
 msgid "Animated Text"
 msgstr ""
 
-#: plugin.php:176
+#: plugin.php:181
 msgid "ShortCode Generator"
 msgstr ""
 
-#: plugin.php:177
-#: plugin.php:178
+#: plugin.php:182
+#: plugin.php:183
 msgid "Add New ShortCode"
 msgstr ""
 
-#: plugin.php:179
+#: plugin.php:184
 msgid "Edit Animated"
 msgstr ""
 
-#: plugin.php:180
+#: plugin.php:185
 msgid "There is no please add one"
 msgstr ""
 
-#: plugin.php:181
+#: plugin.php:186
 msgid "Published"
 msgstr ""
 
-#: plugin.php:182
+#: plugin.php:187
 msgid "Updated"
 msgstr ""
 
-#: plugin.php:214
-msgid "Demo Page"
-msgstr ""
-
-#: plugin.php:215
-msgid "Help & Demos"
-msgstr ""
-
-#: plugin.php:245
+#: plugin.php:300
+#: plugin.php:357
 msgid "Invalid security token."
 msgstr ""
 
-#: plugin.php:249
+#: plugin.php:304
+#: plugin.php:361
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: plugin.php:262
+#: plugin.php:315
+msgid "Google Fonts are on. Fonts chosen in the block now load from Google."
+msgstr ""
+
+#: plugin.php:316
+msgid "Google Fonts are off. Nothing is loaded from Google."
+msgstr ""
+
+#: plugin.php:324
+msgid "Demo Page"
+msgstr ""
+
+#: plugin.php:325
+msgid "Help & Demos"
+msgstr ""
+
+#: plugin.php:374
 msgid "Data deletion enabled."
 msgstr ""
 
-#: plugin.php:263
+#: plugin.php:375
 msgid "Data will be preserved on uninstall."
 msgstr ""
 
-#: plugin.php:295
+#: plugin.php:406
 #: build/dashboard.js:1
 msgid "Upgrade to Pro"
 msgstr ""
 
 #: build/dashboard.js:1
 msgid "Plugin active"
-msgstr ""
-
-#: build/dashboard.js:1
-msgid "Pro Plan"
 msgstr ""
 
 #: build/dashboard.js:1
@@ -704,27 +710,8 @@ msgid "Try a different keyword."
 msgstr ""
 
 #: build/dashboard.js:1
+#: dashboard/Components/GoogleFontsSetting.js:26
 msgid "Failed to save setting."
-msgstr ""
-
-#: build/dashboard.js:1
-msgid "All plugin posts and custom post types"
-msgstr ""
-
-#: build/dashboard.js:1
-msgid "Plugin settings and options"
-msgstr ""
-
-#: build/dashboard.js:1
-msgid "Layout configuration and meta data"
-msgstr ""
-
-#: build/dashboard.js:1
-msgid "Taxonomy terms and associations"
-msgstr ""
-
-#: build/dashboard.js:1
-msgid "All tracking and analytics data"
 msgstr ""
 
 #: build/dashboard.js:1
@@ -798,6 +785,7 @@ msgid "Data will be preserved on uninstall"
 msgstr ""
 
 #: build/dashboard.js:1
+#: dashboard/Components/GoogleFontsSetting.js:59
 msgid "Saving…"
 msgstr ""
 
@@ -847,6 +835,47 @@ msgstr ""
 
 #: build/dashboard.js:1
 msgid "Upgrade Pro"
+msgstr ""
+
+#: build/dashboard.js:1
+#: dashboard/Components/GoogleFontsSetting.js:41
+#: dashboard/Components/GoogleFontsSetting.js:49
+msgid "Load Google Fonts"
+msgstr ""
+
+#: build/dashboard.js:1
+#: dashboard/Components/GoogleFontsSetting.js:42
+msgid "When this is on, a Google font chosen in the Typography of an Animated Text block is loaded from Google Fonts (fonts.googleapis.com and fonts.gstatic.com) on the pages that show the block and in the editor. Each visitor's browser then sends its IP address and the requested font to Google. When it is off, nothing is loaded from Google and the text uses the font only if the theme or the visitor's device has it."
+msgstr ""
+
+#: build/dashboard.js:1
+#: dashboard/Components/GoogleFontsSetting.js:54
+msgid "Google Fonts are ON"
+msgstr ""
+
+#: build/dashboard.js:1
+#: dashboard/Components/GoogleFontsSetting.js:54
+msgid "Google Fonts are OFF"
+msgstr ""
+
+#: build/dashboard.js:1
+#: dashboard/Components/GoogleFontsSetting.js:55
+msgid "Chosen fonts load from Google"
+msgstr ""
+
+#: build/dashboard.js:1
+#: dashboard/Components/GoogleFontsSetting.js:55
+msgid "Nothing is loaded from Google"
+msgstr ""
+
+#: build/dashboard.js:1
+#: dashboard/App.js:17
+msgid "All saved Animated Text shortcodes, with their meta data and revisions"
+msgstr ""
+
+#: build/dashboard.js:1
+#: dashboard/App.js:18
+msgid "Plugin settings and options"
 msgstr ""
 
 #: build/index.js:1

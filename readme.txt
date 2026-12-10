@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: text block, animated text, text animation, animation text block
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -47,7 +47,7 @@ The following features are part of the separate Animated Text Block Pro plugin. 
 - **Animation Speed**: Fine-tune the speed of text animations for better effects.
 - **Perspective Depth**: Enhance 3D effects with adjustable perspective depth.
 - **Enable Oscillation**: Add dynamic motion with oscillating text effects.
-- **Auto Repeat**: Automatically loop animations for continuous display.
+- **Auto Repeat**: Turn repeating on or off for the Pro animation themes (the free Loop option is included in this plugin).
 - **Repeat Delay Timing**: Control the delay before repeating animations.
 - **Animation Effects**: Access premium animation styles for stunning visuals.
 - **Random Color**: Apply randomized colors for a vibrant animated text look.
@@ -140,7 +140,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 This plugin ships compiled (minified) JavaScript and CSS. The full, human-readable source code of every compiled file is publicly available:
 
-* Plugin source (`build/`): https://github.com/bPlugins/animated-text-block-wp
+* Plugin source (`build/`): https://github.com/bPlugins/animated-text-block-wp - the source of this release is the tag v1.3.1 (https://github.com/bPlugins/animated-text-block-wp/tree/v1.3.1).
 * Shared library bpl-tools (imported into `build/`): https://github.com/bPlugins/bpl-tools - every file in `build/` of this release is built with bpl-tools version 2.0.1 (https://github.com/bPlugins/bpl-tools/tree/v2.0.1).
 
 Source files in the plugin repository: block editor and frontend code in `src/`, admin dashboard code in `dashboard/`, build helpers in `build-tools/`.
@@ -159,10 +159,10 @@ This plugin uses the following third-party libraries:
 
 * [Textillate.js](https://github.com/jschr/textillate) 0.4.1 with [Lettering.js](https://github.com/davatron5000/Lettering.js) 0.6.1 - MIT License (bundled at `public/js/jquery.textillate.min.js`; Lettering.js is patched locally to insert the text as plain text, not HTML).
 * [Animate.css](https://github.com/animate-css/animate.css) by Dan Eden, the 2012 edition distributed with Textillate.js - MIT-style license, text in the file header (bundled at `public/css/animate.min.css`).
-* [Font Awesome Free](https://fontawesome.com/) 6.4.2 - Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License (bundled at `assets/css/font-awesome.min.css` and `assets/webfonts/fa-*.ttf`).
+* [Font Awesome Free](https://fontawesome.com/) 7.3.1 - Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License (bundled at `assets/css/font-awesome.min.css` and `assets/webfonts/fa-*.woff2`).
 * [Anybody](https://github.com/Etcetera-Type-Co/Anybody) variable font by Etcetera Type Co. - SIL OFL 1.1 (bundled at `build/fonts/Anybody-VF.*.woff2`, license in `assets/webfonts/Anybody-OFL.txt`; loaded locally, no external font request).
 * [Lato](https://github.com/latofonts/lato-source) by Łukasz Dziedzic and [Roboto](https://github.com/googlefonts/roboto-classic) by The Roboto Project Authors - SIL OFL 1.1 (bundled at `build/fonts/lato-*.woff2` and `build/fonts/roboto-*.woff2`, licenses in `assets/webfonts/Lato-OFL.txt` and `Roboto-OFL.txt`; used by the admin dashboard and loaded locally, no external font request).
-* JavaScript libraries compiled into `build/`: immer 10.1.1 (https://github.com/immerjs/immer), React Router 7.1.5 with react-router-dom (https://github.com/remix-run/react-router) and its helpers cookie 0.4.2 (https://github.com/jshttp/cookie), set-cookie-parser 2.7.1 (https://github.com/nfriedly/set-cookie-parser) and turbo-stream 2.4.0 (https://github.com/jacob-ebey/turbo-stream, ISC License), dnd kit (@dnd-kit/core 6.3.1, sortable 10.0.0, modifiers 9.0.0, utilities 3.2.2, accessibility 3.1.1 – https://github.com/clauderic/dnd-kit), select-pure 0.6.3 (https://github.com/dudyn5ky1/select-pure), the `react-dom/client` entry of React DOM 18.3.1 (https://github.com/facebook/react; React itself comes from WordPress) and the css-loader 6.11.0 runtime helper (https://github.com/webpack-contrib/css-loader). All MIT License unless noted.
+* JavaScript libraries compiled into `build/`: immer 10.1.1 (https://github.com/immerjs/immer), React Router 7.1.5 with react-router-dom (https://github.com/remix-run/react-router) and its helpers cookie 0.4.2 (https://github.com/jshttp/cookie), set-cookie-parser 2.7.1 (https://github.com/nfriedly/set-cookie-parser) and turbo-stream 2.4.0 (https://github.com/jacob-ebey/turbo-stream, ISC License), dnd kit (@dnd-kit/core 6.3.1, sortable 10.0.0, modifiers 9.0.0, utilities 3.2.2, accessibility 3.1.1 – https://github.com/clauderic/dnd-kit), select-pure 0.6.3 by Maksym Dudynskyi (published source: https://cdn.jsdelivr.net/npm/select-pure@0.6.3/), the `react-dom/client` entry of React DOM 18.3.1 (https://github.com/facebook/react; React itself comes from WordPress) and the css-loader 6.11.0 runtime helper (https://github.com/webpack-contrib/css-loader). All MIT License unless noted.
 
 = bpl-tools =
 * Source / GitHub: https://github.com/bPlugins/bpl-tools
@@ -172,15 +172,9 @@ This plugin uses the following third-party libraries:
 
 == External services ==
 
-This plugin connects to the services below. Nothing is sent to any of them before the action described under "When" or "Purpose". The first three are used through the bpl-tools library:
+This plugin connects to the services below. Nothing is sent to any of them before the action described under "When" or "Purpose". The first two are used through the bpl-tools library.
 
-= bPlugins API =
-* Service URL: https://api.bplugins.com
-* Purpose: The plugin's admin dashboard fetches product comparison data and pricing information to display relevant upgrade options and feature details.
-* When: When an administrator opens the Pricing or Feature Comparison tab of the plugin's admin dashboard (Animated Text > Help & Demos).
-* Data Sent: The product ID (17879) in the request URL. As with any web request, the browser also sends the administrator's IP address, user agent and the site address (referrer). No other personal or site data is sent.
-* Terms of Service: https://bplugins.com/terms-of-service/
-* Privacy Policy: https://bplugins.com/privacy-policy/
+The prices and plan details on the Pricing and Feature Comparison tabs of the plugin's admin dashboard (Animated Text > Help & Demos) are bundled with the plugin: these tabs make no request to bplugins.com or any other server.
 
 = WordPress.org Plugins API =
 * Service URL: https://api.wordpress.org/plugins/info/1.2/
@@ -197,11 +191,12 @@ This plugin connects to the services below. Nothing is sent to any of them befor
 
 The plugin itself (not bpl-tools) uses these services:
 
-= Google Fonts (only when you choose a Google font in the block) =
+= Google Fonts (off by default; only after an administrator turns it on) =
 * Service URL: https://fonts.google.com (font CSS from fonts.googleapis.com, font files from fonts.gstatic.com)
-* Purpose: The block's Typography controls let you pick a Google font. Only when an editor selects a font family there (with "Load Google Font" on, the default for a picked font), the page that shows the block loads that font's CSS and font files from Google, in the editor and on the frontend. Blocks without a chosen font family make no request to Google, and the admin dashboard's fonts are bundled with the plugin.
-* Data Sent: The visitor's browser sends its IP address, user agent and the page address (referrer) to Google, plus the requested font family.
-* How to avoid it: leave the font family empty, or turn "Load Google Font" off and use a font that is installed on your site or theme.
+* Purpose: The block's Typography controls let you pick a Google font. Fonts are loaded from Google only after an administrator turns on "Load Google Fonts" in Animated Text > Help & Demos > Settings. Then, when an editor has chosen a font family in a block (with the block's "Load Google Font" on), the page that shows the block loads that font's CSS and font files from Google, in the editor and on the frontend. While the setting is off (the default on a new site), nothing is loaded from Google: the chosen font-family is still applied and shows if the theme or the visitor's device has it. The admin dashboard's fonts are bundled with the plugin.
+* Sites updated from an earlier version that already showed a Google font in an Animated Text block start with the setting on, so their pages look the same after the update; it can be turned off at any time in the same place.
+* Data Sent: While the setting is on, the visitor's browser sends its IP address, user agent and the page address (referrer) to Google, plus the requested font family.
+* How to avoid it: leave "Load Google Fonts" off (the default), or leave the block's font family empty.
 * Terms of Service: https://policies.google.com/terms
 * Privacy Policy: https://policies.google.com/privacy
 
@@ -215,6 +210,14 @@ The plugin itself (not bpl-tools) uses these services:
 
 
 == Changelog ==
+= 1.3.1 - 10 Dec 26 =
+- **Changed**: Google Fonts load only after an administrator turns on "Load Google Fonts" in Animated Text > Help & Demos > Settings (off by default). Sites updated from an earlier version that already showed a Google font in an Animated Text block start with it on, so their pages look the same.
+- **Improved**: The Pricing and Feature Comparison pages of the admin dashboard use plan data bundled with the plugin and no longer contact the bPlugins server.
+- **Updated**: Font Awesome Free 6.4.2 to 7.3.1 (the latest version). It loads only on the plugin's Help & Demos page.
+- **Fixed**: Demos tab: the Pro styles are marked "(Pro)" and each demo describes its own animation. The Welcome page lists only Pro features as Pro.
+- **Fixed**: The Settings Danger Zone lists only what the plugin deletes on uninstall. Uninstall keeps the data while the Pro plugin is installed, wherever the plugins folder is.
+- **Improved**: WordPress.org code cleanup: prefixed class name and shortcode-copy script, no Pro-edition code in the free dashboard, empty translation files removed.
+
 = 1.3.0 - 07 Dec 26 =
 - **Removed**: The Black Friday deal page and promotional banner added in 1.2.8 and 1.2.9, and the bundled Freemius SDK. The plugin action link opens the Pro pricing page.
 - **Improved**: Demos in the admin dashboard open on the demo site in a new tab instead of inside the dashboard.
