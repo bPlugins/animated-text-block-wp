@@ -2,6 +2,13 @@
 
 Record every task done on the plugin here (newest first): date, request summary, files changed, docs updated.
 
+## 2026-12-10: TRL-4 unused `.pro-tag` CSS removed
+- **Request:** fix WP.org review TRL-4 ("Unused .pro-tag CSS") and test.
+- **Change:** `src/utils/panel/style.scss`: deleted the `.theme-name .pro-tag { … }` block (purple uppercase "PRO" pill, leftover from the Pro theme picker). Nothing else.
+- **Build:** `npm run build` OK. Only `build/index.css` changed (exactly that one rule, −219 bytes) and the `index.asset.php` version hash; every other build file is byte-identical. `animated-text-block.zip` rebuilt (it was missing from the folder again before this step): 38 files, only `build/index.css` and `build/index.asset.php` differ.
+- **Tests (Playwright, editor on WP 7.2, before vs after):** toolbar shows the same 4 buttons, each saves the same theme (`default`, `type2`, `type3`, `type4`), no "More Styles" button (4 themes ≤ `visibleCount` 5), 0 `.pro-tag` elements, 0 console errors. `.pro-tag` CSS rules 2 → 0 (editor page + canvas iframe). Toolbar screenshots and test-only popover markup pixel-identical; only a hand-added `pro-tag` span (never rendered by the plugin) lost the purple pill. Plugin Check on the zip: no errors. Test session token removed afterwards.
+- **Docs updated:** docs/07 (theme switcher section: no PRO label / `.locked` / `.pro-tag`), docs/10 (Resolved).
+
 ## 2026-12-10: RDM-1 free vs Pro lists made correct and identical (readme = Feature Comparison)
 - **Request:** fix WP.org review RDM-1 (the Feature Comparison, the Welcome card and the readme Pro list misdescribed free vs Pro). The readme and the Feature Comparison must show the same lists; nothing else.
 - **One list, 3 places:**

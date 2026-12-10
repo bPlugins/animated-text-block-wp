@@ -46,7 +46,7 @@ Contains only a comment. `build/index.css` is large because bpl-tools component 
 - The bpl-tools utility classes (`.mt10`, `.mb5`, `.gap10`, …) stay, because `Settings.js` uses them.
 
 ## Toolbar theme switcher — `src/utils/panel/style.scss`
-`.bpl_theme_picker` buttons (active purple, optional PRO label), `.bpl_theme_picker_popover` 4-column card grid with preview bars, `.locked` state, `.pro-tag`.
+`.bpl_theme_picker` buttons (active purple), `.bpl_theme_picker_popover` 4-column card grid with preview bars and `.theme-name` (the popover never opens in free: 4 themes ≤ `visibleCount` 5). No Pro badge or locked state: the unused `.pro-tag` rule (purple "PRO" pill, no element ever had the class) was removed on 2026-12-10 (WP.org review TRL-4).
 
 ## Admin shortcode column — `dashboard/post.scss` → `build/shortcode-js.css` (imported by `dashboard/post.js` since 2026-12-10; `build/shortcode-style.css` before)
 `.bPlAdminShortcode input` purple pill, hover tooltip "Copy To Clipboard". `.bPlAdminDetails` leftover classes.
